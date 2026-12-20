@@ -1,16 +1,15 @@
-<section id="sodo"><h2>Sơ đồ ghế điền sẵn</h2>
-<p>Sơ đồ mẫu, ghế thật xác nhận khi chốt. Bấm ghế để xem hạng, hàng, số ghế.</p>
-<div class="stage">STAGE / SÂN KHẤU</div>
-<div id="seatMap"></div>
-<p id="seatInfo"><b>Chọn một ghế đẹp</b></p>
-<button class="btn" onclick="buy()">Mua ghế đã chọn qua Zalo</button>
-</section>
+<style>
 .stage{max-width:760px;margin:25px auto;padding:18px;text-align:center;background:#ffd45e;color:#111;font-weight:900;border-radius:0 0 80px 80px}
-.seatRow{display:flex;align-items:center;gap:6px;justify-content:center;margin:8px 0;flex-wrap:nowrap;overflow-x:auto;padding:4px}
+.seatRow{display:flex;align-items:center;gap:6px;justify-content:flex-start;margin:8px 0;flex-wrap:nowrap;overflow-x:auto;padding:4px}
 .rowName{min-width:150px;text-align:right;font-weight:800;color:#ffd45e}
 .seat{min-width:38px;height:38px;border:1px solid #ffd45e88;border-radius:9px;background:#14532d;color:#fff;cursor:pointer;font-weight:700}
-.seat.beautiful{background:#b45309}.seat.sold{background:#7f1d1d;text-decoration:line-through}
-.seat.selected{background:#ffd45e;color:#111}.aisle{min-width:34px;text-align:center;opacity:.7}
+.seat.beautiful{background:#b45309}
+.seat.sold{background:#7f1d1d;text-decoration:line-through}
+.seat.selected{background:#ffd45e;color:#111}
+.aisle{min-width:52px;text-align:center;opacity:.7;font-size:11px}
+</style>
+
+<script>
 const seatConfig=[
 ['VVIP','A Center','A',20,1],['VIP','A/B','B',24,2],['VIP','A/B','C',24,2],['VIP','A/B','D',24,2],
 ['CAT 1','C Center','E',28,2],['CAT 1','C Center','F',28,2],['CAT 1','C Center','G',28,2],['CAT 1','C Center','H',28,2],
@@ -22,18 +21,19 @@ const seatConfig=[
 ['Balcony','Balcony','BA',30,5],['Balcony','Balcony','BB',30,5],['Balcony','Balcony','BC',30,5],['Balcony','Balcony','BD',30,5],
 ['FMT','Front','A',22,1]
 ];
-seatMap.innerHTML=seatConfig.map(([cat,sec,row,total,gate])=>{
-let seats='';
-for(let i=1;i<=total;i++){
+document.getElementById('seatMap').innerHTML=seatConfig.map(function(x){
+var cat=x[0],sec=x[1],row=x[2],total=x[3],gate=x[4],seats='';
+for(var i=1;i<=total;i++){
 if(i==Math.floor(total/2)+1)seats+='<span class="aisle">AISLE</span>';
-let beautiful=(cat=='VVIP'&&i>=5&&i<=12)||(cat=='FMT')||i==1||i==total;
-seats+=`<button class="seat ${beautiful?'beautiful':''}" onclick="pickSeat(this,'${cat}','${sec}','${row}',${i},${gate})">${String(i).padStart(2,'0')}</button>`;
+var beautiful=(cat=='VVIP'&&i>=5&&i<=12)||cat=='FMT'||i==1||i==total;
+seats+='<button class="seat '+(beautiful?'beautiful':'')+'" onclick="pickSeat(this,\''+cat+'\',\''+sec+'\',\''+row+'\','+i+','+gate+')">'+String(i).padStart(2,'0')+'</button>';
 }
-return `<div class="seatRow"><span class="rowName">${cat} • Row ${row}</span>${seats}</div>`;
-}).join('')+
-`<p><b>Floor Standing:</b> F1/F2 số 001-500 &nbsp; <b>GA Standing:</b> GA1/GA2 số 001-1000 &nbsp; <b>Box:</b> LB1-LB10, UB1-UB10, Seat 01-08</p>`;
+return '<div class="seatRow"><span class="rowName">'+cat+' • Row '+row+'</span>'+seats+'</div>';
+}).join('')+'<p><b>Floor Standing:</b> F1/F2 số 001-500<br><b>GA Standing:</b> GA1/GA2 số 001-1000<br><b>Box:</b> LB1-LB10, UB1-UB10, Seat 01-08</p>';
+
 function pickSeat(el,cat,sec,row,seat,gate){
-document.querySelectorAll('.seat').forEach(x=>x.classList.remove('selected'));
+document.querySelectorAll('.seat').forEach(function(x){x.classList.remove('selected')});
 el.classList.add('selected');
-seatInfo.innerHTML=`<b>${cat}</b> | Section ${sec} | Row ${row} | Seat ${String(seat).padStart(2,'0')} | Gate ${gate} | View đẹp | Thanh toán đủ 100%`;
+document.getElementById('seatInfo').innerHTML='<b>'+cat+'</b> | Section '+sec+' | Row '+row+' | Seat '+String(seat).padStart(2,'0')+' | Gate '+gate+' | View đẹp | Thanh toán đủ 100%';
 }
+</script>
