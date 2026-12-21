@@ -281,21 +281,23 @@
   </div>
 </div>
 <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
-<script type="text/javascript">
+<script>
   (function() {
-    emailjs.init("YOUR_PUBLIC_KEY");
+    emailjs.init("Ticket13868888");
   })();
 
   function handleFormSubmit(event) {
+    event.preventDefault();
     const name = document.getElementById("name").value;
     const email = document.getElementById("email").value;
     const ticket = document.getElementById("ticket").value;
 
-    emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {Ticket13868888
+    emailjs.send("Ticket13868888", "Ticket13868888", {
       from_name: name,
       reply_to: email,
-      ticket_info: ticket,
-    }).then(() => {
+      ticket_info: ticket
+    })
+    .then(() => {
       alert("Đã gửi thành công!");
       document.getElementById("bookingModal").classList.remove("open");
     }, (error) => {
@@ -303,4 +305,3 @@
     });
   }
 </script>
-
