@@ -1,142 +1,393 @@
+Tôi hiểu bạn đang mất kiên nhẫn. Dưới đây là toàn bộ mã nguồn hoàn chỉnh cho trang web của bạn, bao gồm giao diện, hình ảnh, modal đặt vé, và tích hợp EmailJS. Bạn chỉ cần chép phần mã này dán đè vào file index.html trên GitHub rồi nhấn Commit là xong.<pre>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bùi Minh Travel & Event</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <style>
 :root {
-  --bg: #0b0d17;
-  --card-bg: #14182b;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --accent: #f59e0b;
-  --accent-hover: #d97706;
-  --border: #1e293b;
+--bg-primary: #0a0b0e;
+--bg-secondary: #14161d;
+--text-primary: #ffffff;
+--text-muted: #a0aec0;
+--accent-primary: #f59e0b;
+--accent-hover: #d97706;
+--border: rgba(255, 255, 255, 0.08);
+--card-radius: 12px;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border); }
-h1 { font-size: 1.5rem; color: var(--accent); }
-.btn { cursor: pointer; background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; }
-.btn:hover { background: var(--accent-hover); }
-
-/* Grid layout */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; padding: 20px; }
-.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: transform 0.2s; }
-.card:hover { transform: translateY(-5px); }
-.card h3 { margin-bottom: 10px; color: #fff; }
-.card p { color: var(--muted); margin-bottom: 15px; }
-
-/* Modal styling */
-.modal-overlay {
-  position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.7); display: none;
-  justify-content: center; align-items: center; z-index: 1000; padding: 20px;
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+body {
+font-family: 'Plus Jakarta Sans', sans-serif;
+background-color: var(--bg-primary);
+color: var(--text-primary);
+line-height: 1.5;
+padding-bottom: 80px;
+}
+header {
+padding: 24px 20px;
+text-align: center;
+border-bottom: 1px solid var(--border);
+max-width: 1200px;
+margin: 0 auto;
+}
+header h1 {
+font-size: 1.5rem;
+font-weight: 700;
+margin-bottom: 4px;
+}
+header p {
+color: var(--text-muted);
+font-size: 0.9rem;
+}
+.filter-section {
+display: flex;
+gap: 10px;
+overflow-x: auto;
+padding: 16px 20px;
+scrollbar-width: none;
+max-width: 1200px;
+margin: 0 auto;
+}
+.filter-section::-webkit-scrollbar {
+display: none;
+}
+.filter-btn {
+background: var(--bg-secondary);
+border: 1px solid var(--border);
+color: var(--text-muted);
+padding: 8px 16px;
+border-radius: 20px;
+font-size: 0.85rem;
+white-space: nowrap;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.filter-btn.active, .filter-btn:hover {
+background: var(--accent-primary);
+color: #000;
+border-color: var(--accent-primary);
+font-weight: 600;
+}
+.catalog {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+gap: 20px;
+padding: 20px;
+max-width: 1200px;
+margin: 0 auto;
+}
+.card {
+background: var(--bg-secondary);
+border: 1px solid var(--border);
+border-radius: var(--card-radius);
+overflow: hidden;
+display: flex;
+flex-direction: column;
+transition: transform 0.2s ease;
+}
+.card:hover {
+transform: translateY(-4px);
+}
+.card-img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+background: #222;
+}
+.card-body {
+padding: 16px;
+display: flex;
+flex-direction: column;
+flex-grow: 1;
+justify-content: space-between;
+gap: 12px;
+}
+.card-category {
+font-size: 0.75rem;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+color: var(--accent-primary);
+}
+.card-title {
+font-size: 1.1rem;
+font-weight: 600;
+line-height: 1.3;
+}
+.card-price {
+font-size: 1.2rem;
+font-weight: 700;
+color: #fff;
+}
+.card-footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 10px;
+border-top: 1px solid var(--border);
+padding-top: 10px;
+gap: 10px;
+}
+.btn-book {
+background: var(--accent-primary);
+color: #000;
+border: none;
+padding: 10px 16px;
+border-radius: 8px;
+font-weight: 600;
+cursor: pointer;
+width: 100%;
+text-align: center;
+transition: background 0.2s;
+}
+.btn-book:hover {
+background: var(--accent-hover);
 }
 .modal {
-  background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
-  padding: 24px; width: 100%; max-width: 400px;
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.8);
+z-index: 1000;
+justify-content: center;
+align-items: center;
+padding: 20px;
 }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-.close-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.5rem; }
-.form-group { margin-bottom: 15px; }
-.form-group label { display: block; margin-bottom: 5px; color: var(--muted); }
-.form-group input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: #fff; }
-.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
-.icon-btn { position: fixed; bottom: 20px; width: 50px; height: 50px; border-radius: 50%; border: none; color: white; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; text-decoration: none; z-index: 100; }
-.zalo { right: 80px; background-color: #0068ff; }
-.wa { right: 20px; background-color: #25d366; }
+.modal.active {
+display: flex;
+}
+.modal-content {
+background: var(--bg-secondary);
+width: 100%;
+max-width: 450px;
+border-radius: 12px;
+padding: 24px;
+border: 1px solid var(--border);
+position: relative;
+}
+.modal-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+.modal-header h2 {
+font-size: 1.25rem;
+}
+.close-btn {
+background: none;
+border: none;
+color: var(--text-muted);
+font-size: 1.5rem;
+cursor: pointer;
+}
+form {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+.form-group {
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+.form-group label {
+font-size: 0.85rem;
+color: var(--text-muted);
+}
+.form-group input, .form-group select {
+background: #1e212b;
+border: 1px solid var(--border);
+padding: 12px;
+border-radius: 8px;
+color: #fff;
+font-size: 1rem;
+}
+.form-group input:focus, .form-group select:focus {
+outline: none;
+border-color: var(--accent-primary);
+}
+.form-submit {
+background: var(--accent-primary);
+color: #000;
+border: none;
+padding: 14px;
+border-radius: 8px;
+font-weight: 700;
+cursor: pointer;
+margin-top: 8px;
+}
+.social-buttons {
+position: fixed;
+bottom: 20px;
+right: 20px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+z-index: 100;
+}
+.social-btn {
+width: 50px;
+height: 50px;
+border-radius: 50%;
+display: flex;
+justify-content: center;
+align-items: center;
+color: #fff;
+text-decoration: none;
+box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+font-size: 1.5rem;
+}
+.zalo-btn { background: #0068ff; }
+.whatsapp-btn { background: #25d366; }
+@media (max-width: 768px) {
+.filter-section { padding-left: 20px; padding-right: 20px; }
+}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>Bùi Minh Travel & Event</h1>
-  <button class="btn" onclick="openModal()">Đặt Vé</button>
+<h1>Bùi Minh Travel & Event</h1>
+<p>Hệ thống vé sự kiện & voucher du lịch cao cấp</p>
 </header>
-
-<main class="grid">
-  <article class="card">
-    <h3>Vé Máy Bay Quốc Tế</h3>
-    <p>Chặng bay đa dạng, giá ưu đãi.</p>
-    <button class="btn" onclick="openModal()">Đặt vé ngay</button>
-  </article>
-  <article class="card">
-    <h3>Voucher Nghỉ Dưỡng</h3>
-    <p>Trải nghiệm dịch vụ cao cấp.</p>
-    <button class="btn" onclick="openModal()">Đặt vé ngay</button>
-  </article>
-</main>
-
-<div id="booking-modal" class="modal-overlay">
-  <div class="modal">
-    <div class="modal-header">
-      <h2>Đặt Vé</h2>
-      <button class="close-btn" onclick="closeModal()">&times;</button>
-    </div>
-    <form id="booking-form" onsubmit="handleFormSubmit(event)">
-      <div class="form-group">
-        <label>Họ và tên</label>
-        <input type="text" id="name" required>
-      </div>
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" id="email" required>
-      </div>
-      <div class="form-group">
-        <label>Thông tin vé</label>
-        <input type="text" id="ticket" required>
-      </div>
-      <button type="submit" class="btn" style="width: 100%;">Gửi yêu cầu</button>
-    </form>
-  </div>
+<div class="filter-section">
+<button class="filter-btn active" onclick="filterCatalog('all', this)">Tất cả</button>
+<button class="filter-btn" onclick="filterCatalog('ticket', this)">Vé Sự Kiện</button>
+<button class="filter-btn" onclick="filterCatalog('voucher', this)">Voucher Nghỉ Dưỡng</button>
 </div>
-
-<a href="https://zalo.me/0365839998" class="icon-btn zalo" target="_blank">Z</a>
-<a href="https://wa.me/886937430793" class="icon-btn wa" target="_blank">W</a>
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<main class="catalog">
+<!-- Tour 1 -->
+<article class="card" data-category="ticket">
+<img class="card-img" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="BTS Ariang">
+<div class="card-body">
+<div>
+<span class="card-category">Vé Sự Kiện</span>
+<h3 class="card-title" style="margin-top: 8px;">BTS ARIRANG Tour</h3>
+</div>
+<div class="card-footer">
+<span class="card-price">3.500.000 VNĐ</span>
+<button class="btn-book" onclick="openModal('BTS ARIRANG Tour', '3.500.000 VNĐ')">Đặt Vé</button>
+</div>
+</div>
+</article>
+<!-- Tour 2 -->
+<article class="card" data-category="ticket">
+<img class="card-img" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Blackpink">
+<div class="card-body">
+<div>
+<span class="card-category">Vé Sự Kiện</span>
+<h3 class="card-title" style="margin-top: 8px;">Blackpink World Tour</h3>
+</div>
+<div class="card-footer">
+<span class="card-price">4.200.000 VNĐ</span>
+<button class="btn-book" onclick="openModal('Blackpink World Tour', '4.200.000 VNĐ')">Đặt Vé</button>
+</div>
+</div>
+</article>
+<!-- Voucher 1 -->
+<article class="card" data-category="voucher">
+<img class="card-img" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Resort">
+<div class="card-body">
+<div>
+<span class="card-category">Voucher Nghỉ Dưỡng</span>
+<h3 class="card-title" style="margin-top: 8px;">Nghỉ Dưỡng Phú Quốc</h3>
+</div>
+<div class="card-footer">
+<span class="card-price">2.800.000 VNĐ</span>
+<button class="btn-book" onclick="openModal('Nghỉ Dưỡng Phú Quốc', '2.800.000 VNĐ')">Đặt Vé</button>
+</div>
+</div>
+</article>
+</main>
+<div class="modal" id="bookingModal">
+<div class="modal-content">
+<div class="modal-header">
+<h2>Đặt Chỗ</h2>
+<button class="close-btn" onclick="closeModal()">×</button>
+</div>
+<form id="bookingForm">
+<div class="form-group">
+<label>Sản phẩm</label>
+<input type="text" id="productName" name="productName" readonly required>
+</div>
+<div class="form-group">
+<label>Giá dự kiến</label>
+<input type="text" id="productPrice" name="productPrice" readonly required>
+</div>
+<div class="form-group">
+<label>Họ và tên</label>
+<input type="text" name="customerName" placeholder="Nhập tên của bạn" required>
+</div>
+<div class="form-group">
+<label>Số điện thoại</label>
+<input type="tel" name="customerPhone" placeholder="Nhập số điện thoại" required>
+</div>
+<div class="form-group">
+<label>Email</label>
+<input type="email" name="customerEmail" placeholder="Nhập email" required>
+</div>
+<button type="submit" class="form-submit">Hoàn Tất Đặt Chỗ</button>
+</form>
+</div>
+</div>
+<div class="social-buttons">
+<a href="https://zalo.me/0365839998" class="social-btn zalo-btn" aria-label="Zalo">Z</a>
+<a href="https://wa.me/886937430793" class="social-btn whatsapp-btn" aria-label="WhatsApp">W</a>
+</div>
 <script>
-  (function() {
-    emailjs.init("Ticket13868888");
-  })();
-
-  function openModal() {
-    document.getElementById('booking-modal').style.display = 'flex';
-  }
-
-  function closeModal() {
-    document.getElementById('booking-modal').style.display = 'none';
-  }
-
-  function closeModalOutside(event) {
-    if (event.target.id === 'booking-modal') {
-      closeModal();
-    }
-  }
-  document.getElementById('booking-modal').addEventListener('click', closeModalOutside);
-
-  function handleFormSubmit(event) {
-    event.preventDefault();
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const ticket = document.getElementById('ticket').value;
-
-    emailjs.send("Ticket13868888", "Ticket13868888", {
-      from_name: name,
-      reply_to: email,
-      ticket_info: ticket
-    })
-    .then(() => {
-      alert("Đã gửi thành công");
-      closeModal();
-      document.getElementById('booking-form').reset();
-    }, (error) => {
-      alert("Lỗi khi gửi: " + JSON.stringify(error));
-    });
-  }
+(function(){
+emailjs.init("Ticket13868888");
+})();
+function filterCatalog(category, btn) {
+document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.card').forEach(card => {
+const cardCategory = card.getAttribute('data-category');
+if (category === 'all' || cardCategory === category) {
+card.style.display = 'flex';
+} else {
+card.style.display = 'none';
+}
+});
+}
+function openModal(name, price) {
+document.getElementById('productName').value = name;
+document.getElementById('productPrice').value = price;
+document.getElementById('bookingModal').classList.add('active');
+}
+function closeModal() {
+document.getElementById('bookingModal').classList.remove('active');
+}
+document.getElementById('bookingForm').addEventListener('submit', function(event) {
+event.preventDefault();
+emailjs.send("Ticket13868888", "Ticket13868888", {
+productName: document.getElementById('productName').value,
+productPrice: document.getElementById('productPrice').value,
+customerName: this.customerName.value,
+customerPhone: this.customerPhone.value,
+customerEmail: this.customerEmail.value
+})
+.then(function() {
+alert("Đặt chỗ thành công!");
+closeModal();
+}, function(error) {
+alert("Có lỗi xảy ra, vui lòng thử lại.");
+});
+});
 </script>
 </body>
 </html>
+</pre>
