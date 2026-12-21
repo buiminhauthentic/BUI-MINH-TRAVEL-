@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bùi Minh Travel & Event - Vé Sự Kiện & Voucher Du Lịch</title>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <title>Bùi Minh Travel & Event</title>
     <style>
         :root {
             --bg: #0b0d17;
@@ -14,212 +13,92 @@
             --accent: #f59e0b;
             --accent-hover: #d97706;
             --border: #1e293b;
-            --zalo: #0068ff;
-            --wa: #25d366;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            padding-bottom: 90px;
-        }
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            backdrop-filter: blur(12px);
-            background: rgba(11, 13, 23, 0.85);
-            border-bottom: 1px solid var(--border);
-            padding: 16px 20px;
-        }
-        .wrap { max-width: 1140px; margin: 0 auto; }
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        header h1 { font-size: 1.25rem; font-weight: 700; }
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-            margin-top: 12px;
-        }
-        select, input, textarea, button { font: inherit; }
-        select, input, textarea {
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text);
-            padding: 8px 12px;
-        }
-        button {
-            cursor: pointer;
-            background: var(--accent);
-            color: #000;
-            font-weight: 600;
-            border: none;
-            transition: background 0.2s;
-            border-radius: 8px;
-            padding: 8px 16px;
-        }
-        button:hover { background: var(--accent-hover); }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-            padding: 24px 20px;
-        }
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 12px;
-        }
-        .badge {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 20px;
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--accent);
-            width: fit-content;
-        }
-        .badge.warn { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
-        .card h2 { font-size: 1.1rem; line-height: 1.4; }
-        .card p { font-size: 0.9rem; color: var(--muted); }
-        .price { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; padding: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto 40px auto; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+        h1 { font-size: 1.5rem; color: var(--accent); }
+        .btn { cursor: pointer; background: var(--accent); color: #000; font-weight: 600; border: none; border-radius: 8px; padding: 12px 24px; transition: background 0.2s; }
+        .btn:hover { background: var(--accent-hover); }
 
-        /* Modal Form */
-        .modal-backdrop {
-            display: none;
+        /* Modal styling */
+        .modal-overlay {
             position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            z-index: 50;
-            align-items: center;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
             justify-content: center;
-            padding: 16px;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
         }
-        .modal-backdrop.open { display: flex; }
         .modal {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            width: 100%;
-            max-width: 480px;
+            border-radius: 12px;
             padding: 24px;
-        }
-        .modal h3 { margin-bottom: 16px; color: var(--text); }
-        .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; margin-bottom: 6px; font-size: 0.85rem; }
-        .form-group input, .form-group textarea {
             width: 100%;
-            background: var(--bg);
+            max-width: 400px;
         }
-        .form-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        /* Floating Contact */
-        .floating-contact {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 40;
-        }
-        .float-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            transition: transform 0.2s;
-        }
-        .float-btn:hover { transform: scale(1.1); }
-        .float-zalo { background: var(--zalo); }
-        .float-wa { background: var(--wa); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .close-btn { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 0.875rem; }
+        .form-group input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
     </style>
 </head>
 <body>
 
-    <div class="wrap">
-        <header>
-            <div class="header-top">
-                <h1>Bùi Minh Travel & Event</h1>
-                <div class="controls">
-                    <button onclick="openModal()">Đặt vé</button>
-                    <a href="https://zalo.me/0365839998" class="badge">Zalo</a>
-                </div>
+    <header>
+        <h1>Bùi Minh Travel & Event</h1>
+        <button class="btn" onclick="openModal()">Đặt vé</button>
+    </header>
+
+    <div id="booking-modal" class="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>Đặt Vé</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
             </div>
-        </header>
-
-        <main id="ticketGrid" class="grid">
-            <!-- Dữ liệu vé sẽ hiển thị ở đây -->
-        </main>
-    </div>
-
-    <div id="booking-modal" class="modal-backdrop">
-        <div class="modal">
-            <h3>Đặt vé</h3>
-            <form onsubmit="handleFormSubmit(event)">
+            <form id="booking-form" onsubmit="handleFormSubmit(event)">
                 <div class="form-group">
-                    <label>Họ tên</label>
-                    <input type="text" id="name" required placeholder="Nhập họ tên của bạn">
+                    <label>Họ và tên</label>
+                    <input type="text" id="name" required placeholder="Nhập tên của bạn">
                 </div>
                 <div class="form-group">
                     <label>Email</label>
-                    <input type="email" id="email" required placeholder="Nhập email nhận vé">
+                    <input type="email" id="email" required placeholder="Nhập email">
                 </div>
                 <div class="form-group">
                     <label>Thông tin vé</label>
-                    <input type="text" id="ticket" required placeholder="Tên vé muốn đặt">
+                    <input type="text" id="ticket" required value="VE MAY BAY CAMBO DU LICH GIA RE">
                 </div>
-                <div class="form-actions">
-                    <button type="button" onclick="closeModal()" style="background: transparent; color: var(--muted);">Hủy</button>
-                    <button type="submit">Gửi yêu cầu</button>
-                </div>
+                <button type="submit" class="btn" style="width: 100%;">Gửi yêu cầu</button>
             </form>
         </div>
     </div>
 
-    <div class="floating-contact">
-        <a href="https://zalo.me/0365839998" class="float-btn float-zalo" title="Zalo">Z</a>
-        <a href="https://wa.me/886937430793" class="float-btn float-wa" title="WhatsApp">W</a>
-    </div>
-
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script>
         (function() {
             emailjs.init("Ticket13868888");
         })();
 
         function openModal() {
-            document.getElementById('booking-modal').classList.add('open');
+            document.getElementById('booking-modal').style.display = 'flex';
         }
 
         function closeModal() {
-            document.getElementById('booking-modal').classList.remove('open');
+            document.getElementById('booking-modal').style.display = 'none';
+        }
+
+        function closeModalOutside(event) {
+            if (event.target.id === 'booking-modal') {
+                closeModal();
+            }
         }
 
         function handleFormSubmit(event) {
@@ -236,6 +115,7 @@
             .then(() => {
                 alert("Đã gửi thành công!");
                 closeModal();
+                document.getElementById('booking-form').reset();
             }, (error) => {
                 alert("Lỗi khi gửi: " + JSON.stringify(error));
             });
@@ -243,3 +123,44 @@
     </script>
 </body>
 </html>
+    <main class="grid">
+        <!-- Vé máy bay -->
+        <article class="card">
+            <div>
+                <span class="badge">VÉ MÁY BAY</span>
+                <h2>Vé Khứ Hồi Hà Nội - Đài Bắc</h2>
+                <p>Hãng bay: Vietnam Airlines - Hạng phổ thông</p>
+            </div>
+            <div style="margin-top: 15px;">
+                <p style="font-size: 1.2rem; font-weight: bold; color: var(--accent);">5.200.000đ</p>
+                <button class="btn" style="width: 100%; margin-top: 10px;" onclick="openModal()">Chọn vé</button>
+            </div>
+        </article>
+
+        <!-- Voucher du lịch -->
+        <article class="card">
+            <div>
+                <span class="badge ward">VOUCHER</span>
+                <h2>Combo Nghỉ Dưỡng Đà Nẵng 3N2Đ</h2>
+                <p>Khách sạn 5 sao + Vé tham quan</p>
+            </div>
+            <div style="margin-top: 15px;">
+                <p style="font-size: 1.2rem; font-weight: bold; color: var(--accent);">3.500.000đ</p>
+                <button class="btn" style="width: 100%; margin-top: 10px;" onclick="openModal()">Xem chi tiết</button>
+            </div>
+        </article>
+    </main>
+    <html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bùi Minh Travel & Event</title>
+    <style>
+        :root {
+            --bg: #0b0d17;
+            --card-bg: #14182b;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --border: #1e293b;
