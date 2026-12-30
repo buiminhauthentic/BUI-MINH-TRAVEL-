@@ -328,66 +328,164 @@ font-size: 1.5rem;
 <input type="text" id="productPrice" name="productPrice" readonly required>
 </div>
 <div class="form-group">
-<label>Họ và tên</label>
-<input type="text" name="customerName" placeholder="Nhập tên của bạn" required>
+<html lang="vi"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bùi Minh Travel &amp; Event</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:#f6f8fb;color:#14213d}
+header{background:linear-gradient(135deg,#0b2a5b,#0e7490);color:#fff;padding:56px 20px;text-align:center}
+header h1{font-size:clamp(28px,5vw,46px);font-weight:800}
+header p{opacity:.9;margin-top:10px}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:24px 16px}
+.filters button{border:0;padding:10px 18px;border-radius:999px;background:#fff;cursor:pointer;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.filters button.active{background:#0e7490;color:#fff}
+.grid{max-width:1180px;margin:auto;padding:0 16px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.08)}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card .body{padding:18px}
+.tag{font-size:12px;color:#0e7490;font-weight:700;text-transform:uppercase}
+.card h3{margin:6px 0}
+.price{color:#dc2626;font-weight:800;font-size:20px;margin:12px 0}
+.book{width:100%;border:0;background:#f59e0b;color:#fff;padding:13px;border-radius:12px;font-weight:800;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.box{background:#fff;width:100%;max-width:460px;border-radius:18px;padding:24px;max-height:92vh;overflow:auto}
+.box input,.box textarea,.box select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
+.box button{width:100%;padding:13px;border:0;border-radius:12px;background:#0e7490;color:#fff;font-weight:800;cursor:pointer}
+.close{float:right;background:none!important;color:#333!important;width:auto!important;font-size:22px;padding:0!important}
+.social{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:40}
+.social a{background:#fff;padding:12px 16px;border-radius:999px;text-decoration:none;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.18);color:#14213d}
+footer{text-align:center;padding:28px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>Bùi Minh Travel &amp; Event</h1>
+<p>Tour du lịch • Vé máy bay • Sự kiện • Đặt lịch tư vấn nhanh qua Zalo / WhatsApp</p>
+</header>
+
+<div class="filters">
+<button class="" onclick="filterItems('all',this)">Tất cả</button>
+<button onclick="filterItems('tour',this)" class="">Tour</button>
+<button onclick="filterItems('flight',this)" class="">Vé máy bay</button>
+<button onclick="filterItems('event',this)" class="active">Sự kiện</button>
 </div>
-<div class="form-group">
-<label>Số điện thoại</label>
-<input type="tel" name="customerPhone" placeholder="Nhập số điện thoại" required>
-</div>
-<div class="form-group">
-<label>Email</label>
-<input type="email" name="customerEmail" placeholder="Nhập email" required>
-</div>
-<button type="submit" class="form-submit">Hoàn Tất Đặt Chỗ</button>
+
+<main class="grid" id="grid">
+ <article class="card"><img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=900" alt="Tổ chức sự kiện / Hội nghị">
+ <div class="body"><div class="tag">Sự kiện</div><h3>Tổ chức sự kiện / Hội nghị</h3>
+ <div class="price">Báo giá theo yêu cầu</div>
+ <button class="book" onclick="openModal('Tổ chức sự kiện / Hội nghị')">Đặt ngay</button></div></article>
+ <article class="card"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900" alt="Đặt lịch tư vấn 1-1">
+ <div class="body"><div class="tag">Đặt lịch</div><h3>Đặt lịch tư vấn 1-1</h3>
+ <div class="price">Miễn phí</div>
+ <button class="book" onclick="openModal('Đặt lịch tư vấn 1-1')">Đặt ngay</button></div></article></main>
+<footer>© Bùi Minh Travel &amp; Event — Ceobuiminhaesthentic@hotmail.com</footer>
+
+<div class="modal" id="modal">
+<div class="box">
+<button class="close" onclick="closeModal()">×</button>
+<h2>Đặt chỗ / Đặt lịch</h2>
+<form id="bookingForm">
+<input id="service" readonly="">
+<input id="name" placeholder="Họ và tên *" required="">
+<input id="phone" placeholder="Số điện thoại / Zalo *" required="">
+<input id="email" type="email" placeholder="Email của bạn">
+<input id="date" type="date" required="">
+<select id="guests"><option>1 người</option><option>2 người</option><option>3-5 người</option><option>Trên 5 người</option></select>
+<textarea id="note" placeholder="Ghi chú thêm"></textarea>
+<button type="submit" id="submitBtn">Gửi yêu cầu đặt chỗ</button>
 </form>
+<p id="msg" style="margin-top:12px"></p>
 </div>
 </div>
-<div class="social-buttons">
-<a href="https://zalo.me/0365839998" class="social-btn zalo-btn" aria-label="Zalo">Z</a>
-<a href="https://wa.me/886937430793" class="social-btn whatsapp-btn" aria-label="WhatsApp">W</a>
+
+<div class="social">
+<a href="https://zalo.me/0365839998" target="_blank">💬 Zalo</a>
+<a href="https://wa.me/886937430793" target="_blank">🟢 WhatsApp</a>
+<a href="mailto:Ceobuiminhaesthentic@hotmail.com">✉️ Email</a>
 </div>
+
 <script>
-(function(){
-emailjs.init("Ticket13868888");
-})();
-function filterCatalog(category, btn) {
-document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-document.querySelectorAll('.card').forEach(card => {
-const cardCategory = card.getAttribute('data-category');
-if (category === 'all' || cardCategory === category) {
-card.style.display = 'flex';
-} else {
-card.style.display = 'none';
+// ===== THAY 3 DÒNG NÀY BẰNG KEY EMAILJS CỦA BẠN =====
+const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+// =====================================================
+
+if(window.emailjs && !EMAILJS_PUBLIC_KEY.includes("YOUR_")) emailjs.init(EMAILJS_PUBLIC_KEY);
+
+const items=[
+{type:"tour",tag:"Tour Đài Loan",name:"Tour Đài Bắc - Cửu Phần 3N2Đ",price:"Liên hệ",img:"https://images.unsplash.com/photo-1508001300233-2fb3f4f6d9b8?w=900"},
+{type:"tour",tag:"Tour Việt Nam",name:"Tour Hà Nội - Hạ Long 3N2Đ",price:"Liên hệ",img:"https://images.unsplash.com/photo-1528127269322-539801943592?w=900"},
+{type:"flight",tag:"Vé máy bay",name:"Vé Đài Loan ⇄ Việt Nam",price:"Giá tốt mỗi ngày",img:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900"},
+{type:"event",tag:"Sự kiện",name:"Tổ chức sự kiện / Hội nghị",price:"Báo giá theo yêu cầu",img:"https://images.unsplash.com/photo-1511578314322-379afb476865?w=900"},
+{type:"tour",tag:"Tour Nhật Bản",name:"Tour Tokyo - Núi Phú Sĩ",price:"Liên hệ",img:"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900"},
+{type:"event",tag:"Đặt lịch",name:"Đặt lịch tư vấn 1-1",price:"Miễn phí",img:"https://images.unsplash.com/photo-1552664730-d307ca884978?w=900"}
+];
+
+function render(list){
+ document.getElementById('grid').innerHTML=list.map(i=>`
+ <article class="card"><img src="${i.img}" alt="${i.name}">
+ <div class="body"><div class="tag">${i.tag}</div><h3>${i.name}</h3>
+ <div class="price">${i.price}</div>
+ <button class="book" onclick="openModal('${i.name}')">Đặt ngay</button></div></article>`).join('');
 }
-});
+render(items);
+
+function filterItems(type,btn){
+ document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ render(type==='all'?items:items.filter(i=>i.type===type));
 }
-function openModal(name, price) {
-document.getElementById('productName').value = name;
-document.getElementById('productPrice').value = price;
-document.getElementById('bookingModal').classList.add('active');
-}
-function closeModal() {
-document.getElementById('bookingModal').classList.remove('active');
-}
-document.getElementById('bookingForm').addEventListener('submit', function(event) {
-event.preventDefault();
-emailjs.send("Ticket13868888", "Ticket13868888", {
-productName: document.getElementById('productName').value,
-productPrice: document.getElementById('productPrice').value,
-customerName: this.customerName.value,
-customerPhone: this.customerPhone.value,
-customerEmail: this.customerEmail.value
-})
-.then(function() {
-alert("Đặt chỗ thành công!");
-closeModal();
-}, function(error) {
-alert("Có lỗi xảy ra, vui lòng thử lại.");
-});
+function openModal(name){document.getElementById('service').value=name;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
+document.getElementById('bookingForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const btn=document.getElementById('submitBtn'),msg=document.getElementById('msg');
+ const v=id=>document.getElementById(id).value; const data={service:v('service'),name:v('name'),phone:v('phone'),email:v('email'),date:v('date'),guests:v('guests'),note:v('note'),to_email:'Ceobuiminhaesthentic@hotmail.com'};
+ btn.disabled=true;btn.textContent="Đang gửi...";
+ try{
+   if(EMAILJS_PUBLIC_KEY.includes("YOUR_")) throw new Error("Chưa gắn EmailJS");
+   await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,data);
+   msg.textContent="✅ Đã gửi thành công! Bên mình sẽ liên hệ lại sớm.";
+   e.target.reset();
+ }catch(err){
+   msg.innerHTML='⚠️ Chưa gửi được qua EmailJS. Bấm Zalo để gửi nhanh: <a href="https://zalo.me/0365839998" target="_blank">0365839998</a>';
+ }
+ btn.disabled=false;btn.textContent="Gửi yêu cầu đặt chỗ";
 });
 </script>
-</body>
-</html>
-</pre>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+
+</body></html>
+
+
