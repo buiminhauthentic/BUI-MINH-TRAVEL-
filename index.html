@@ -3900,7 +3900,7 @@ Thử đổi từ khóa hoặc chọn lại danh mục khác nhé.
 <div class="wrap">
 <div class="sec-head">
 <h2 id="about-title">Giới thiệu <em>Event &amp; Travel</em></h2>
-<p><strong>Event &amp; Travel Ticket Booking System</strong> — Hệ thống đặt vé Sự kiện &amp; Du lịch, vận hành bởi <strong>Bùi Minh Travel &amp; Event</strong>. Doanh nghiệp đầu tư thương mại vận hành / Operating investment &amp; trading business: <strong>Bùi Minh Aesthentic Co., Ltd</strong> · Mã số thuế doanh nghiệp (MST / Business Tax ID): <strong>23810592</strong>.</p>
+<p><strong>Event &amp; Travel Ticket Booking System</strong> — Hệ thống đặt vé Sự kiện &amp; Du lịch, vận hành bởi <strong>Bùi Minh Travel &amp; Event</strong>. Doanh nghiệp đầu tư thương mại vận hành / Operating investment &amp; trading business: <strong>Bùi Minh Aesthentic Co., Ltd</strong> · Mã số thuế doanh nghiệp (MST / Business Tax ID): <strong>23810592</strong>. Được cấp phép kinh doanh dịch vụ du lịch từ năm <strong>2021</strong> / Licensed travel service business since <strong>2021</strong>.</p>
 </div>
 <div class="about-grid">
 <div>
@@ -4807,7 +4807,7 @@ Bùi Minh Travel &amp; Event là nhà phân phối lại vé (ticket redistribut
 <div>
 <div class="foot-brand"><svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#et-logo"/></svg>Event &amp; Travel Ticket Booking System</div>
 <p>Hệ thống vé sự kiện, tour du lịch &amp; voucher nghỉ dưỡng cao cấp — tư vấn hạng vé, lịch trình và gói nghỉ phù hợp với từng khách hàng.</p>
-<p><strong>Vận hành bởi Bùi Minh Travel &amp; Event.</strong><br>Doanh nghiệp đầu tư thương mại / Investment &amp; trading business: <strong>Bùi Minh Aesthentic Co., Ltd</strong><br>Mã số thuế doanh nghiệp (MST / Business Tax ID): <strong>23810592</strong><br>Lĩnh vực: vé sự kiện, tour du lịch, du lịch thẩm mỹ (aesthetic/medical tourism), voucher nghỉ dưỡng.</p>
+<p><strong>Vận hành bởi Bùi Minh Travel &amp; Event.</strong><br>Doanh nghiệp đầu tư thương mại / Investment &amp; trading business: <strong>Bùi Minh Aesthentic Co., Ltd</strong><br>Mã số thuế doanh nghiệp (MST / Business Tax ID): <strong>23810592</strong><br>Được cấp phép kinh doanh dịch vụ du lịch từ năm <strong>2021</strong> / Licensed travel service business since <strong>2021</strong>.<br>Lĩnh vực: vé sự kiện, tour du lịch, du lịch thẩm mỹ (aesthetic/medical tourism), voucher nghỉ dưỡng.</p>
 <div class="foot-contact">
 <a href="tel:+84907921881">Hotline: 0907 921 881</a>
 <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">Zalo: 0365 839 998</a>
@@ -6648,15 +6648,7 @@ scheduleRefresh();
    (/event-travel-ticket-booking/), khong bao gio ve goc
    eventbookingvn.github.io (trang 404). */
 function authRedirectTo(){
-try {
-if (/\.github\.io$/i.test(window.location.hostname))
-return window.location.origin + "/event-travel-ticket-booking/";
-var path = window.location.pathname || "/";
-if (!/\/$/.test(path)) path = path.replace(/[^/]*$/, "");
-return window.location.origin + path;
-} catch (e) {
 return "https://eventbookingvn.github.io/event-travel-ticket-booking/";
-}
 }
 var auth = {
 _redirectTo: authRedirectTo,
@@ -7129,7 +7121,7 @@ window.addEventListener("pageshow", resetGoogleBtn);
 googleBtn.addEventListener("click", function(){
 var redirectTo = (sb && sb.auth._redirectTo)
 ? sb.auth._redirectTo()
-: window.location.origin + "/event-travel-ticket-booking/";
+: "https://eventbookingvn.github.io/event-travel-ticket-booking/";
 var authorizeUrl = SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" +
 encodeURIComponent(redirectTo);
 googleBtn.disabled = true;
@@ -7368,7 +7360,7 @@ var email = document.getElementById("forgot-email").value.trim().toLowerCase();
 setBusy(forgotForm, true, "Đang gửi email…");
 sb.auth.resetPasswordForEmail(email, {
 redirectTo: sb.auth._redirectTo ? sb.auth._redirectTo()
-: window.location.origin + "/event-travel-ticket-booking/"
+: "https://eventbookingvn.github.io/event-travel-ticket-booking/"
 }).then(function(res){
 setBusy(forgotForm, false);
 if (res.error){ showError(friendlyError(res.error, "Chưa gửi được email đặt lại mật khẩu.")); return; }
