@@ -223,6 +223,20 @@ form[aria-busy="true"] .acc-submit::after{content:"";display:inline-block;width:
 .tier-path .tp-step.next{border-style:dashed}
 .tier-path .tp-arrow{color:var(--muted);font-weight:800}
 .tier-path .tp-note{flex-basis:100%;font-size:13px;color:var(--muted)}
+
+/* Liên hệ hỗ trợ (khu tài khoản) */
+.support-contact{background:var(--bg);border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:var(--radius);padding:22px 24px;margin-bottom:22px}
+.support-contact h3{margin:0 0 6px;font-size:19px}
+.support-contact p{margin:0;color:var(--muted);font-size:14.5px}
+.support-contact p strong{color:var(--ink);overflow-wrap:anywhere}
+.support-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.support-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);overflow-wrap:anywhere;text-align:center}
+.support-actions a:hover{filter:brightness(1.06)}
+.support-actions a.sup-hotline{background:linear-gradient(145deg,var(--gold-2),var(--gold));color:var(--navy);border-color:transparent}
+.support-actions a.sup-zalo{background:#0068ff;color:#fff;border-color:transparent}
+.support-actions a.sup-wa{background:#1faa55;color:#fff;border-color:transparent}
+.support-actions a.sup-mail{background:var(--navy-2);color:#fff;border-color:rgba(245,193,92,.45)}
+@media (max-width:560px){.support-contact{padding:18px}.support-actions a{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -248,7 +262,7 @@ form[aria-busy="true"] .acc-submit::after{content:"";display:inline-block;width:
 <a href="tel:+84907921881">Hotline: 0907 921 881</a>
 <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">Zalo: 0365 839 998</a>
 <a href="https://wa.me/886937430793" target="_blank" rel="noopener">WhatsApp: +886 937 430 793</a>
-<a class="tb-mail" href="mailto:buiminhaesthentic@hotmail.com">buiminhaesthentic@hotmail.com</a>
+<a class="tb-mail" href="mailto:booking.eventtravel@hotmail.com">booking.eventtravel@hotmail.com</a>
 <nav class="topbar-links" aria-label="Thông tin chính thức">
 <a href="#kenh-chinh-hang">Kênh chính hãng</a>
 <a href="#thanh-toan">Thanh toán</a>
@@ -3520,6 +3534,17 @@ Thử đổi từ khóa hoặc chọn lại danh mục khác nhé.
 </div>
 </div>
 
+<div class="support-contact" aria-labelledby="account-support-title">
+<h3 id="account-support-title">Liên hệ hỗ trợ</h3>
+<p>Cần hỗ trợ về tài khoản, đặt vé, tour hoặc voucher? Liên hệ Bùi Minh qua email <strong>booking.eventtravel@hotmail.com</strong>, <strong>Hotline 0907 921 881</strong>, <strong>Zalo 0365 839 998</strong> hoặc <strong>WhatsApp +886 937 430 793</strong>.</p>
+<div class="support-actions">
+<a class="sup-mail" href="mailto:booking.eventtravel@hotmail.com">Email: booking.eventtravel@hotmail.com</a>
+<a class="sup-hotline" href="tel:+84907921881">Hotline: 0907 921 881</a>
+<a class="sup-zalo" href="https://zalo.me/0365839998" target="_blank" rel="noopener">Zalo: 0365 839 998</a>
+<a class="sup-wa" href="https://wa.me/886937430793?text=Xin%20ch%C3%A0o%20B%C3%B9i%20Minh%20Travel%20%26%20Event%2C%20m%C3%ACnh%20mu%E1%BB%91n%20%C4%91%C6%B0%E1%BB%A3c%20t%C6%B0%20v%E1%BA%A5n%20v%C3%A9%20s%E1%BB%B1%20ki%E1%BB%87n%20%2F%20tour%20du%20l%E1%BB%8Bch%20%E1%BA%A1." target="_blank" rel="noopener">WhatsApp: +886 937 430 793</a>
+</div>
+</div>
+
 <div class="tiers" aria-label="Hạng khách hàng và quyền lợi">
 <div class="tier" data-tier-card="Thường">
 <span class="tier-now">Hạng của bạn</span>
@@ -3620,7 +3645,7 @@ Thử đổi từ khóa hoặc chọn lại danh mục khác nhé.
 <div class="wrap">
 <div class="sec-head">
 <h2 id="booking-title">Đặt vé <em>&amp; gửi yêu cầu tư vấn</em></h2>
-<p>Điền thông tin bên dưới, <strong>kiểm tra và xác nhận lại toàn bộ thông tin</strong>, rồi mới chuyển sang bước thanh toán. Chỉ khi bạn bấm xác nhận, yêu cầu mới được gửi về hộp thư Hotmail <strong>tikket.evenst@hotmail.com</strong> của Bùi Minh Travel &amp; Event — áp dụng cho vé sự kiện, tour, voucher nghỉ dưỡng và hỗ trợ visa.</p>
+<p>Điền thông tin bên dưới, <strong>kiểm tra và xác nhận lại toàn bộ thông tin</strong>, rồi mới chuyển sang bước thanh toán. Chỉ khi bạn bấm xác nhận, yêu cầu mới được gửi tới Bùi Minh Travel &amp; Event (email liên hệ chính thức: <strong>booking.eventtravel@hotmail.com</strong>) — áp dụng cho vé sự kiện, tour, voucher nghỉ dưỡng và hỗ trợ visa.</p>
 <ol class="booking-flow" aria-label="Các bước đặt vé"><li><b>1</b> Điền thông tin</li><li><b>2</b> Xác nhận thông tin</li><li><b>3</b> Thanh toán</li></ol>
 <p class="booking-soldout-note"><strong>Hạng vé đã hết vẫn hỏi thêm được:</strong> hạng ghi “Hết vé” là đã hết trên kênh chính thức — bạn vẫn có thể liên hệ Bùi Minh qua Zalo, WhatsApp hoặc form này để hỏi thêm vé/đặt vé bổ sung (ghi rõ sự kiện và hạng vé). Đây là yêu cầu hỏi thêm/danh sách chờ, chưa đảm bảo có vé; Bùi Minh kiểm tra nguồn vé hợp lệ và xác nhận lại trước khi bạn thanh toán.</p>
 </div>
@@ -3795,7 +3820,7 @@ Thông tin xuất hóa đơn (không bắt buộc)
 </form>
 <div class="preview">
 <h3>Nội dung yêu cầu của bạn</h3>
-<p class="hint">Tự động cập nhật theo thông tin bạn điền, gửi tới tikket.evenst@hotmail.com.</p>
+<p class="hint">Tự động cập nhật theo thông tin bạn điền và gửi tới Bùi Minh Travel &amp; Event khi bạn xác nhận.</p>
 <pre id="preview-text"></pre>
 <a class="btn btn-gold" id="send-btn" href="mailto:tikket.evenst@hotmail.com">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
@@ -3806,8 +3831,8 @@ Thông tin xuất hóa đơn (không bắt buộc)
 Sao chép nội dung yêu cầu
 </button>
 <button type="button" class="btn btn-ghost" id="submit-request-btn">Lưu yêu cầu vào tài khoản</button>
-<p class="email-note" id="emailjs-note" role="status" aria-live="polite">Bấm <strong>“Xem lại &amp; xác nhận thông tin”</strong> để kiểm tra lại đặt chỗ. Chỉ sau khi bạn xác nhận, yêu cầu mới được gửi về <strong>tikket.evenst@hotmail.com</strong> và trang chuyển sang bước thanh toán.</p>
-<a class="mailto-fallback" id="mailto-link" href="mailto:tikket.evenst@hotmail.com" hidden>Mở ứng dụng email của bạn để gửi tới tikket.evenst@hotmail.com</a>
+<p class="email-note" id="emailjs-note" role="status" aria-live="polite">Bấm <strong>“Xem lại &amp; xác nhận thông tin”</strong> để kiểm tra lại đặt chỗ. Chỉ sau khi bạn xác nhận, yêu cầu mới được gửi tới Bùi Minh Travel &amp; Event và trang chuyển sang bước thanh toán.</p>
+<a class="mailto-fallback" id="mailto-link" href="mailto:tikket.evenst@hotmail.com" hidden>Mở ứng dụng email của bạn để gửi yêu cầu đặt chỗ</a>
 </div>
 </div>
 <div class="order-confirmation" id="order-confirmation" role="status" aria-live="polite">
@@ -4167,7 +4192,7 @@ Bùi Minh Travel &amp; Event ưu tiên hỗ trợ khách đặt vé qua các kê
 <summary><span class="policy-num">6</span>Hủy, hoàn &amp; đổi — Hoàn hủy vé<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="policy-body">
 <h4>Cách yêu cầu hủy/hoàn</h4>
-<p>Liên hệ Hotline <a href="tel:+84907921881">0907 921 881</a>, Zalo <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">0365 839 998</a>, WhatsApp <a href="https://wa.me/886937430793" target="_blank" rel="noopener">+886 937 430 793</a> hoặc email <a href="mailto:buiminhaesthentic@hotmail.com">buiminhaesthentic@hotmail.com</a>, cung cấp họ tên người đặt, số điện thoại, tên sự kiện/tour, hạng vé và biên lai thanh toán. Bùi Minh kiểm tra điều kiện hủy với ban tổ chức/nhà cung cấp và xác nhận mức hoàn (nếu có) trước khi xử lý.</p>
+<p>Liên hệ Hotline <a href="tel:+84907921881">0907 921 881</a>, Zalo <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">0365 839 998</a>, WhatsApp <a href="https://wa.me/886937430793" target="_blank" rel="noopener">+886 937 430 793</a> hoặc email <a href="mailto:booking.eventtravel@hotmail.com">booking.eventtravel@hotmail.com</a>, cung cấp họ tên người đặt, số điện thoại, tên sự kiện/tour, hạng vé và biên lai thanh toán. Bùi Minh kiểm tra điều kiện hủy với ban tổ chức/nhà cung cấp và xác nhận mức hoàn (nếu có) trước khi xử lý.</p>
 <h4>Các trường hợp</h4>
 <ul>
 <li><strong>Khách chủ động hủy:</strong> việc hủy/hoàn tuân theo chính sách của ban tổ chức, hãng hàng không, khách sạn hoặc nhà cung cấp tương ứng; phí hủy (nếu có) theo chính sách đó và được thông báo trước khi khách quyết định hủy. Nhiều vé sự kiện theo quy định của ban tổ chức là không hoàn, không đổi sau khi đã phát hành.</li>
@@ -4202,7 +4227,7 @@ Bùi Minh Travel &amp; Event ưu tiên hỗ trợ khách đặt vé qua các kê
 <details class="policy-item">
 <summary><span class="policy-num">9</span>Khiếu nại &amp; hỗ trợ<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="policy-body">
-<p>Mọi thắc mắc, khiếu nại về đặt chỗ, thanh toán hoặc hoàn hủy, liên hệ: Hotline <a href="tel:+84907921881">0907 921 881</a> · Zalo <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">0365 839 998</a> · WhatsApp <a href="https://wa.me/886937430793" target="_blank" rel="noopener">+886 937 430 793</a> · Email <a href="mailto:buiminhaesthentic@hotmail.com">buiminhaesthentic@hotmail.com</a>. Bùi Minh tiếp nhận và phản hồi trong giờ làm việc; trường hợp cần đối soát với ban tổ chức/nhà cung cấp, Bùi Minh thông báo thời gian xử lý dự kiến và cập nhật tiến độ cho khách.</p>
+<p>Mọi thắc mắc, khiếu nại về đặt chỗ, thanh toán hoặc hoàn hủy, liên hệ: Hotline <a href="tel:+84907921881">0907 921 881</a> · Zalo <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">0365 839 998</a> · WhatsApp <a href="https://wa.me/886937430793" target="_blank" rel="noopener">+886 937 430 793</a> · Email <a href="mailto:booking.eventtravel@hotmail.com">booking.eventtravel@hotmail.com</a>. Bùi Minh tiếp nhận và phản hồi trong giờ làm việc; trường hợp cần đối soát với ban tổ chức/nhà cung cấp, Bùi Minh thông báo thời gian xử lý dự kiến và cập nhật tiến độ cho khách.</p>
 </div>
 </details>
 <details class="policy-item">
@@ -4223,14 +4248,14 @@ Bùi Minh Travel &amp; Event ưu tiên hỗ trợ khách đặt vé qua các kê
 <section class="contact-final" id="lien-he" aria-labelledby="contact-title">
 <div class="wrap">
 <div class="sec-head">
-<h2 id="contact-title">Liên hệ <em>Bùi Minh Travel &amp; Event</em></h2>
-<p>Cần tư vấn nhanh về vé sự kiện, tour du lịch hoặc voucher nghỉ dưỡng? Gọi <strong>Hotline 0907 921 881</strong>, nhắn <strong>Zalo 0365 839 998</strong> hoặc <strong>WhatsApp +886 937 430 793</strong> — Bùi Minh phản hồi sớm nhất có thể.</p>
+<h2 id="contact-title">Liên hệ <em>hỗ trợ</em></h2>
+<p>Cần hỗ trợ về vé sự kiện, tour du lịch, voucher nghỉ dưỡng hoặc tài khoản? Gửi email tới <strong>booking.eventtravel@hotmail.com</strong>, gọi <strong>Hotline 0907 921 881</strong>, nhắn <strong>Zalo 0365 839 998</strong> hoặc <strong>WhatsApp +886 937 430 793</strong> — Bùi Minh Travel &amp; Event phản hồi sớm nhất có thể.</p>
 </div>
 <div class="contact-chips">
 <a class="chip-hotline" href="tel:+84907921881">Hotline: 0907 921 881</a>
 <a class="chip-zalo" href="https://zalo.me/0365839998" target="_blank" rel="noopener">Zalo: 0365 839 998</a>
 <a class="chip-wa" href="https://wa.me/886937430793?text=Xin%20ch%C3%A0o%20B%C3%B9i%20Minh%20Travel%20%26%20Event%2C%20m%C3%ACnh%20mu%E1%BB%91n%20%C4%91%C6%B0%E1%BB%A3c%20t%C6%B0%20v%E1%BA%A5n%20v%C3%A9%20s%E1%BB%B1%20ki%E1%BB%87n%20%2F%20tour%20du%20l%E1%BB%8Bch%20%E1%BA%A1." target="_blank" rel="noopener">WhatsApp: +886 937 430 793</a>
-<a href="mailto:buiminhaesthentic@hotmail.com">buiminhaesthentic@hotmail.com</a>
+<a href="mailto:booking.eventtravel@hotmail.com">Email: booking.eventtravel@hotmail.com</a>
 </div>
 </div>
 </section>
@@ -4246,7 +4271,7 @@ Bùi Minh Travel &amp; Event ưu tiên hỗ trợ khách đặt vé qua các kê
 <a href="tel:+84907921881">Hotline: 0907 921 881</a>
 <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">Zalo: 0365 839 998</a>
 <a href="https://wa.me/886937430793?text=Xin%20ch%C3%A0o%20B%C3%B9i%20Minh%20Travel%20%26%20Event%2C%20m%C3%ACnh%20mu%E1%BB%91n%20%C4%91%C6%B0%E1%BB%A3c%20t%C6%B0%20v%E1%BA%A5n%20v%C3%A9%20s%E1%BB%B1%20ki%E1%BB%87n%20%2F%20tour%20du%20l%E1%BB%8Bch%20%E1%BA%A1." target="_blank" rel="noopener">WhatsApp: +886 937 430 793</a>
-<a href="mailto:buiminhaesthentic@hotmail.com">buiminhaesthentic@hotmail.com</a>
+<a href="mailto:booking.eventtravel@hotmail.com">booking.eventtravel@hotmail.com</a>
 </div>
 </div>
 <nav aria-label="Danh mục và dịch vụ">
@@ -4330,7 +4355,8 @@ biến {{name}}, {{email}}, {{title}}, {{time}}, {{message}}.
 Chỉ dùng Public Key ở phía trình duyệt — TUYỆT ĐỐI không đưa
 Private Key của EmailJS vào trang web.
 ============================================================ */
-var BOOKING_EMAIL = "tikket.evenst@hotmail.com";
+var BOOKING_EMAIL = "tikket.evenst@hotmail.com"; /* hộp thư nhận form qua EmailJS — không hiển thị làm liên hệ chính thức */
+var CONTACT_EMAIL = "booking.eventtravel@hotmail.com"; /* email liên hệ chính thức hiển thị cho khách */
 var EMAILJS_PUBLIC_KEY = "loqVPbG0FbhQSy51L";
 var EMAILJS_SERVICE_ID = "Ticket13868888";
 var EMAILJS_TEMPLATE_ID = "Ticket13868888";
@@ -4561,7 +4587,7 @@ mailtoLink.href = mailto;
 EmailJS send fails; keep its href fresh while it is shown. */
 mailtoLink.hidden = !sendFailed;
 if (!sendFailed && !sending){
-emailjsNote.textContent = "Bấm “Xem lại & xác nhận thông tin” để kiểm tra lại đặt chỗ. Chỉ sau khi bạn xác nhận, yêu cầu mới được gửi về " + BOOKING_EMAIL + " và trang chuyển sang bước thanh toán.";
+emailjsNote.textContent = "Bấm “Xem lại & xác nhận thông tin” để kiểm tra lại đặt chỗ. Chỉ sau khi bạn xác nhận, yêu cầu mới được gửi tới Bùi Minh Travel & Event và trang chuyển sang bước thanh toán.";
 }
 }
 
@@ -4624,7 +4650,7 @@ div.appendChild(dt); div.appendChild(dd); dl.appendChild(div);
 lastConfirmationText = "XÁC NHẬN ĐẶT HÀNG — BÙI MINH TRAVEL & EVENT\n" +
 rows.map(function(r){ return r[0] + ": " + r[1]; }).join("\n") +
 "\n\nĐây là xác nhận đặt hàng, không phải hóa đơn thuế. Hóa đơn điện tử (VAT) được xuất theo thông tin khách cung cấp sau khi thanh toán hoàn tất và gửi qua email." +
-"\nHotline: 0907 921 881 · Zalo: 0365 839 998 · WhatsApp: +886 937 430 793 · buiminhaesthentic@hotmail.com";
+"\nLiên hệ hỗ trợ: " + CONTACT_EMAIL + " · Hotline: 0907 921 881 · Zalo: 0365 839 998 · WhatsApp: +886 937 430 793";
 panel.classList.add("show");
 if (!skipScroll) panel.scrollIntoView({ behavior: "smooth", block: "center" });
 }
@@ -4888,22 +4914,21 @@ notes: [data.notes, "Mã đặt hàng: " + orderCode, amountNote, data.deliveryT
 sending = true;
 sendBtn.setAttribute("aria-disabled", "true");
 sendBtnLabel.textContent = "Đang gửi yêu cầu…";
-emailjsNote.textContent = "Đang gửi yêu cầu về " + BOOKING_EMAIL + ", bạn chờ một chút nhé…";
+emailjsNote.textContent = "Đang gửi yêu cầu tới Bùi Minh Travel & Event, bạn chờ một chút nhé…";
 function finish(ok){
 sending = false;
 sendFailed = !ok;
 sendBtn.removeAttribute("aria-disabled");
 sendBtnLabel.textContent = "Xem lại & xác nhận thông tin";
 if (ok){
-emailjsNote.textContent = "Đã gửi yêu cầu thành công về " + BOOKING_EMAIL + "! Mã đặt hàng của bạn: " + orderCode + ". Bùi Minh sẽ liên hệ lại với bạn sớm nhất.";
+emailjsNote.textContent = "Đã gửi yêu cầu thành công! Mã đặt hàng của bạn: " + orderCode + ". Bùi Minh sẽ liên hệ lại với bạn sớm nhất. Cần hỗ trợ: " + CONTACT_EMAIL + " · Hotline 0907 921 881.";
 mailtoLink.hidden = true;
 showOrderConfirmation(orderCode, data, true);
 pendingOrderCode = "";
 goToPayment(orderCode, data);
 showToast("Đã gửi yêu cầu! Mã đặt hàng " + orderCode + " — mời bạn xem bước thanh toán bên dưới.");
 } else {
-emailjsNote.textContent = "Chưa gửi tự động được. Bạn bấm liên kết mở ứng dụng email bên dưới để gửi tới " +
-BOOKING_EMAIL + ", hoặc bấm “Sao chép nội dung yêu cầu” rồi gửi qua Zalo/email giúp mình nhé.";
+emailjsNote.textContent = "Chưa gửi tự động được. Bạn bấm liên kết mở ứng dụng email bên dưới để gửi yêu cầu, hoặc bấm “Sao chép nội dung yêu cầu” rồi gửi qua Zalo hoặc email " + CONTACT_EMAIL + " giúp mình nhé.";
 renderPreview(); /* refresh + reveal the mailto fallback */
 showToast("Chưa gửi tự động được — bạn dùng liên kết mở ứng dụng email bên dưới nhé.");
 }
@@ -8254,7 +8279,9 @@ var I18N = {
 "Chính sách rõ ràng":"Clear policies",
 "Điều kiện đặt vé, thanh toán, giao vé và hoàn/hủy công khai trên website.":"Booking, payment, delivery and refund/cancellation terms published on this website.",
 "Danh mục & dịch vụ":"Catalogue & services",
-"Hỗ trợ & chính sách":"Support & policies",
+"Hỗ trợ & chính sách":"Support & policies","Liên hệ hỗ trợ":"Support contact","hỗ trợ":"support",
+"Cần hỗ trợ về tài khoản, đặt vé, tour hoặc voucher? Liên hệ Bùi Minh qua email":"Need help with your account, tickets, tours or vouchers? Contact Bùi Minh by email",
+"Cần hỗ trợ về vé sự kiện, tour du lịch, voucher nghỉ dưỡng hoặc tài khoản? Gửi email tới":"Need help with event tickets, tours, resort vouchers or your account? Email",
 "Hệ thống vé sự kiện, tour du lịch & voucher nghỉ dưỡng cao cấp — tư vấn hạng vé, lịch trình và gói nghỉ phù hợp với từng khách hàng.":"Premium event tickets, tours & resort vouchers — tailored advice on ticket tiers, itineraries and stays.",
 "Giá từ":"From","Giá vé":"Ticket price","Liên hệ báo giá":"Contact for price",
 "Vé phát hành qua:":"Issued via:","Kênh phát hành theo chặng:":"Issuing channels by stop:",
