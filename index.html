@@ -498,6 +498,125 @@ html.compact-desktop .hero-stats{gap:12px 10px}
 .float-contact a,html.compact-desktop .float-contact a{width:48px;height:48px;min-height:48px}
 }
 @media print{.float-contact{display:none!important}}
+/* ============================================================
+   Phần nào ra phần đó — hệ thống phân chia trang sạch, tinh tế
+   Mỗi phần là một băng riêng: nền xen kẽ sáng/tối, đường kẻ mảnh
+   ngăn cách, khoảng đệm trên/dưới thống nhất, tiêu đề cùng một
+   nhịp và thẻ cùng bo góc/viền/bóng. Không đổi nội dung/tính năng.
+   Thứ tự băng: Hero (tối) → Sự kiện hot (tối, kẻ vàng) → Show đắt
+   khách (nền) → Sắp diễn ra VIP (tối) → Cam kết (trắng) → Danh mục
+   (nền; từng nhóm con ngăn bằng đường kẻ) → Banner combo → Giới
+   thiệu (nền) → Tài khoản (trắng) → Quy trình (nền) → Đặt vé (tối)
+   → Thanh toán (nền) → Kênh chính hãng (trắng) → Hợp đồng tour
+   (nền) → Chính sách (trắng) → Liên hệ (tối) → Chân trang (tối đậm)
+   ============================================================ */
+:root{--section-pad:clamp(52px,6vw,76px);--card-radius:18px;--card-pad:20px;--grid-gap:18px;--head-gap:28px}
+html.compact-desktop{--section-pad:56px;--card-radius:16px;--card-pad:16px;--grid-gap:16px;--head-gap:24px}
+
+/* --- Nhịp dọc thống nhất cho mọi phần --- */
+section,.hot-rail-sec,.best-sec,.vip-sec{padding-block:var(--section-pad)}
+.trust-strip{padding-block:calc(var(--section-pad) * .72)}
+section[id],.cat-block[id],div[id="lien-he"]{scroll-margin-top:92px}
+.banner{margin-block:2px 0;border-radius:24px}
+footer,html.compact-desktop footer{padding-top:52px}
+
+/* --- Nền xen kẽ + đường kẻ ngăn cách từng băng --- */
+.hot-rail-sec{border-top:1px solid rgba(236,210,154,.4)}
+.best-sec{background:var(--bg);border-top:1px solid var(--line)}
+.vip-sec{border-top:1px solid rgba(236,210,154,.28)}
+.trust-strip{background:var(--surface);border-block:1px solid var(--line)}
+#danh-muc{background:var(--bg)}
+#gioi-thieu{background:var(--bg)}
+#tai-khoan{background:var(--surface);border-block:1px solid var(--line)}
+#quy-trinh{background:var(--bg);color:var(--ink)}
+#dat-ve{border-top:1px solid rgba(236,210,154,.4)}
+#thanh-toan{background:var(--bg)}
+#kenh-chinh-hang{background:var(--surface);border-block:1px solid var(--line)}
+#hop-dong-tour{background:var(--bg)}
+#chinh-sach{background:var(--surface);border-top:1px solid var(--line)}
+#lien-he{border-top:1px solid rgba(236,210,154,.4)}
+
+/* Thẻ nằm trên băng trắng thì dùng nền trang để không lẫn vào băng */
+.trust-item{background:var(--bg)}
+#kenh-chinh-hang .pay-card{background:var(--bg)}
+#chinh-sach .policy-item{background:var(--bg)}
+
+/* Quy trình chuyển sang băng sáng để không dính liền với Đặt vé (tối) */
+#quy-trinh .sec-head h2{color:var(--ink)}
+#quy-trinh .sec-head h2 em{color:var(--gold-ink)}
+#quy-trinh .sec-head p{color:var(--muted)}
+#quy-trinh .step{background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow-sm)}
+#quy-trinh .step p{color:var(--muted)}
+
+/* --- Tiêu đề phần: một nhịp chung, phân cấp rõ --- */
+.sec-head,.cat-head,.best-head,.vip-head{max-width:min(780px,100%);margin-bottom:var(--head-gap)}
+html.compact-desktop .sec-head{margin-bottom:var(--head-gap);max-width:min(780px,100%)}
+.hot-rail-head{margin-bottom:var(--head-gap)}
+.sec-head::before,.cat-head::before{width:48px;height:3px;margin-bottom:16px}
+.sec-head h2,html.compact-desktop .sec-head h2{font-size:clamp(27px,3.6vw,42px);line-height:1.12;margin:0 0 12px}
+.cat-head h3,html.compact-desktop .cat-head h3{font-size:clamp(23px,3vw,34px);line-height:1.16;margin:0 0 10px}
+.best-title,.vip-title,.hot-rail-title{font-size:clamp(27px,3.6vw,42px);line-height:1.12}
+.sec-head p,.cat-head p,.best-head p,.vip-head p,.hot-rail-head p{max-width:70ch;line-height:1.72;margin:0}
+.tour-group-title{font-size:clamp(20px,2.4vw,26px);margin:0 0 20px}
+
+/* --- Trong danh mục: mỗi nhóm là một phần riêng, ngăn bằng đường kẻ --- */
+.cat-block{margin:36px 0 0;padding-top:36px;border-top:1px solid var(--line)}
+.cat-block.vn-block{margin-top:22px;padding-top:30px}
+.cat-block:last-of-type{margin-bottom:0}
+.tour-group{margin-bottom:0}
+.tour-group + .tour-group{margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
+.vn-travel{margin-bottom:28px;border-radius:24px}
+.toolbar,html.compact-desktop .toolbar{margin-bottom:18px;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.result-line{margin:0 2px 2px;min-height:1.4em}
+.tour-tabs{margin-bottom:24px}
+.city-chips{margin-top:16px}
+.visa-contact{margin-top:20px}
+.empty{margin-top:24px;border-radius:var(--card-radius)}
+
+/* --- Thẻ thống nhất: cùng bo góc, viền, bóng, đệm, chiều cao --- */
+.card,.best-item,.vip-item,.trust-item,.step,.tier,.pay-card,.pay-sum-card,.qr-gen,.acc-card,.matrix-card,.panel-card,.solo-item,.visa-card,.contract-item,.policy-item,.support-contact,.form-card,
+html.compact-desktop .card,html.compact-desktop .best-item,html.compact-desktop .vip-item,html.compact-desktop .trust-item,
+html.compact-desktop .step,html.compact-desktop .tier,html.compact-desktop .pay-card,html.compact-desktop .acc-card,
+html.compact-desktop .solo-item,html.compact-desktop .visa-card,html.compact-desktop .contract-item,
+html.compact-desktop .support-contact,html.compact-desktop .form-card{
+  border-radius:var(--card-radius);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.vip-item{border-color:rgba(236,210,154,.3);box-shadow:none}
+.form-card,html.compact-desktop .form-card{border:none;border-radius:22px}
+.card,.best-item,.vip-item,.trust-item,.step,.pay-card,.solo-item,.visa-card,.contract-item{height:100%}
+.card-body,html.compact-desktop .card-body{padding:var(--card-pad)}
+.step,.tier,.pay-card,.acc-card,.solo-item,.visa-card,.contract-item,.support-contact,
+html.compact-desktop .step,html.compact-desktop .tier,html.compact-desktop .pay-card,html.compact-desktop .acc-card,
+html.compact-desktop .solo-item,html.compact-desktop .visa-card,html.compact-desktop .contract-item,
+html.compact-desktop .support-contact{padding:var(--card-pad)}
+.best-item,.vip-item,.trust-item,
+html.compact-desktop .best-item,html.compact-desktop .vip-item,html.compact-desktop .trust-item{padding:16px}
+.grid,.best-grid,.vip-list,.trust-grid,.solo-grid,.visa-grid,.contract-grid,.steps,.pay-grid,.account-grid,.pay-summary,
+html.compact-desktop .grid,html.compact-desktop .best-grid,html.compact-desktop .vip-list,html.compact-desktop .trust-grid{
+  gap:var(--grid-gap);align-items:stretch}
+.trust-grid{padding:0}
+.about-grid{gap:36px}
+.steps.four{margin-bottom:22px}
+.pay-summary{margin-top:0;margin-bottom:22px}
+.pay-grid{margin-top:22px}
+#kenh-chinh-hang .pay-grid{margin-top:0}
+.contact-chips{margin-top:22px}
+.policy-list{gap:12px}
+
+/* --- Điện thoại: vẫn tách phần rõ, khoảng cách gọn lại --- */
+@media (max-width:720px){
+  :root,html.compact-desktop{--section-pad:42px;--card-radius:14px;--card-pad:14px;--grid-gap:12px;--head-gap:20px}
+  .cat-block{margin-top:28px;padding-top:28px}
+  .cat-block.vn-block{margin-top:16px;padding-top:24px}
+  .tour-group + .tour-group{margin-top:28px;padding-top:28px}
+  .sec-head h2,html.compact-desktop .sec-head h2,.best-title,.vip-title,.hot-rail-title{font-size:clamp(24px,6.4vw,30px)}
+  .cat-head h3,html.compact-desktop .cat-head h3{font-size:clamp(21px,5.6vw,26px)}
+  .about-grid{gap:24px}
+  footer,html.compact-desktop footer{padding-top:40px}
+}
+@media print{
+  section,.hot-rail-sec,.best-sec,.vip-sec,.trust-strip{padding-block:24px}
+  .cat-block,.tour-group + .tour-group{margin-top:24px;padding-top:20px}
+}
 </style>
 </head>
 <body>
@@ -4108,7 +4227,7 @@ Sao chép nội dung yêu cầu
 </div>
 </section>
 <!-- Payment -->
-<section id="thanh-toan" aria-labelledby="payment-title" style="padding-top:0">
+<section id="thanh-toan" aria-labelledby="payment-title">
 <div class="wrap">
 <div class="sec-head">
 <h2 id="payment-title">Thanh toán <em>chuyển khoản, MoMo &amp; thẻ</em></h2>
@@ -4301,7 +4420,7 @@ Khách cần hóa đơn vui lòng điền thông tin xuất hóa đơn (tên cô
 </section>
 
 <!-- Official ticketing channels -->
-<section id="kenh-chinh-hang" aria-labelledby="channels-title" style="padding-top:0">
+<section id="kenh-chinh-hang" aria-labelledby="channels-title">
 <div class="wrap">
 <div class="sec-head">
 <h2 id="channels-title">Kênh phân phối <em>chính hãng</em></h2>
@@ -4370,7 +4489,7 @@ Bùi Minh Travel &amp; Event ưu tiên hỗ trợ khách đặt vé qua các kê
 </section>
 
 <!-- Hợp đồng tour -->
-<section id="hop-dong-tour" aria-labelledby="contract-title" style="padding-top:0">
+<section id="hop-dong-tour" aria-labelledby="contract-title">
 <div class="wrap">
 <div class="sec-head">
 <h2 id="contract-title">Điều khoản <em>hợp đồng tour</em></h2>
@@ -4391,7 +4510,7 @@ Bùi Minh Travel &amp; Event ưu tiên hỗ trợ khách đặt vé qua các kê
 </section>
 
 <!-- Sales policy -->
-<section id="chinh-sach" aria-labelledby="policy-title" style="padding-top:0">
+<section id="chinh-sach" aria-labelledby="policy-title">
 <div class="wrap">
 <div class="sec-head">
 <h2 id="policy-title">Chính sách <em>bán hàng</em></h2>
