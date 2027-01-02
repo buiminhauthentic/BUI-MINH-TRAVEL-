@@ -706,7 +706,7 @@ html.compact-desktop .book-now-btn{min-height:42px;padding:10px 20px;font-size:1
 html.compact-desktop .tier-book-btn{min-height:32px;padding:6px 11px;font-size:11.5px}
 
 /* --- Bang chon hang ve trong form dat ve --- */
-.ticket-types-field[hidden]{display:none}
+.ticket-types-field[hidden],.tour-only-field[hidden]{display:none}
 .ticket-types-event{margin:0 0 8px;font-weight:800;color:var(--ink)}
 .ticket-types{display:grid;gap:8px;max-height:320px;overflow:auto;padding:2px}
 .ticket-type{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
@@ -2614,7 +2614,7 @@ Xem hạng vé (24 hạng) · lịch diễn &amp; sơ đồ ghế
 <p class="card-cat">Vé sự kiện</p>
 <h3>Fan Meeting &amp; Concert K-Pop</h3>
 <div class="card-meta"><span class="cm-date"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Theo lịch công bố</span><span class="cm-venue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Theo từng sự kiện</span></div><div class="card-issuer"><span>Đặt vé qua:</span><span class="issuer-badge" style="background:#0a1f3d">Ban tổ chức/Bùi Minh</span></div>
-<p class="card-desc">Gặp gỡ thần tượng trong không khí bùng nổ của biển lightstick. Hỗ trợ tư vấn khu vực khán đài phù hợp với ngân sách.</p>
+<p class="card-desc">Gặp gỡ thần tượng trong không khí bùng nổ của biển lightstick. Hỗ trợ tư vấn khu vực khán đài phù hợp.</p>
 <ul class="tags"><li>Fan meeting</li><li>K-Pop</li><li>Nhóm bạn bè</li></ul>
 <div class="tier-strip tier-strip-tba"><p class="ts-head"><span>Hạng vé</span><span class="tier-status st-tba">Chưa công bố</span></p><p class="ts-tba">Chưa công bố hạng vé/giá — đặt trước cọc 50% để giữ chỗ.</p></div><details class="sched-details"><summary><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Xem hạng vé &amp; đặt trước<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tier-box deposit-box" style="margin:8px"><span class="tier-head">Hạng vé &amp; giá <span class="tier-status st-tba">Chưa công bố</span></span><p class="deposit-note">Chưa công bố giá · Đặt trước cọc 50%. Hạng vé và kênh phát hành cập nhật theo ban tổ chức.</p></div></details><div class="ticket-includes">
 <h4>Vé bao gồm</h4>
@@ -4766,13 +4766,17 @@ Thử đổi từ khóa hoặc chọn lại danh mục khác nhé.
 <button type="button" id="qty-plus" aria-label="Tăng số lượng">+</button>
 </div>
 </div>
-<div class="field">
+<div class="field tour-only-field" id="when-field" hidden>
 <label for="when">Thời gian mong muốn</label>
 <input id="when" type="text" placeholder="Ví dụ: cuối tuần tháng sau, dịp lễ…" autocomplete="off">
 </div>
+<div class="field tour-only-field" id="budget-field" hidden>
+<label for="budget">Ngân sách dự kiến</label>
+<input id="budget" type="text" placeholder="Ví dụ: 5–7 triệu đồng/khách" autocomplete="off">
+</div>
 <div class="field">
 <label for="note">Ghi chú thêm</label>
-<textarea id="note" placeholder="Hạng vé, lịch trình tour, ngân sách dự kiến hoặc yêu cầu đặc biệt…"></textarea>
+<textarea id="note" placeholder="Yêu cầu đặc biệt…"></textarea>
 </div>
 <div class="field">
 <label id="delivery-label">Hình thức nhận vé</label>
@@ -5346,7 +5350,31 @@ var custName = document.getElementById("cust-name");
 var custPhone = document.getElementById("cust-phone");
 var custEmail = document.getElementById("cust-email");
 var when = document.getElementById("when");
+var budget = document.getElementById("budget");
 var note = document.getElementById("note");
+/* Thời gian mong muốn + ngân sách dự kiến: chỉ hỏi khi đặt tour du lịch.
+   Mua vé sự kiện (và dịch vụ khác) không cần hai mục này. */
+function isTourInterest(value){
+return /^Tour\b/.test(value || "") &&
+/\((Tour du lịch|Tour tự do|Báo giá theo đoàn)\)/.test(value || "");
+}
+function syncTourOnlyFields(){
+var tour = isTourInterest(interest.value);
+var whenField = document.getElementById("when-field");
+var budgetField = document.getElementById("budget-field");
+if (whenField) whenField.hidden = !tour;
+if (budgetField) budgetField.hidden = !tour;
+if (!tour){ when.value = ""; if (budget) budget.value = ""; }
+var phVi = tour ? "Lịch trình tour, điểm muốn đi hoặc yêu cầu đặc biệt…"
+: "Yêu cầu đặc biệt…";
+note.dataset.phVi = phVi;
+note.placeholder = document.documentElement.lang === "en"
+? (tour ? "Tour itinerary, places to visit or special requests…"
+: "Special requests…") : phVi;
+return tour;
+}
+window.BM_isTourInterest = isTourInterest;
+window.BM_syncTourOnlyFields = syncTourOnlyFields;
 var deliveryEticket = document.getElementById("delivery-eticket");
 var deliveryPaper = document.getElementById("delivery-paper");
 var paperFields = document.getElementById("paper-fields");
@@ -5454,7 +5482,6 @@ btn.setAttribute("aria-pressed",
 btn._ticketInfo === info ? "true" : "false");
 });
 if (!info) return;
-if (info.leg) when.value = info.leg;
 note.value = "Đặt vé: " + info.eventName +
 (info.leg ? " — " + info.leg : "") +
 " — hạng " + info.tier +
@@ -5520,6 +5547,7 @@ var cta = c.querySelector(".card-cta[data-ask]");
 if (cta && cta.getAttribute("data-ask") === interest.value) card = c;
 });
 if (card) showTicketTypes(card, null); else hideTicketTypes();
+syncTourOnlyFields();
 renderPreview();
 });
 
@@ -5529,7 +5557,9 @@ var name = custName.value.trim() || (account ? account.name : "");
 var phone = custPhone.value.trim() || (account ? (account.phone || "") : "");
 var email = (custEmail ? custEmail.value.trim() : "") ||
 (account ? account.email : "");
-var preferredTime = when.value.trim();
+var isTour = isTourInterest(interest.value);
+var preferredTime = isTour ? when.value.trim() : "";
+var budgetText = isTour && budget ? budget.value.trim() : "";
 var notes = note.value.trim();
 var lines = [
 "Xin chào Bùi Minh Travel & Event,",
@@ -5548,6 +5578,7 @@ lines.push("Tài khoản: " + account.email + " · Vai trò: " + account.roleLab
 }
 lines.push("Số lượng: " + qty + " vé / khách");
 if (preferredTime) lines.push("Thời gian mong muốn: " + preferredTime);
+if (budgetText) lines.push("Ngân sách dự kiến: " + budgetText);
 if (notes) lines.push("Ghi chú: " + notes);
 var delivery = {
 method: (deliveryPaper && deliveryPaper.checked) ? "paper" : "eticket",
@@ -5594,7 +5625,9 @@ email: email,
 ticketType: selectedTicketType,
 item: interest.value,
 quantity: qty,
+isTour: isTour,
 preferredTime: preferredTime,
+budget: budgetText,
 notes: notes,
 delivery: delivery,
 deliveryText: deliveryLines.join("\n"),
@@ -5637,6 +5670,7 @@ renderPreview();
 }
 
 function renderPreview(){
+syncTourOnlyFields();
 qtyOut.innerHTML = qty + "<small>vé / khách</small>";
 var data = bookingData();
 preview.textContent = data.body;
@@ -5688,6 +5722,7 @@ if (data.ticketType) rows.push(["Hạng vé đã chọn",
 "hạng " + data.ticketType.tier +
 (data.ticketType.price ? " (giá công khai " + data.ticketType.price + ")" : "")]);
 if (data.preferredTime) rows.push(["Thời gian mong muốn", data.preferredTime]);
+if (data.budget) rows.push(["Ngân sách dự kiến", data.budget]);
 if (/Vé sự kiện|Combo vé/i.test(data.item || "")){
 rows.push(["Nhà phân phối lại vé / Nhà phát hành chỉ định", "Bạn đặt vé qua Bùi Minh Travel & Event (nhà phân phối lại vé — ticket redistributor/distributor); vé do nhà phát hành chính thức được ban tổ chức chỉ định cho sự kiện/chặng này phát hành — không qua nguồn không chính thức. Tên nhà phát hành chỉ định được Bùi Minh xác nhận trong báo giá trước khi thanh toán."]);
 }
@@ -6035,9 +6070,10 @@ var messageLines = [
 "Số điện thoại / Zalo: " + (data.phone || "Chưa cung cấp"),
 "Email: " + (data.email || "Chưa cung cấp"),
 "Quan tâm đến: " + data.item,
-"Số lượng: " + data.quantity + " vé / khách",
-"Thời gian mong muốn: " + (data.preferredTime || "Chưa cung cấp")
+"Số lượng: " + data.quantity + " vé / khách"
 ];
+if (data.preferredTime) messageLines.push("Thời gian mong muốn: " + data.preferredTime);
+if (data.budget) messageLines.push("Ngân sách dự kiến: " + data.budget);
 if (account){
 messageLines.push("Tài khoản: " + account.email + " · Vai trò: " + account.roleLabel +
 (account.isCustomer ? " · Hạng: " + account.tierLabel : ""));
@@ -6069,7 +6105,7 @@ if (typeof window.BM_insertRequest === "function"){
 window.BM_insertRequest({
 name: data.name, contact: data.phone, item: data.item,
 quantity: data.quantity, preferredTime: data.preferredTime,
-notes: [data.notes, "Mã đặt hàng: " + orderCode, amountGuidance(), data.deliveryText, data.invoiceText].filter(Boolean).join("\n")
+notes: [data.notes, data.budget ? "Ngân sách dự kiến: " + data.budget : "", "Mã đặt hàng: " + orderCode, amountGuidance(), data.deliveryText, data.invoiceText].filter(Boolean).join("\n")
 });
 }
 sending = true;
@@ -6124,7 +6160,7 @@ if (qty < 50) qty++; renderPreview();
 [deliveryEticket, deliveryPaper].forEach(function(el){
 if (el) el.addEventListener("change", syncDeliveryFields);
 });
-[interest, custName, custPhone, custEmail, when, note, paperName, paperPhone, paperAddress, paperId, invName, invTax, invAddress, invEmail].forEach(function(el){
+[interest, custName, custPhone, custEmail, when, budget, note, paperName, paperPhone, paperAddress, paperId, invName, invTax, invAddress, invEmail].forEach(function(el){
 if (!el) return;
 el.addEventListener("input", renderPreview);
 el.addEventListener("change", renderPreview);
@@ -6334,7 +6370,6 @@ window.BM_showTicketTypes(card, row);
 if (typeof window.BM_autofillBuyer === "function")
 window.BM_autofillBuyer();
 if (!row || !document.querySelector("#ticket-types .ticket-type")){
-if (legText) when.value = legText;
 note.value = "Đặt vé: " + eventName +
 (legText ? " — " + legText : "") +
 (tierText ? " — hạng " + tierText : "") +
@@ -7847,7 +7882,9 @@ var amountMatch = noteText.match(/Số tiền\/cọc[^:\n]*:\s*([^\n]+)/);
 lines.push("Số tiền/cọc: " + (amountMatch ? amountMatch[1].trim()
 : "Bùi Minh xác nhận báo giá chính thức trước khi thanh toán"));
 lines.push("Số lượng: " + (req.quantity || 1) + " vé / khách");
-if (req.preferred_time) lines.push("Thời gian mong muốn: " + req.preferred_time);
+if (req.preferred_time && /^Tour\b/.test(itemTitle) &&
+/\((Tour du lịch|Tour tự do|Báo giá theo đoàn)\)/.test(itemTitle))
+lines.push("Thời gian mong muốn: " + req.preferred_time);
 var cleanNotes = noteText.split("\n").filter(function(line){
 return line && !/^Mã đặt hàng:/.test(line) &&
 !/^Số tiền\/cọc/.test(line);
@@ -9268,7 +9305,8 @@ email: full ? full.email : document.getElementById("cust-email").value.trim(),
 ticketType: full ? full.ticketType : null,
 item: document.getElementById("interest").value,
 quantity: qty,
-preferredTime: document.getElementById("when").value.trim(),
+preferredTime: full ? full.preferredTime : "",
+budget: full ? full.budget : "",
 notes: document.getElementById("note").value.trim(),
 delivery: full ? full.delivery : null,
 deliveryText: full ? full.deliveryText : "",
@@ -9283,7 +9321,7 @@ contact: booking.phone,
 item: booking.item,
 quantity: qty,
 preferredTime: booking.preferredTime,
-notes: [booking.notes, orderCode ? "Mã đặt hàng: " + orderCode : "", booking.deliveryText, invoiceLines.join("\n")].filter(Boolean).join("\n")
+notes: [booking.notes, booking.budget ? "Ngân sách dự kiến: " + booking.budget : "", orderCode ? "Mã đặt hàng: " + orderCode : "", booking.deliveryText, invoiceLines.join("\n")].filter(Boolean).join("\n")
 }).then(function(result){
 submitBtn.disabled = false;
 if (result && (result.ok || result.duplicate)){
@@ -9912,7 +9950,7 @@ var I18N = {
 "& gửi yêu cầu tư vấn":"& send a booking request",
 "Bạn quan tâm đến":"I am interested in","Họ tên của bạn":"Your full name",
 "Số điện thoại / Zalo liên hệ":"Phone / Zalo","Email của bạn":"Your email","Hạng vé của sự kiện":"Ticket types for this event","Số lượng vé / số khách":"Tickets / guests",
-"Thời gian mong muốn":"Preferred time","Ghi chú thêm":"Additional notes",
+"Thời gian mong muốn":"Preferred time","Ngân sách dự kiến":"Estimated budget","Ghi chú thêm":"Additional notes",
 "Hình thức nhận vé":"Ticket delivery","vé / khách":"tickets / guests",
 "Gửi yêu cầu đặt vé/tour":"Send booking request","Sao chép nội dung":"Copy request",
 "Lưu yêu cầu vào tài khoản":"Save request to account",
@@ -10023,7 +10061,9 @@ var I18N_PH = {
 "Tìm IU, Stray Kids, tour Sa Pa, châu Âu…":"Search IU, Stray Kids, Sa Pa tour, Europe…",
 "Ví dụ: Nguyễn Văn A":"E.g. John Smith","Ví dụ: 0900 000 000":"E.g. 0900 000 000",
 "Ví dụ: cuối tuần tháng sau, dịp lễ…":"E.g. next month weekend, holidays…",
-"Hạng vé, lịch trình tour, ngân sách dự kiến hoặc yêu cầu đặc biệt…":"Ticket tier, itinerary, budget or special requests…",
+"Yêu cầu đặc biệt…":"Special requests…",
+"Lịch trình tour, điểm muốn đi hoặc yêu cầu đặc biệt…":"Tour itinerary, places to visit or special requests…",
+"Ví dụ: 5–7 triệu đồng/khách":"E.g. VND 5–7 million per guest",
 "Mật khẩu của bạn":"Your password","Tối thiểu 6 ký tự":"At least 6 characters",
 "Ví dụ: 1.500.000":"E.g. 1,500,000","Họ tên – Số điện thoại – Tên vé/tour":"Full name – Phone – Ticket/tour name"
 };
