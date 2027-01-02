@@ -1655,7 +1655,7 @@ html[class] body header.nav .lang-toggle.lang-corner{order:9;margin:6px 0 4px au
 <svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#et-logo"/></svg>
 <span class="brand-name">Event &amp; Travel<small>TICKET BOOKING SYSTEM</small></span>
 </a>
-<div class="nav-actions"><a class="nav-act nav-act-hot" href="#su-kien-hot">Xem sự kiện hot</a><a class="nav-act nav-act-book" href="#dat-ve">Đặt vé / tư vấn</a></div>
+<div class="nav-actions"><a class="nav-act nav-act-hot" href="#su-kien-viet-nam">Xem sự kiện</a><a class="nav-act nav-act-book" href="#dat-ve">Đặt vé / tư vấn</a></div>
 <button type="button" class="cart-btn cart-btn-top" data-cart-open aria-label="Mở giỏ hàng, 0 món"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span>Giỏ hàng</span><span class="cart-count" aria-hidden="true">0</span></button>
 <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Mở menu điều hướng"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
 <button type="button" class="view-switch-btn" id="view-switch-btn" aria-pressed="false" aria-label="Đang xem bản điện thoại. Chuyển sang bản máy tính" title="Chuyển bản hiển thị"><svg class="vsb-ico vsb-ico-desktop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg><svg class="vsb-ico vsb-ico-phone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span class="vsb-label">Máy tính</span></button>
@@ -1728,49 +1728,6 @@ html[class] body header.nav .lang-toggle.lang-corner{order:9;margin:6px 0 4px au
 </div>
 </div>
 
-<!-- Danh sách sự kiện duy nhất: lọc Tất cả/Việt Nam/Quốc tế/Sắp diễn ra + trạng thái,
-     xếp theo ngày gần nhất. Dữ liệu render từ thẻ sự kiện trong danh mục (một nguồn). -->
-<section class="event-list-sec" id="su-kien-hot" aria-labelledby="event-list-title">
-<div class="wrap">
-<div class="sec-head">
-<span class="el-eyebrow">Một danh sách · xếp theo ngày gần nhất</span>
-<h2 id="event-list-title">Sự kiện <em>sắp diễn ra</em></h2>
-<p>Lọc theo khu vực và trạng thái vé; chạm vào sự kiện để xem hạng vé, sơ đồ khu/ghế và lưu ý.</p>
-</div>
-<div class="el-filters">
-<div class="el-chip-row" role="group" aria-label="Lọc theo khu vực">
-<button type="button" class="el-chip is-on" data-el-filter="all" aria-pressed="true">Tất cả</button>
-<button type="button" class="el-chip" data-el-filter="viet-nam" aria-pressed="false">Việt Nam</button>
-<button type="button" class="el-chip" data-el-filter="quoc-te" aria-pressed="false">Quốc tế</button>
-<button type="button" class="el-chip" data-el-filter="soon" aria-pressed="false">Sắp diễn ra</button>
-</div>
-<div class="el-chip-row" role="group" aria-label="Lọc theo trạng thái vé">
-<button type="button" class="el-chip is-on" data-el-status="all" aria-pressed="true">Mọi trạng thái</button>
-<button type="button" class="el-chip" data-el-status="ok" aria-pressed="false">● Còn vé</button>
-<button type="button" class="el-chip" data-el-status="low" aria-pressed="false">● Sắp hết</button>
-<button type="button" class="el-chip" data-el-status="wait" aria-pressed="false">● Chờ BTC / xác nhận</button>
-<button type="button" class="el-chip" data-el-status="ballot" aria-pressed="false">● Bốc thăm</button>
-<button type="button" class="el-chip" data-el-status="out" aria-pressed="false">● Hết vé</button>
-<button type="button" class="el-chip" data-el-status="waitlist" aria-pressed="false">● Danh sách chờ</button>
-</div>
-<div class="el-chip-row" role="group" aria-label="Lọc theo khu vực ghế còn vé">
-<button type="button" class="el-chip is-on" data-el-zone="all" aria-pressed="true">Mọi khu</button>
-<button type="button" class="el-chip" data-el-zone="L" aria-pressed="false">L · trái</button>
-<button type="button" class="el-chip" data-el-zone="C" aria-pressed="false">C · giữa</button>
-<button type="button" class="el-chip" data-el-zone="R" aria-pressed="false">R · phải</button>
-<button type="button" class="el-chip" data-el-zone="seated" aria-pressed="false">Ngồi</button>
-<button type="button" class="el-chip" data-el-zone="standing" aria-pressed="false">Đứng</button>
-</div>
-</div>
-<p class="el-count" id="el-count" aria-live="polite"></p>
-<p class="el-trust">Kiểm chứng trước khi đặt: đối chiếu <a href="#kenh-chinh-hang">kênh phát hành chính hãng</a>,
-đọc <a href="#chinh-sach">chính sách hoàn/hủy</a>, hoặc gọi Hotline
-<a href="tel:0907921881">0907 921 881</a> — Bùi Minh xác nhận lại quyền lợi, khu/ghế và tổng thanh toán trước khi bạn thanh toán.</p>
-<style>.el-trust{color:var(--muted);font-size:13.5px;line-height:1.65;margin:10px 0 4px}
-.el-trust a{color:var(--gold-ink);font-weight:750}</style>
-<div class="el-list" id="el-list"></div>
-</div>
-</section>
 <script>
 /* Ảnh động sự kiện luân phiên trên đầu trang: lấy poster từ thẻ sự kiện
    trong danh mục (một nguồn dữ liệu) (chỉ sự kiện chưa qua ngày diễn), chuyển cảnh mờ
@@ -17656,6 +17613,14 @@ html[class] body .float-toggle{display:none}
     });
 })();
 </script>
+<style id="header-safe-area-fix">
+/* Header ghim trên cùng + chừa tai thỏ/đồng hồ: nội dung cuộn dưới header đặc, không chui lên vùng đồng hồ */
+html[class] body header.nav{position:sticky!important;top:0;z-index:65}
+@media (max-width:820px){
+  html[class] body header.nav{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
+  html.view-mobile body header.nav{background:#000!important}
+}
+</style>
 </body>
 
 
