@@ -1553,6 +1553,7 @@ html.compact-desktop.zoom-min .float-contact a{width:auto;height:36px;min-height
 <svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#et-logo"/></svg>
 <span class="brand-name">Event &amp; Travel<small>TICKET BOOKING SYSTEM</small></span>
 </a>
+<button type="button" class="cart-btn cart-btn-top" data-cart-open aria-label="Mở giỏ hàng, 0 món"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span>Giỏ hàng</span><span class="cart-count" aria-hidden="true">0</span></button>
 <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Mở menu điều hướng"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
 <nav class="nav-links" id="nav-links" aria-label="Điều hướng chính">
 <a class="nav-main-link" href="#su-kien-viet-nam">Sự kiện Việt Nam</a>
@@ -1567,7 +1568,6 @@ html.compact-desktop.zoom-min .float-contact a{width:auto;height:36px;min-height
 <button type="button" data-lang="en" aria-pressed="false">EN</button>
 </span>
 <span class="nav-account" id="nav-account"><a class="nav-login" href="#tai-khoan" data-auth-open="login">Đăng nhập</a><a class="nav-register" href="#tai-khoan" data-auth-open="register">Đăng ký</a></span>
-<button type="button" class="cart-btn" data-cart-open aria-label="Mở giỏ hàng, 0 món"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span>Giỏ hàng</span><span class="cart-count" aria-hidden="true">0</span></button>
 <a class="nav-cta" href="#dat-ve">Đặt vé</a>
 </nav>
 </div>
@@ -1586,7 +1586,6 @@ html.compact-desktop.zoom-min .float-contact a{width:auto;height:36px;min-height
 <div class="hero-copy">
 <span class="hero-eyebrow">Vé sự kiện · Tour du lịch · Voucher du lịch nghỉ dưỡng</span>
 <h1>Săn vé concert, khám phá <em>Việt Nam</em> <span class="amp">&amp;</span> thế giới</h1>
-<p class="hero-sub">Sự kiện Việt Nam lên đầu, tiếp nối concert quốc tế, tour du lịch và voucher du lịch nghỉ dưỡng. Giá, hạng vé và tình trạng vé hiển thị rõ trên từng thẻ.</p>
 <ul class="hero-trust" aria-label="Cam kết tin cậy">
 <li>Kênh phát hành chính thức</li>
 <li>Giá &amp; hạng vé công khai</li>
@@ -1735,7 +1734,7 @@ html.compact-desktop.zoom-min .float-contact a{width:auto;height:36px;min-height
 <div class="wrap">
 <div class="sec-head">
 <h2 id="catalog-title">Danh mục <em>vé, tour du lịch &amp; voucher du lịch nghỉ dưỡng</em></h2>
-<p>Sự kiện Việt Nam lên đầu, sau đó concert quốc tế, tour du lịch, voucher du lịch nghỉ dưỡng, khách sạn và vé máy bay. Giá vé sự kiện đã đối chiếu bảng giá niêm yết chính thức của ban tổ chức/kênh phát hành ngày 02/01/2027; “Giá từ” là hạng còn vé hoặc liên hệ xác nhận thấp nhất (hạng đã hết không tính), chưa gồm phí/thuế nếu bảng giá ghi chưa gồm.</p>
+<p>Giá vé sự kiện đã đối chiếu bảng giá niêm yết chính thức của ban tổ chức/kênh phát hành ngày 02/01/2027; “Giá từ” là hạng còn vé hoặc liên hệ xác nhận thấp nhất (hạng đã hết không tính), chưa gồm phí/thuế nếu bảng giá ghi chưa gồm.</p>
 </div>
 
 <div class="toolbar" id="catalog-toolbar">
@@ -5515,13 +5514,24 @@ Thử đổi từ khóa hoặc chọn lại danh mục khác nhé.
 <section id="gioi-thieu" aria-labelledby="about-title">
 <div class="wrap">
 <div class="sec-head">
-<h2 id="about-title">Giới thiệu <em>Event &amp; Travel</em></h2>
-<p>Vận hành bởi <strong>Bùi Minh Travel &amp; Event</strong> (<strong>Bùi Minh Aesthentic Co., Ltd</strong> · MST <strong>23810592</strong> · từ <strong>2021</strong>). Phân phối vé theo ủy quyền từng chương trình/sự kiện.</p>
+<h2 id="about-title">Giới thiệu <em>hệ thống</em></h2>
+<p><strong>Event &amp; Travel Ticket Booking System</strong> — hệ thống đặt vé sự kiện và du lịch trực tuyến do <strong>Bùi Minh Travel &amp; Event</strong> (<strong>Bùi Minh Aesthentic Co., Ltd</strong> · MST <strong>23810592</strong> · từ <strong>2021</strong>) vận hành. Một tài khoản duy nhất để săn vé concert, đặt tour, giữ voucher nghỉ dưỡng và quản lý mọi tấm vé của bạn.</p>
 </div>
 <div class="about-grid">
 <div>
-<p class="about-lead"><strong>Vé sự kiện, tour du lịch, voucher du lịch nghỉ dưỡng và du lịch thẩm mỹ</strong> — sự kiện Việt Nam lên đầu, giá công khai.</p>
-<p class="about-text">Bùi Minh là <strong>nhà phân phối lại vé</strong>: chỉ qua nhà phát hành chính thức được ban tổ chức chỉ định.</p>
+<p class="about-lead"><strong>Một hệ thống, trọn hành trình</strong> — từ khoảnh khắc chọn hạng vé đến khi quét mã QR vào cổng, mọi thông tin nằm gọn trong tài khoản của bạn.</p>
+<p class="about-text">Hệ thống phân phối vé theo ủy quyền từng chương trình/sự kiện, qua <strong>kênh phát hành chính thức được ban tổ chức chỉ định</strong>, với hạng vé, giá và tình trạng còn vé hiển thị rõ trước khi bạn quyết định. Vé đã mua tự vào <strong>Kho vé</strong> kèm thông tin vé, số tiền và trạng thái từng vé; thông tin khách hàng chỉ cần hoàn thiện một lần trong mục <strong>Thông tin của tôi</strong> để nhận vé, hóa đơn qua Gmail và được hỗ trợ nhanh nhất. Tài khoản phân hạng <strong>Thường → VIP → Đại lý</strong>, kèm thẻ thành viên fanclub các nhóm nhạc &amp; sự kiện để mua vé sớm (presale) ở nhiều chặng diễn.</p>
+<div class="system-rating">
+<div class="sr-stars" role="radiogroup" aria-label="Đánh giá hệ thống theo sao">
+<button type="button" class="sr-star is-on" data-star="1" aria-label="Đánh giá 1 sao" aria-pressed="false">★</button>
+<button type="button" class="sr-star is-on" data-star="2" aria-label="Đánh giá 2 sao" aria-pressed="false">★</button>
+<button type="button" class="sr-star is-on" data-star="3" aria-label="Đánh giá 3 sao" aria-pressed="false">★</button>
+<button type="button" class="sr-star is-on" data-star="4" aria-label="Đánh giá 4 sao" aria-pressed="false">★</button>
+<button type="button" class="sr-star is-on" data-star="5" aria-label="Đánh giá 5 sao" aria-pressed="true">★</button>
+</div>
+<p class="sr-text"><strong>Hệ thống được đánh giá 5 sao</strong><span id="system-rating-note">Chạm vào sao để đánh giá trải nghiệm của bạn với hệ thống.</span></p>
+</div>
+<p class="about-partner"><strong>Đồng hành cùng phát triển du lịch Hà Nội</strong> — Công ty Cổ phần TNT Travel, theo định hướng của Bộ Văn hóa, Thể thao và Du lịch.</p>
 <ul class="about-services">
 <li>
 <span class="about-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span>
@@ -5571,7 +5581,6 @@ Thử đổi từ khóa hoặc chọn lại danh mục khác nhé.
 <div class="sec-head">
 <h2 id="account-title">Tài khoản &amp; <em>phân cấp</em></h2>
 <p>Đặt vé, theo dõi yêu cầu, xem <strong>Kho vé</strong> và <strong>Thông tin của tôi</strong>. Hạng: <strong>Thường → VIP → Đại lý</strong>. Khi đăng ký tài khoản, khách hàng cần hoàn thiện đầy đủ thông tin để nhận vé, hóa đơn qua Gmail và được hỗ trợ nhanh nhất.</p>
-<nav class="acc-jump" aria-label="Kho vé và Thông tin của tôi"><a href="#ve-cua-toi">Kho vé</a><a href="#thong-tin-cua-toi">Thông tin của tôi</a><a href="#the-thanh-vien">Thẻ thành viên</a><a href="#tai-khoan">Đăng nhập / Đăng ký</a></nav>
 </div>
 
 <div class="setup-note" id="supabase-setup" role="note" hidden>
@@ -6035,9 +6044,6 @@ Thông tin xuất hóa đơn (không bắt buộc)
 </details>
 </form>
 <div class="preview">
-<h3>Nội dung yêu cầu của bạn</h3>
-<p class="hint">Tự động cập nhật theo thông tin bạn điền.</p>
-<pre id="preview-text"></pre>
 <p class="flow-note"><strong>Bước 2/4:</strong> bấm gửi để tạo <strong>mã đặt hàng</strong> và sang thanh toán. Lúc này <strong>chưa có hóa đơn</strong> — hóa đơn &amp; vé chỉ mở ở <strong>bước 4</strong>, sau khi Bùi Minh đối soát tiền đã vào tài khoản, rồi tự gửi về Gmail của bạn và đẩy vào <strong>Vé của tôi</strong>.</p>
 <a class="btn btn-gold" id="send-btn" href="mailto:tikket.evenst@hotmail.com">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
@@ -6399,7 +6405,7 @@ Ví dụ: <code>Nguyen Van A – 0900 000 000 – Tour Thái Lan Bangkok Pattaya
 <div>
 <div class="foot-brand"><svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#et-logo"/></svg>Event &amp; Travel Ticket Booking System</div>
 <p>Vé sự kiện, tour du lịch và voucher du lịch nghỉ dưỡng.</p>
-<p><strong>Vận hành bởi Bùi Minh Travel &amp; Event</strong> — Bùi Minh Aesthentic Co., Ltd · MST <strong>23810592</strong> · kinh doanh dịch vụ du lịch từ <strong>2021</strong>.<br>Theo thông tin doanh nghiệp công bố, dịch vụ lữ hành được Bộ Văn hóa, Thể thao và Du lịch chứng nhận; phân phối vé theo ủy quyền từng chương trình/sự kiện, qua kênh phát hành chính thức được chỉ định.<br>Lĩnh vực: vé sự kiện · tour du lịch · du lịch thẩm mỹ · voucher du lịch nghỉ dưỡng.</p>
+<p><strong>Vận hành bởi Bùi Minh Travel &amp; Event</strong> — Bùi Minh Aesthentic Co., Ltd · MST <strong>23810592</strong> · kinh doanh dịch vụ du lịch từ <strong>2021</strong>.<br>Theo thông tin doanh nghiệp công bố, dịch vụ lữ hành được Bộ Văn hóa, Thể thao và Du lịch chứng nhận; phân phối vé theo ủy quyền từng chương trình/sự kiện, qua kênh phát hành chính thức được chỉ định.<br>Lĩnh vực: vé sự kiện · tour du lịch · du lịch thẩm mỹ · voucher du lịch nghỉ dưỡng.<br>Đồng hành cùng phát triển du lịch Hà Nội — Công ty Cổ phần TNT Travel, theo định hướng của Bộ Văn hóa, Thể thao và Du lịch.</p>
 </div>
 <nav aria-label="Danh mục và dịch vụ">
 <h4>Dịch vụ</h4>
@@ -6434,12 +6440,12 @@ Ví dụ: <code>Nguyen Van A – 0900 000 000 – Tour Thái Lan Bangkok Pattaya
 <a href="#danh-muc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Danh mục</span></a>
 <a href="#dat-ve"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="m9 12 2 2 4-4.5"/></svg><span>Đặt vé</span></a>
 <a href="#ve-cua-toi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg><span>Kho vé</span></a>
-<button type="button" class="quick-cart" data-cart-open aria-label="Mở giỏ hàng, 0 món"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span>Giỏ hàng</span><span class="cart-count" aria-hidden="true">0</span></button>
+<button type="button" class="quick-account" id="open-my-info-btn" aria-haspopup="dialog" aria-label="Thông tin tài khoản — xem và sửa thông tin khách hàng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Tài khoản</span></button>
 </nav>
 <script>(function(){var links=document.querySelectorAll(".quick-nav a");if(!links.length)return;function setActive(link){links.forEach(function(a){var on=a===link;a.classList.toggle("is-active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}links.forEach(function(a){a.addEventListener("click",function(){setActive(a);});});var targets=[["#top",links[0]],["#danh-muc",links[1]],["#ve-cua-toi",links[3]],["#dat-ve",links[2]]];function onScroll(){var mid=window.innerHeight*0.45,current=links[0];targets.forEach(function(pair){var el=document.querySelector(pair[0]);if(el&&el.getBoundingClientRect().top<=mid)current=pair[1];});setActive(current);}var ticking=false;window.addEventListener("scroll",function(){if(!ticking){ticking=true;window.requestAnimationFrame(function(){onScroll();ticking=false;});}},{passive:true});onScroll();})();</script>
 
 <div class="float-contact" aria-label="Liên hệ nhanh">
-<button type="button" class="chat-help" id="chat-open" aria-expanded="false" aria-controls="chat-panel" aria-label="Mở chat online 24/7 — cần hỗ trợ?" title="Chat online 24/7 — cần hỗ trợ?"><span class="online-dot" aria-hidden="true"></span><span id="chat-open-label">Chat online 24/7</span></button>
+<button type="button" class="chat-help" id="chat-open" aria-expanded="false" aria-controls="chat-panel" aria-label="Mở tư vấn chat online — trả lời tự động 24/7" title="Tư vấn chat online — trả lời tự động 24/7"><span class="online-dot" aria-hidden="true"></span><span id="chat-open-label">Tư vấn chat online</span></button>
 <a class="float-zalo" href="https://zalo.me/0365839998" target="_blank" rel="noopener" aria-label="Nhắn Zalo 0365 839 998" title="Nhắn Zalo 0365 839 998">
 <span class="float-brand" aria-hidden="true">Zalo</span><span class="float-sr">Zalo</span>
 </a>
@@ -6451,7 +6457,7 @@ Ví dụ: <code>Nguyen Van A – 0900 000 000 – Tour Thái Lan Bangkok Pattaya
 
 <div class="chat-panel" id="chat-panel" hidden role="dialog" aria-labelledby="chat-title">
 <div class="chat-head"><span class="online-dot" aria-hidden="true"></span>
-<div><strong id="chat-title">Chat online 24/7</strong><small id="chat-subtitle">Tự động trả lời 24/7 · Bùi Minh Travel &amp; Event</small></div>
+<div><strong id="chat-title">Tư vấn chat online</strong><small id="chat-subtitle">Trả lời tự động 24/7 · Bùi Minh Travel &amp; Event</small></div>
 <button type="button" class="chat-close" id="chat-close" aria-label="Đóng chat">×</button></div>
 <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
 <div class="chat-quick" id="chat-quick" aria-label="Câu hỏi nhanh"></div>
@@ -6465,6 +6471,15 @@ Ví dụ: <code>Nguyen Van A – 0900 000 000 – Tour Thái Lan Bangkok Pattaya
 <input id="chat-input" type="text" placeholder="Hỏi giá vé, còn vé, thanh toán…" aria-label="Nhập câu hỏi" autocomplete="off">
 <button type="submit" id="chat-submit">Gửi</button>
 </form>
+</div>
+
+<div class="my-info-page" id="my-info-page" hidden role="dialog" aria-modal="true" aria-labelledby="my-info-title">
+<div class="my-info-top">
+<button type="button" class="my-info-back" id="my-info-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Quay lại</span></button>
+<h2 id="my-info-title">Thông tin của tôi</h2>
+<span class="my-info-top-spacer" aria-hidden="true"></span>
+</div>
+<div class="my-info-inner" id="my-info-body"></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -6939,7 +6954,7 @@ function renderPreview(){
 syncTourOnlyFields();
 qtyOut.innerHTML = qty + "<small>vé / khách</small>";
 var data = bookingData();
-preview.textContent = data.body;
+if (preview) preview.textContent = data.body;
 var mailto = "mailto:" + BOOKING_EMAIL +
 "?subject=" + encodeURIComponent(data.subject) + "&body=" + encodeURIComponent(data.body);
 sendBtn.href = mailto;
@@ -8206,7 +8221,7 @@ toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
 }
 
 document.getElementById("copy-btn").addEventListener("click", function(){
-var text = preview.textContent;
+var text = bookingData().body;
 function done(){ showToast("Đã sao chép! Dán nội dung này để gửi cho Bùi Minh nhé."); }
 function fallback(){
 var ta = document.createElement("textarea");
@@ -10043,6 +10058,18 @@ sectionBox.appendChild(el("p", "t-section-sub",
 }
 body.appendChild(sectionBox);
 
+var orderTotalText = moneyTotals(tickets.map(function(t){ return t.price; }));
+var summaryStrip = el("div", "t-order-summary");
+[["Vé đã mua", tickets.length + " vé"],
+["Số tiền / Tổng tiền vé", orderTotalText || "Theo xác nhận đặt hàng"],
+["Trạng thái vé", ticketStatusSummary(tickets)]].forEach(function(pair){
+var item = el("div", "t-sum-item");
+item.appendChild(el("span", null, pair[0]));
+item.appendChild(el("strong", null, pair[1]));
+summaryStrip.appendChild(item);
+});
+body.appendChild(summaryStrip);
+
 tickets.forEach(function(t, idx){
 var entry = el("div", "t-entry");
 var main = el("div", "t-entry-main");
@@ -10054,9 +10081,13 @@ main.appendChild(el("p", "t-entry-line",
 "Price / Giá vé: " + (t.price || "Theo xác nhận đặt hàng")));
 main.appendChild(el("p", "t-entry-line",
 "Holder / Người giữ vé: " + (t.customer_name || ownerName || "—")));
-main.appendChild(el("p", "t-entry-line",
-"Status / Trạng thái: " + (TICKET_STATUS_LABELS[t.status] || t.status) +
-(t.delivery_method === "paper" ? " · Paper ticket / Vé cứng" : " · E-ticket / Vé điện tử")));
+var statusLine = el("p", "t-entry-line t-status-line");
+statusLine.appendChild(document.createTextNode("Status / Trạng thái: "));
+statusLine.appendChild(el("span", ticketStatusClass(t.status),
+TICKET_STATUS_LABELS[t.status] || t.status));
+statusLine.appendChild(document.createTextNode(
+t.delivery_method === "paper" ? " · Paper ticket / Vé cứng" : " · E-ticket / Vé điện tử"));
+main.appendChild(statusLine);
 if (t.delivery_method !== "paper"){
 var walletBtn = el("button", "wallet-btn", "Add to Apple Wallet");
 walletBtn.type = "button";
@@ -10124,7 +10155,7 @@ rBrandText.appendChild(el("h5", null, "Receipt · Biên lai thanh toán"));
 rBrand.appendChild(rBrandText);
 receipt.appendChild(rBrand);
 var confirmText = "Theo xác nhận đặt hàng";
-var totalVal = confirmText;
+var totalVal = moneyTotals(tickets.map(function(t){ return t.price; })) || confirmText;
 var orderDate = first.created_at
 ? new Date(first.created_at).toLocaleDateString("vi-VN",
 { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" })
@@ -10139,7 +10170,7 @@ return row;
 var rHead = el("div", "r-head");
 rRow(rHead, "Order # / Mã đơn", "#" + orderCode);
 rRow(rHead, "Order date / Ngày đặt", orderDate);
-rRow(rHead, "Order total / Tổng đơn", totalVal);
+rRow(rHead, "Order total / Tổng tiền vé", totalVal);
 receipt.appendChild(rHead);
 
 var rEvent = el("div", "r-event");
@@ -10172,15 +10203,17 @@ rRow(rows, "Section / Khu", sectionVal);
 rRow(rows, "Row / Hàng", rowMatch ? rowMatch[1] : confirmText);
 rRow(rows, "Seats / Ghế", seatNos.length ? seatNos.join(" & ") : confirmText);
 rSep();
+var uniquePrices = tickets.map(function(t){ return t.price; })
+.filter(function(v, i, a){ return v && a.indexOf(v) === i; });
 rRow(rows, "Price per ticket / Giá mỗi vé",
-first.price || confirmText);
+uniquePrices.length ? uniquePrices.join(" · ") : confirmText);
 rRow(rows, "Quantity / Số lượng", "x " + tickets.length);
-rRow(rows, "Subtotal / Tạm tính", confirmText);
-rRow(rows, "Tax / Thuế", confirmText);
+rRow(rows, "Subtotal / Tổng tiền vé (chưa gồm thuế/phí nếu có)", totalVal);
+rRow(rows, "Tax / Thuế", confirmText + " (nếu có)");
 rRow(rows, "Total fees / Tổng phí dịch vụ" +
 (isPaper ? " + vận chuyển vé cứng (nếu có)" : ""),
-confirmText);
-rRow(rows, "Total / Tổng thanh toán", totalVal, "total");
+confirmText + " (nếu có)");
+rRow(rows, "Total / Tổng tiền vé — thuế/phí theo xác nhận nếu có", totalVal, "total");
 var issuerReceiptRow = el("div", "r-row");
 issuerReceiptRow.appendChild(el("span", null,
 "Issuer / Vé phát hành qua: " + issuerName));
@@ -10225,6 +10258,7 @@ lines.push("Vé " + (i + 1) + "/" + tickets.length +
 (t.seat ? " · " + t.seat : "") +
 (t.price ? " · Giá: " + t.price : "") +
 " · Mã vé: " + t.ticket_code +
+" · Trạng thái: " + (TICKET_STATUS_LABELS[t.status] || t.status) +
 " · " + (t.delivery_method === "paper" ? "Vé cứng" : "Vé điện tử"));
 });
 if (isPaper){
@@ -10232,7 +10266,8 @@ lines.push("", "Giao vé cứng tới: " +
 [first.delivery_name, first.delivery_phone, first.delivery_address]
 .filter(Boolean).join(" · "));
 }
-lines.push("",
+lines.push("Số tiền / Tổng tiền vé: " + (orderTotalText || "Theo xác nhận đặt hàng"),
+"Trạng thái vé: " + ticketStatusSummary(tickets), "",
 "Vé chính chủ — không chuyển nhượng nếu ban tổ chức quy định. Xuất trình mã QR trong kho vé (hoặc vé giấy gốc) kèm giấy tờ tùy thân khi vào cổng.",
 "Hotline: 0907 921 881 · Zalo: 0365 839 998 · WhatsApp: +886 937 430 793");
 var blob = new Blob([lines.filter(function(l){ return l !== null; }).join("\n")],
@@ -10260,8 +10295,17 @@ var detailRows = [
 ["Người giữ vé", holders],
 ["Hình thức nhận vé", isPaper ? "Vé cứng (vé giấy)" : "Vé điện tử (mã QR)"],
 ["Mã vé", tickets.map(function(t){ return t.ticket_code; }).filter(Boolean).join(" · ") || "—"],
-["Trạng thái", tickets.map(function(t){ return TICKET_STATUS_LABELS[t.status] || t.status; }).filter(function(v,i,a){ return a.indexOf(v)===i; }).join(" · ")]
+["Trạng thái vé", ticketStatusSummary(tickets)],
+["Giá mỗi vé", tickets.map(function(t){ return t.price; }).filter(function(v,i,a){ return v && a.indexOf(v)===i; }).join(" · ") || "Theo xác nhận đặt hàng"],
+["Số tiền / Tổng tiền vé", orderTotalText || "Theo xác nhận đặt hàng"],
+["Trạng thái thanh toán", allCancelled ? "Đơn đã hủy" : "Đã thanh toán / hoàn tất"],
+["Ngày mua / phát hành", first.created_at ? new Date(first.created_at).toLocaleString("vi-VN") : "Theo xác nhận đặt hàng"]
 ];
+tickets.forEach(function(t, i){
+detailRows.push(["Vé " + (i + 1) + "/" + tickets.length,
+[t.ticket_code, t.ticket_tier, t.seat, t.price,
+TICKET_STATUS_LABELS[t.status] || t.status].filter(Boolean).join(" · ")]);
+});
 detailRows.forEach(function(r){
 var row = el("div", "t-detail-row");
 row.appendChild(el("span", null, r[0]));
@@ -10357,13 +10401,70 @@ body.appendChild(refundBox);
 card.appendChild(body);
 return card;
 }
+/* ---------- Tien tren ve: doc gia + tinh tong ---------- */
+function parseMoney(text){
+if (!text) return null;
+var str = String(text);
+var curMatch = str.match(/HK\$|AU\$|SG\$|US\$|NT\$|IDR|THB|MYR|RM|PHP|SGD|HKD|AUD|GBP|EUR|JPY|KRW|TWD|VND|₱|£|¥|₩|€|\$|₫/i);
+var cur = curMatch ? curMatch[0].toUpperCase().replace("₱", "₱") : "";
+if (!cur && /đồng|(^|\s)đ(\s|$)/i.test(str)) cur = "₫";
+if (cur === "VND") cur = "₫";
+var m = str.replace(/HK\$|AU\$|SG\$|US\$|NT\$/gi, "").match(/\d[\d.,\s]*\d|\d/);
+if (!m) return null;
+var raw = m[0].replace(/\s/g, "");
+var amount;
+if ((cur === "$" || cur === "€" || cur === "£" || /\$$/.test(cur)) && /[.,]\d{2}$/.test(raw)){
+amount = Math.round(parseFloat(raw.replace(/,/g, "")) * 100) / 100;
+} else {
+amount = parseInt(raw.replace(/[.,]/g, ""), 10);
+}
+if (!amount) return null;
+return { amount: amount, currency: cur };
+}
+function formatMoney(amount, currency){
+var whole = Math.floor(amount);
+var grouped = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+var cents = Math.round((amount - whole) * 100);
+if (cents) grouped += "," + (cents < 10 ? "0" : "") + cents;
+return currency === "₫" ? grouped + "₫"
+: currency ? currency + (currency.length > 2 && currency.indexOf("$") === -1 ? " " : "") + grouped : grouped;
+}
+function moneyTotals(priceTexts){
+var byCur = {}, order = [], unparsed = 0;
+(priceTexts || []).forEach(function(t){
+var p = parseMoney(t);
+if (!p){ unparsed++; return; }
+if (!(p.currency in byCur)){ byCur[p.currency] = 0; order.push(p.currency); }
+byCur[p.currency] += p.amount;
+});
+if (!order.length) return "";
+var txt = order.map(function(c){ return formatMoney(byCur[c], c); }).join(" + ");
+return unparsed ? txt + " + theo xác nhận đặt hàng" : txt;
+}
+function ticketStatusSummary(tickets){
+var counts = {}, order = [];
+tickets.forEach(function(t){
+if (!(t.status in counts)){ counts[t.status] = 0; order.push(t.status); }
+counts[t.status]++;
+});
+return order.map(function(st){
+return (TICKET_STATUS_LABELS[st] || st) + ": " + counts[st] + " vé";
+}).join(" · ");
+}
 function renderTicketVault(p){
 panel.appendChild(el("h4", null, "Kho vé · Vé của tôi"));
 panel.appendChild(el("p", "acc-sub",
-"Vé đã phát hành cho tài khoản hạng " + (TIER_LABELS[p.tier] || p.tier) +
-" của bạn, hiển thị theo từng đơn: banner xác nhận, khu/hàng/ghế, mã QR từng vé và biên lai thanh toán. Vé cứng hiển thị thông tin giao vé thay cho mã QR." +
+"Toàn bộ vé đã mua của tài khoản hạng " + (TIER_LABELS[p.tier] || p.tier) +
+" của bạn, hiển thị đầy đủ theo từng đơn: thông tin vé (sự kiện, ngày diễn, địa điểm, hạng vé, khu/hàng/ghế, người giữ vé), số tiền từng vé và tổng đơn, trạng thái từng vé, mã QR và biên lai thanh toán. Vé cứng hiển thị thông tin giao vé thay cho mã QR." +
 (p.tier === "vip" ? " Khách VIP được ưu tiên phát hành vé trong các đợt mở bán." :
 p.tier === "dai_ly" ? " Vé phân bổ cho đại lý hiển thị tại đây theo từng đợt." : "")));
+panel.appendChild(statsRow([
+[state.tickets.length, "Vé đã mua"],
+[state.tickets.filter(function(t){ return t.status === "da_phat_hanh"; }).length, "Đã phát hành"],
+[state.tickets.filter(function(t){ return t.status === "da_dung"; }).length, "Đã dùng"],
+[state.tickets.filter(function(t){ return t.status === "da_huy"; }).length, "Đã hủy"],
+[moneyTotals(state.tickets.map(function(t){ return t.price; })) || "Theo xác nhận", "Tổng số tiền vé"]
+]));
 var filterRow = el("div", "ticket-filter");
 [["all", "Tất cả"], ["da_phat_hanh", "Đã phát hành"], ["da_dung", "Đã dùng"], ["da_huy", "Đã hủy"]]
 .forEach(function(pair){
@@ -10438,9 +10539,24 @@ panel.appendChild(el("p", "empty-note",
 "Bạn chưa có đơn đã thanh toán nào. Đặt vé → thanh toán → Bùi Minh đối soát xác nhận → hóa đơn & vé tự hiện tại đây."));
 return;
 }
+var paidTotalText = moneyTotals(paid.map(function(r){
+var mm = (r.notes || "").match(/Số tiền\/cọc[^:\n]*:\s*([^\n]+)/);
+return mm ? mm[1].trim() : "";
+}));
+panel.appendChild(el("p", "acc-sub",
+paid.length + " đơn đã thanh toán" +
+(paidTotalText ? " · Tổng số tiền đã thanh toán: " + paidTotalText : "") + "."));
 var wrapPaid = el("div", "req-list");
 paid.forEach(function(req){
 var card = requestCard(req, { showCustomer: false, canEditStatus: false });
+var issued = state.tickets.filter(function(t){ return t.request_id === req.id; });
+var amountM = (req.notes || "").match(/Số tiền\/cọc[^:\n]*:\s*([^\n]+)/);
+card.appendChild(el("p", "vault-paid-status",
+"Trạng thái vé: " + (issued.length
+? "Đã phát hành " + issued.length + " vé trong Kho vé · " + ticketStatusSummary(issued)
+: "Đã thanh toán — chờ phát hành vé vào Kho vé") +
+" · Số lượng: " + (req.quantity || 1) + " vé" +
+(amountM ? " · Số tiền: " + amountM[1].trim() : "")));
 var notesText = req.notes || "";
 var codeMatch = notesText.match(/Mã đặt hàng:\s*(BM-[\w-]+)/);
 if (codeMatch){
@@ -10966,7 +11082,7 @@ function metaVal(key){
 return (state.user && state.user.user_metadata &&
 state.user.user_metadata[key]) || "";
 }
-function renderCompleteInfo(p){
+function renderCompleteInfo(p, target, onSaved){
 var cur = {
 full_name: p.full_name || metaVal("full_name") || "",
 phone: p.phone || metaVal("phone") || "",
@@ -11154,14 +11270,15 @@ p.birth_year = vals.birth_year;
 p.city = vals.city;
 p.address = vals.address;
 showToast("Hoàn thành! Đã lưu đầy đủ Thông tin của tôi.");
-renderPanel();
+renderAll();
+if (onSaved) onSaved();
 }, function(){
 saveBtn.disabled = false;
 showToast("Chưa lưu được thông tin — bạn thử lại nhé.");
 });
 });
 box.appendChild(form);
-panel.appendChild(box);
+(target || panel).appendChild(box);
 }
 function resizeAvatar(file, cb){
 try {
@@ -11188,6 +11305,68 @@ reader.onerror = function(){ cb(null); };
 reader.readAsDataURL(file);
 } catch (e) { cb(null); }
 }
+/* ---------- Mot nut - mot trang: Thong tin cua toi (xem + sua) ---------- */
+var myInfoPage = document.getElementById("my-info-page");
+var myInfoBody = document.getElementById("my-info-body");
+var myInfoBtn = document.getElementById("open-my-info-btn");
+var myInfoBack = document.getElementById("my-info-back");
+function closeMyInfo(){
+if (!myInfoPage || myInfoPage.hidden) return;
+myInfoPage.hidden = true;
+document.body.style.overflow = "";
+if (myInfoBtn) myInfoBtn.focus({ preventScroll: true });
+}
+function openMyInfo(){
+if (!myInfoPage || !myInfoBody) return;
+myInfoBody.textContent = "";
+var p = state.profile;
+if (!state.user || !p){
+var box = el("div", "profile-form my-info-guest");
+var avWrap = el("div", "avatar-wrap");
+var avBox = el("div", "avatar-img", "?");
+avWrap.appendChild(avBox);
+box.appendChild(avWrap);
+box.appendChild(el("p", "profile-intro",
+"Cung cấp thông tin chính xác sẽ hỗ trợ bạn trong quá trình mua vé, hoặc khi cần xác thực vé."));
+box.appendChild(el("p", "my-info-guest-note",
+"Bạn đăng nhập hoặc đăng ký tài khoản trước nhé — thông tin khách hàng của bạn sẽ hiển thị tại đây để xem và sửa bất cứ lúc nào."));
+var loginBtn = el("button", "btn-complete", "Đăng nhập / Đăng ký");
+loginBtn.type = "button";
+loginBtn.addEventListener("click", function(){
+closeMyInfo();
+var target = document.getElementById("tai-khoan");
+if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+var email = document.getElementById("login-email");
+if (email) setTimeout(function(){ email.focus({ preventScroll: true }); }, 450);
+});
+box.appendChild(loginBtn);
+myInfoBody.appendChild(box);
+} else {
+var chips = el("div", "my-info-chips");
+chips.appendChild(el("span", "my-info-chip",
+"Hạng khách hàng: " + (TIER_LABELS[p.tier] || p.tier) +
+(isTierPending(p) ? " · đang chờ duyệt " + (TIER_LABELS[p.requested_tier] || p.requested_tier) : "")));
+chips.appendChild(el("span", "my-info-chip",
+"Vai trò: " + (ROLE_LABELS[p.role] || p.role)));
+myInfoBody.appendChild(chips);
+renderCompleteInfo(p, myInfoBody, closeMyInfo);
+}
+myInfoPage.hidden = false;
+document.body.style.overflow = "hidden";
+myInfoPage.scrollTop = 0;
+if (myInfoBack) myInfoBack.focus({ preventScroll: true });
+}
+window.BM_openMyInfo = openMyInfo;
+if (myInfoBtn) myInfoBtn.addEventListener("click", openMyInfo);
+if (myInfoBack) myInfoBack.addEventListener("click", closeMyInfo);
+document.addEventListener("keydown", function(e){
+if (e.key === "Escape") closeMyInfo();
+});
+window.addEventListener("hashchange", function(){
+if (window.location.hash === "#thong-tin-cua-toi") openMyInfo();
+});
+if (window.location.hash === "#thong-tin-cua-toi") openMyInfo();
+
 function renderCustomerPanel(p){
 panel.appendChild(el("h3", null, "Tài khoản của tôi · Hạng " + (TIER_LABELS[p.tier] || p.tier)));
 var desc = p.tier === "vip"
@@ -11196,9 +11375,6 @@ var desc = p.tier === "vip"
 ? "Bạn gửi yêu cầu với tư cách đại lý và xem được điều khoản dành cho đối tác bên dưới."
 : "Bạn xem được lịch diễn, giá công khai và theo dõi trạng thái các yêu cầu của mình tại đây.";
 panel.appendChild(el("p", "acc-sub", desc));
-panel.appendChild(el("h4", null, "Thông tin của tôi"));
-panel.appendChild(renderProfileCard(p));
-renderCompleteInfo(p);
 panel.appendChild(renderTierPath(p));
 panel.appendChild(statsRow([
 [state.requests.length, "Giao dịch / yêu cầu"],
@@ -11276,10 +11452,6 @@ function renderStaffPanel(p){
 panel.appendChild(el("h3", null, "Tài khoản của tôi · Nhân viên"));
 panel.appendChild(el("p", "acc-sub",
 "Bạn chỉ xem hồ sơ, giao dịch và vé của chính mình. Hệ thống quản lý tài khoản — toàn bộ hồ sơ, giao dịch và phê duyệt nâng hạng — chỉ hiển thị với Admin."));
-if (p){
-panel.appendChild(el("h4", null, "Hồ sơ của tôi"));
-panel.appendChild(renderProfileCard(p));
-}
 panel.appendChild(statsRow([
 [state.requests.length, "Giao dịch của tôi"],
 [state.tickets.length, "Vé trong kho của tôi"],
@@ -11381,8 +11553,6 @@ panel.appendChild(statsRow([
 [pendingCount, "Chờ duyệt nâng hạng"]
 ]));
 
-panel.appendChild(el("h4", null, "Hồ sơ của tôi"));
-panel.appendChild(renderProfileCard(me));
 
 panel.appendChild(el("h4", null,
 "Chờ phê duyệt hạng VIP / Đại lý (" + pendingCount + ")"));
@@ -11488,6 +11658,8 @@ renderSetup();
 renderNav();
 renderSession();
 renderPanel();
+if (myInfoPage && !myInfoPage.hidden && state.profile &&
+myInfoBody && myInfoBody.querySelector(".my-info-guest")) openMyInfo();
 window.dispatchEvent(new Event("bm-session-changed"));
 }
 
@@ -12228,7 +12400,7 @@ var I18N = {
 "Vé sự kiện · Tour du lịch · Voucher du lịch nghỉ dưỡng":"Event tickets · Tours · Resort vouchers",
 "Hệ thống vé sự kiện, tour du lịch & voucher cao cấp":"Premium event tickets, tours & vouchers",
 "Khám phá danh mục":"Explore catalogue",
-"Săn vé concert, khám phá":"Hunt concert tickets, explore","Việt Nam":"Vietnam","thế giới":"the world","Bùi Minh Travel & Event · Vé sự kiện — Tour — Voucher":"Bui Minh Travel & Event · Tickets — Tours — Vouchers","Sự kiện tại Việt Nam lên đầu, concert quốc tế, tour trong nước — châu Á — châu Âu và voucher du lịch nghỉ dưỡng cao cấp. Mỗi thẻ sự kiện hiện 4 hạng còn vé giá cao nhất, xếp từ cao xuống thấp.":"Vietnam events first, international concerts, domestic — Asia — Europe tours and premium resort vouchers. Every event card shows its 4 highest-priced available tiers, highest to lowest.","Gửi yêu cầu tư vấn":"Request advice",
+"Săn vé concert, khám phá":"Hunt concert tickets, explore","Việt Nam":"Vietnam","thế giới":"the world","Bùi Minh Travel & Event · Vé sự kiện — Tour — Voucher":"Bui Minh Travel & Event · Tickets — Tours — Vouchers","Gửi yêu cầu tư vấn":"Request advice",
 "Tìm kiếm":"Search","Được tìm nhiều:":"Popular:","Tour châu Âu":"Europe tours","Đà Lạt":"Da Lat",
 "Vé concert & fan meeting":"Concert & fan meeting tickets",
 "Voucher resort & khách sạn":"Resort & hotel vouchers",
@@ -12340,7 +12512,6 @@ var I18N = {
 "Sự kiện tại Việt Nam":"Events in Vietnam","Tour trong & ngoài nước":"Domestic & international tours",
 "Kênh phát hành chính hãng":"Official ticketing channels",
 "Vé sự kiện · Tour du lịch · Voucher du lịch nghỉ dưỡng":"Event tickets · Tours · Vouchers",
-"Sự kiện Việt Nam lên đầu, tiếp nối concert quốc tế, tour du lịch và voucher du lịch nghỉ dưỡng. Giá, hạng vé và tình trạng vé hiển thị rõ trên từng thẻ.":"Vietnam events first, then international concerts, tours and resort vouchers. Prices, tiers and availability are shown on every card.",
 "Kênh phát hành chính thức":"Official ticketing channels","Giá & hạng vé công khai":"Public prices & tiers","Hoàn/hủy rõ ràng":"Clear refund/cancellation terms",
 "Xem sự kiện hot":"See hot events","Đặt vé / tư vấn":"Book / get advice","Tour du lịch giảm đến 15%":"Tours up to 15% off",
 "Theo chương trình; giá cuối xác nhận khi đặt. Xem tour →":"Program terms apply; final price confirmed when booking. See tours →",
@@ -13393,21 +13564,21 @@ sendRow=document.getElementById("chat-send-row");
 var greeted=false, lastQuestion="";
 function en(){ return document.documentElement.lang==="en"; }
 var STR={
- vi:{open:"Chat online 24/7",sub:"Tự động trả lời 24/7 · Bùi Minh Travel & Event",
+ vi:{open:"Tư vấn chat online",sub:"Trả lời tự động 24/7 · Bùi Minh Travel & Event",
   send:"Gửi câu hỏi đặt vé cho Bùi Minh qua kênh chính thức:",submit:"Gửi",
   ph:"Hỏi giá vé, còn vé, thanh toán…",mail:"Hotmail chính thức",
-  greet:"Xin chào! Chat tự động trả lời 24/7 theo thông tin có sẵn của Bùi Minh Travel & Event. Bạn cần hỏi giá vé, còn vé, thanh toán, passport hay thêm máy bay/khách sạn? Cần Bùi Minh & Muse hỗ trợ trực tiếp, bấm gửi câu hỏi qua Zalo, WhatsApp hoặc Hotmail chính thức ở dưới — nội dung câu hỏi được điền sẵn.",
+  greet:"Xin chào! Đây là tư vấn chat online trả lời tự động 24/7 theo thông tin có sẵn của Bùi Minh Travel & Event. Bạn cứ hỏi giá vé, còn vé, thanh toán, kho vé, sửa thông tin tài khoản, thẻ thành viên, passport hay thêm máy bay/khách sạn nhé. Cần Bùi Minh hỗ trợ trực tiếp, bấm gửi câu hỏi qua Zalo, WhatsApp hoặc Hotmail chính thức ở dưới — nội dung câu hỏi được điền sẵn.",
   copied:"Đã sao chép sẵn nội dung câu hỏi — bạn dán vào khung chat Zalo rồi bấm gửi nhé. Zalo chính thức: 0365 839 998.",
-  quick:["Giá vé?","Còn vé không?","Thanh toán thế nào?","Passport vé quốc tế?","Thêm máy bay + khách sạn?","Hoàn vé?"],
+  quick:["Giá vé?","Còn vé không?","Thanh toán thế nào?","Kho vé của tôi?","Sửa thông tin tài khoản?","Thẻ thành viên?","Passport vé quốc tế?","Hoàn vé?"],
   prefix:"Xin chào Bùi Minh Travel & Event, mình cần hỗ trợ đặt vé: ",
   generic:"mình cần tư vấn đặt vé sự kiện / tour du lịch ạ.",
   subject:"Câu hỏi đặt vé — Chat online 24/7 (Muse)"},
- en:{open:"Chat online 24/7",sub:"Auto-replies 24/7 · Bùi Minh Travel & Event",
+ en:{open:"Online chat advice",sub:"Auto-replies 24/7 · Bùi Minh Travel & Event",
   send:"Send your ticket question to Bùi Minh via official channels:",submit:"Send",
   ph:"Ask about prices, availability, payment…",mail:"Official Hotmail",
   greet:"Hello! This chat auto-replies 24/7 from Bùi Minh Travel & Event's published information. Ask about ticket prices, availability, payment, passport details, or adding flights/hotels. For direct help from Bùi Minh & Muse, send your question via the official Zalo, WhatsApp or Hotmail below — your question is pre-filled.",
   copied:"Your question has been copied — paste it into the Zalo chat and press send. Official Zalo: 0365 839 998.",
-  quick:["Ticket prices?","Tickets available?","How do I pay?","Passport for intl tickets?","Add flight + hotel?","Refunds?"],
+  quick:["Ticket prices?","Tickets available?","How do I pay?","My ticket vault?","Edit account info?","Membership card?","Passport for intl tickets?","Refunds?"],
   prefix:"Hello Bùi Minh Travel & Event, I need help booking tickets: ",
   generic:"I would like advice on event tickets / tours.",
   subject:"Ticket question — Chat online 24/7 (Muse)"}
@@ -13419,6 +13590,27 @@ function add(text,who){
 }
 function reply(q){
  var s=q.toLowerCase(), e=en();
+ if(/kho vé|kho ve|vé của tôi|ve cua toi|vé đã mua|trạng thái vé|ticket vault|my tickets|purchased/.test(s))
+  return e?"Your purchased tickets live in the Ticket Vault (bottom bar: Kho vé) after logging in — each order shows full ticket info, amount per ticket and order total, and the status of every ticket (issued / used / cancelled) with its QR code. Paid orders waiting for issuance show there too."
+          :"Vé đã mua nằm trong Kho vé (thanh dưới cùng: Kho vé) sau khi đăng nhập — mỗi đơn hiển thị đầy đủ thông tin vé, số tiền từng vé và tổng đơn, trạng thái từng vé (đã phát hành / đã dùng / đã hủy) kèm mã QR. Đơn đã thanh toán đang chờ phát hành cũng hiện tại đó.";
+ if(/thông tin tài khoản|thong tin tai khoan|sửa thông tin|sua thong tin|thông tin của tôi|hồ sơ|account info|edit.*info|profile/.test(s))
+  return e?"Tap Tài khoản (Account) in the bottom bar to open your one account-info page: view and edit your name, phone, email, date of birth, gender, city and address, then press Hoàn thành (Done) to save."
+          :"Bạn bấm nút Tài khoản ở thanh dưới cùng để mở trang Thông tin của tôi: xem và sửa họ tên, số điện thoại, email, ngày sinh, giới tính, tỉnh/thành và địa chỉ, rồi bấm Hoàn thành để lưu.";
+ if(/giỏ hàng|gio hang|cart/.test(s))
+  return e?"The cart is the blinking gold Giỏ hàng button at the top of the page. Add ticket tiers to the cart, then open it to check out in one go."
+          :"Giỏ hàng là nút Giỏ hàng màu vàng nhấp nháy ở đầu trang. Bạn thêm các hạng vé vào giỏ rồi mở giỏ để thanh toán một lần.";
+ if(/thẻ thành viên|the thanh vien|fanclub|membership|presale|mua thẻ/.test(s))
+  return e?"Official fanclub membership cards help with presale / early ticket draws for many stops. See Hạng thẻ thành viên in the Account section and tap Mua thẻ thành viên — Bùi Minh confirms the official price before you pay."
+          :"Thẻ thành viên fanclub chính thức giúp bốc thăm / mua vé sớm (presale) ở nhiều chặng. Bạn xem mục Hạng thẻ thành viên trong phần Tài khoản và bấm Mua thẻ thành viên — Bùi Minh xác nhận giá chính thức trước khi bạn thanh toán.";
+ if(/đăng ký|dang ky|đăng nhập|dang nhap|hạng vip|đại lý|dai ly|register|log ?in|sign up/.test(s))
+  return e?"Create an account in the Tài khoản section: new customers start at Thường (Standard) and can book right after email verification. Tiers upgrade step by step Thường → VIP → Đại lý (Agent), approved by Admin; VIP gets an extra 5% off current offers (conditions apply)."
+          :"Bạn đăng ký tài khoản ở mục Tài khoản: khách mới hạng Thường, dùng ngay sau khi xác minh Gmail. Phân hạng nâng cấp dần Thường → VIP → Đại lý, Admin duyệt từng bước; VIP giảm thêm 5% trên ưu đãi hiện hành (điều kiện áp dụng).";
+ if(/hóa đơn|hoa don|invoice|vat/.test(s))
+  return e?"Invoices are issued only after Bùi Minh reconciles your payment — then the invoice is emailed to your Gmail and appears with your tickets in the Ticket Vault, downloadable as PDF."
+          :"Hóa đơn chỉ xuất sau khi Bùi Minh đối soát tiền đã vào — lúc đó hóa đơn tự gửi về Gmail của bạn và hiện cùng vé trong Kho vé, tải PDF được ngay tại đó.";
+ if(/voucher|nghỉ dưỡng|nghi duong|resort|spa/.test(s))
+  return e?"Resort vouchers are in the Voucher du lịch nghỉ dưỡng section — combine them with event tickets into one trip; Bùi Minh confirms the final price before payment."
+          :"Voucher nghỉ dưỡng nằm ở mục Voucher du lịch nghỉ dưỡng — kết hợp cùng vé sự kiện thành combo một chuyến đi; Bùi Minh xác nhận giá cuối trước khi thanh toán.";
  if(/zalo|whatsapp|hotmail|email|liên hệ|lien he|contact|hotline|số điện thoại/.test(s))
   return e?"Official channels — Zalo: 0365 839 998 · WhatsApp: +886 937 430 793 · Hotmail: booking.eventtravel@hotmail.com · Hotline: 0907 921 881. Use the buttons below to forward your question."
           :"Kênh chính thức — Zalo: 0365 839 998 · WhatsApp: +886 937 430 793 · Hotmail: booking.eventtravel@hotmail.com · Hotline: 0907 921 881. Bấm nút bên dưới để chuyển tiếp câu hỏi của bạn.";
@@ -13468,7 +13660,15 @@ function updateSendLinks(q){
 function ask(q){
  q=(q||"").trim(); if(!q) return;
  add(q,"user"); updateSendLinks(q);
- setTimeout(function(){ add(reply(q),"bot"); },350);
+ var typing=document.createElement("div");
+ typing.className="chat-msg bot chat-typing";
+ typing.textContent=en()?"Typing…":"Đang trả lời…";
+ msgs.appendChild(typing); msgs.scrollTop=msgs.scrollHeight;
+ setTimeout(function(){
+  typing.classList.remove("chat-typing");
+  typing.textContent=reply(q);
+  msgs.scrollTop=msgs.scrollHeight;
+ },650);
 }
 function renderQuick(){
  quick.innerHTML="";
@@ -13931,5 +14131,85 @@ window.BM_addToCart(name,"Báo giá chính thức khi đặt",name+" (Thẻ thà
 });
 });
 })();</script>
+<style id="my-info-and-vault">
+.my-info-btn{display:flex;align-items:center;gap:14px;width:min(560px,100%);margin-top:16px;padding:16px 18px;border-radius:18px;border:1px solid rgba(245,193,92,.55);background:linear-gradient(135deg,var(--navy-2),var(--navy));color:#fff;text-align:left;box-shadow:var(--shadow);cursor:pointer}
+.my-info-btn:hover{border-color:var(--gold-2)}
+.my-info-btn-icon{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold-2),var(--gold));color:var(--navy)}
+.my-info-btn-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.my-info-btn-text strong{font-size:17px;line-height:1.3}
+.my-info-btn-text small{font-size:13.5px;color:#b9c9e2}
+.my-info-btn-chev{flex:0 0 auto;color:var(--gold-2);display:grid;place-items:center}
+.my-info-page{position:fixed;inset:0;z-index:59;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#13263f,#0a1f3d 220px,#0d213f);color:#fff}
+.my-info-page[hidden]{display:none!important}
+.my-info-top{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:12px 16px;background:rgba(10,31,61,.96);border-bottom:1px solid rgba(245,193,92,.3)}
+.my-info-top h2{margin:0;font-size:18px;color:#fff;text-align:center}
+.my-info-back{justify-self:start;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid rgba(245,193,92,.5);background:transparent;color:var(--gold-2);font-weight:800;cursor:pointer}
+.my-info-inner{width:min(600px,100% - 40px);margin-inline:auto;padding:22px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.my-info-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
+.my-info-chip{font-size:12.5px;font-weight:800;padding:6px 13px;border-radius:999px;background:rgba(245,193,92,.16);color:var(--gold-2);border:1px solid rgba(245,193,92,.4)}
+.my-info-page .profile-form{max-width:560px;margin:0 auto;background:transparent;border:0;box-shadow:none;padding:10px 0 6px}
+.my-info-page .profile-intro{color:#dbe4f2;font-size:16px}
+.my-info-page .profile-form .field label,.my-info-page .profile-form .field>span{color:#fff;font-weight:750}
+.my-info-page .profile-form input,.my-info-page .profile-form select{background:#eef1f6;color:#14213a;border-color:transparent}
+.my-info-page .profile-form input:disabled{color:#5b6a84}
+.my-info-page .gender-row label{color:#fff}
+.my-info-page .avatar-img{background:#1d3559;color:var(--gold-2)}
+.my-info-guest-note{text-align:center;color:#b9c9e2;margin:0 0 20px}
+.t-order-summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding:14px 16px;border-radius:14px;background:#fdf6e9;border:1px solid #ecd9ae}
+.t-sum-item{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.t-sum-item span{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7a4d08}
+.t-sum-item strong{font-size:15.5px;color:#14213a;overflow-wrap:anywhere}
+.t-status-line .status-tag{vertical-align:middle}
+.vault-paid-status{margin:12px 0 0;padding:11px 14px;border-radius:12px;background:rgba(30,125,50,.12);color:inherit;font-weight:700;font-size:14px}
+.stat strong{overflow-wrap:anywhere}
+@media (max-width:560px){.t-sum-item{flex-basis:100%}.my-info-top h2{font-size:16.5px}}
+</style>
+<style id="cart-top-account-bottom">
+.cart-btn-top{margin-left:auto;flex:0 0 auto;background:linear-gradient(145deg,var(--gold-2),var(--gold));color:var(--navy);border-color:transparent;font-weight:900;animation:cartBlink 1.15s ease-in-out infinite}
+.cart-btn-top span:not(.cart-count){display:inline!important}
+@keyframes cartBlink{0%,100%{box-shadow:0 0 0 0 rgba(245,193,92,.9);filter:brightness(1)}50%{box-shadow:0 0 0 8px rgba(245,193,92,0);filter:brightness(1.22)}}
+.quick-account{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;min-width:0;padding:8px 4px;border:none;border-radius:16px;background:transparent;color:var(--gold-2);font:inherit;font-size:11.5px;font-weight:800;line-height:1.25;cursor:pointer}
+.quick-account:hover{background:rgba(255,255,255,.1);color:#fff}
+@media (max-width:480px){.cart-btn-top{padding:8px 11px;font-size:12.5px}}
+</style>
+<style id="system-rating-css">
+.system-rating{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:18px 0 6px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(245,193,92,.18),rgba(232,163,61,.08));border:1px solid rgba(232,163,61,.45)}
+.sr-stars{display:flex;gap:2px}
+.sr-star{width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;font-size:32px;line-height:1;color:#c9d4e6;cursor:pointer;transition:transform .12s ease,color .12s ease}
+.sr-star.is-on{color:#f0a832;text-shadow:0 2px 10px rgba(240,168,50,.45)}
+.sr-star:hover{transform:scale(1.15)}
+.sr-text{margin:0;display:flex;flex-direction:column;gap:1px}
+.sr-text strong{font-size:16.5px}
+.sr-text span{font-size:13.5px;color:var(--muted)}
+.about-partner{margin:14px 0 0;padding:13px 16px;border-radius:14px;background:var(--chip);border:1px solid var(--line);font-size:15px}
+</style>
+<script>
+(function(){
+var stars=document.querySelectorAll(".sr-star");
+var note=document.getElementById("system-rating-note");
+if(!stars.length) return;
+function paint(n){
+stars.forEach(function(b){
+var on=parseInt(b.getAttribute("data-star"),10)<=n;
+b.classList.toggle("is-on",on);
+b.setAttribute("aria-pressed",parseInt(b.getAttribute("data-star"),10)===n?"true":"false");
+});
+}
+stars.forEach(function(b){
+b.addEventListener("click",function(){
+var n=parseInt(b.getAttribute("data-star"),10);
+paint(n);
+if(note) note.textContent="Cảm ơn bạn đã đánh giá hệ thống "+n+" sao!";
+});
+b.addEventListener("mouseenter",function(){ paint(parseInt(b.getAttribute("data-star"),10)); });
+});
+var wrap=document.querySelector(".sr-stars");
+if(wrap) wrap.addEventListener("mouseleave",function(){
+var current=5;
+stars.forEach(function(b){ if(b.getAttribute("aria-pressed")==="true") current=parseInt(b.getAttribute("data-star"),10); });
+paint(current);
+});
+})();
+</script>
 </body>
 </html>
