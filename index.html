@@ -793,7 +793,7 @@ body,html.compact-desktop body{padding-bottom:calc(96px + max(env(safe-area-inse
 .hero-actions,.hero-cats,.hero-quick{flex-wrap:wrap}
 .soon-note{margin:16px 0 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(236,210,154,.5);background:rgba(7,22,44,.5);color:#f3e9d2;font-size:14.5px;line-height:1.65;max-width:780px}
 .soon-note strong{color:var(--gold-2)}
-#pay-details[hidden],#pay-locked[hidden]{display:none!important}
+#thanh-toan[hidden],#pay-details[hidden]{display:none!important}
 .pay-locked{max-width:760px;padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--chip)}
 .pay-locked-title{margin:0 0 8px;font-size:19px;font-weight:850;color:var(--ink)}
 .pay-locked p{margin:0 0 14px;color:var(--muted);line-height:1.7}
@@ -892,6 +892,31 @@ html.compact-desktop .brand,html.compact-desktop .cart-btn,html.compact-desktop 
 }
 @media (max-width:720px){html.compact-desktop .hero .promo-strip{display:block;padding-right:136px}html.compact-desktop .hero .promo-strip strong,html.compact-desktop .hero .promo-strip span{display:block;overflow-wrap:anywhere}}
 </style>
+<style>
+.seatmap .sm-legs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}
+.seatmap .sm-leg-btn{min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:12.5px;font-weight:750;line-height:1.35;text-align:left}
+.seatmap .sm-leg-btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.seatmap .sm-zone{cursor:pointer}
+.seatmap .sm-zone rect.zone-bg{stroke:rgba(255,255,255,.25);stroke-width:1}
+.seatmap .sm-zone.sm-active rect.zone-bg{stroke:#f5c15c;stroke-width:3}
+.seatmap .sm-legend li{padding:7px 9px;border-radius:11px;border:1px solid transparent;cursor:pointer}
+.seatmap .sm-legend li.sm-active{border-color:rgba(232,163,61,.65);background:var(--chip)}
+.seatmap .sm-legend .sm-main{flex:1 1 auto;min-width:0}
+.seatmap .sm-legend .sm-name{display:block;font-weight:750;overflow-wrap:anywhere}
+.seatmap .sm-legend .sm-benefit{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.seatmap .sm-legend .sm-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.seatmap .sm-pay-btn{min-height:36px;padding:7px 13px;border:none;border-radius:999px;background:linear-gradient(145deg,var(--gold-2),var(--gold));color:var(--navy);font-size:12px;font-weight:850;white-space:nowrap}
+.seatmap .sm-out{opacity:.55}
+@media (max-width:560px){.seatmap .sm-legend li{flex-wrap:wrap}.seatmap .sm-legend .sm-side{flex-direction:row;align-items:center;margin-left:22px}}
+.dist-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+.dist-box p{margin:0 0 14px;color:var(--muted);line-height:1.7}
+.dist-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.dist-list li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.dist-list .dist-market{flex:0 0 190px;font-weight:800;color:var(--gold-ink)}
+.dist-list a{font-weight:700;text-decoration:none;border-bottom:1px solid rgba(232,163,61,.55)}
+.dist-note{margin:14px 0 0!important;font-size:12.5px}
+@media (max-width:560px){.dist-list .dist-market{flex-basis:100%}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -928,7 +953,6 @@ html.compact-desktop .brand,html.compact-desktop .cart-btn,html.compact-desktop 
 <a href="#lien-ket-thuong-mai">Thương mại</a>
 <a href="#tai-khoan">Tài khoản</a>
 <a href="#dat-ve">Đặt vé</a>
-<a href="#thanh-toan">Thanh toán</a>
 <a href="#chinh-sach">Chính sách</a>
 <span class="lang-toggle" role="group" aria-label="Ngôn ngữ / Language">
 <button type="button" data-lang="vi" aria-pressed="true">VI</button>
@@ -957,7 +981,7 @@ html.compact-desktop .brand,html.compact-desktop .cart-btn,html.compact-desktop 
 <p class="hero-sub">Sự kiện tại Việt Nam lên đầu, concert quốc tế, tour trong nước — châu Á — châu Âu và voucher nghỉ dưỡng cao cấp. Giá, hạng vé và tình trạng còn/hết vé hiển thị công khai trên từng thẻ.</p>
 <ul class="hero-trust" aria-label="Cam kết tin cậy">
 <li>Kênh phát hành chính hãng</li>
-<li>Xác nhận trước khi thanh toán</li>
+<li>Chọn hạng vé, thanh toán ngay</li>
 <li>Chính sách hoàn/hủy công khai</li>
 <li>Hỗ trợ Zalo &amp; WhatsApp</li>
 </ul>
@@ -1069,7 +1093,7 @@ html.compact-desktop .brand,html.compact-desktop .cart-btn,html.compact-desktop 
 </a>
 <a class="trust-item" href="#dat-ve">
 <span class="trust-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>
-<span><strong>Xác nhận trước khi thanh toán</strong><span>Giá và điều kiện được xác nhận trước; chi tiết thanh toán chỉ mở sau khi bạn xác nhận đặt.</span></span>
+<span><strong>Thanh toán trực tiếp</strong><span>Chọn hạng vé rồi thanh toán ngay — mã QR, số tài khoản và nội dung chuyển khoản hiện ngay tại bước thanh toán.</span></span>
 </a>
 <a class="trust-item" href="#lien-he">
 <span class="trust-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
@@ -4555,9 +4579,9 @@ Thử đổi từ khóa hoặc chọn lại danh mục khác nhé.
 <div class="wrap">
 <div class="sec-head">
 <h2 id="booking-title">Đặt vé <em>&amp; gửi yêu cầu tư vấn</em></h2>
-<p>Điền thông tin bên dưới, <strong>kiểm tra và xác nhận lại toàn bộ thông tin</strong>, rồi mới chuyển sang bước thanh toán. Chỉ khi bạn bấm xác nhận, yêu cầu mới được gửi tới Bùi Minh Travel &amp; Event (email liên hệ chính thức: <strong>booking.eventtravel@hotmail.com</strong>) — áp dụng cho vé sự kiện, tour, voucher nghỉ dưỡng và hỗ trợ visa.</p>
-<ol class="booking-flow" aria-label="Các bước đặt vé"><li><b>1</b> Điền thông tin</li><li><b>2</b> Xác nhận thông tin</li><li><b>3</b> Thanh toán</li></ol>
-<p class="booking-soldout-note"><strong>Nhà phân phối lại vé — vé do nhà phát hành chỉ định phát hành:</strong> website này là <strong>nhà phân phối lại vé</strong> (ticket redistributor/distributor) — bạn đặt vé qua Bùi Minh Travel &amp; Event tại đây, và vé được <strong>phát hành bởi nhà phát hành chính thức được ban tổ chức chỉ định</strong> cho từng sự kiện/chặng diễn, <strong>không qua nguồn không chính thức</strong>. Tên nhà phát hành chỉ định được Bùi Minh xác nhận trong báo giá trước khi bạn thanh toán. Hạng ghi “Hết vé” chỉ nhận đăng ký danh sách chờ đợt mở bán bổ sung từ nhà phát hành chỉ định (ghi rõ sự kiện và hạng vé), chưa đảm bảo có vé.</p>
+<p>Chọn hạng vé ở từng sự kiện rồi bấm <strong>“Thanh toán ngay”</strong> để thanh toán trực tiếp, hoặc điền thông tin bên dưới và bấm “Thanh toán ngay” — yêu cầu được gửi tới Bùi Minh Travel &amp; Event (email liên hệ chính thức: <strong>booking.eventtravel@hotmail.com</strong>) và trang chuyển thẳng sang thanh toán. Áp dụng cho vé sự kiện, tour, voucher nghỉ dưỡng và hỗ trợ visa.</p>
+<ol class="booking-flow" aria-label="Các bước đặt vé"><li><b>1</b> Chọn hạng vé</li><li><b>2</b> Thanh toán ngay</li></ol>
+<p class="booking-soldout-note"><strong>Nhà phân phối lại vé — vé do nhà phát hành chỉ định phát hành:</strong> website này là <strong>nhà phân phối lại vé</strong> (ticket redistributor/distributor) — bạn đặt vé qua Bùi Minh Travel &amp; Event tại đây, và vé được <strong>phát hành bởi nhà phát hành chính thức được ban tổ chức chỉ định</strong> cho từng sự kiện/chặng diễn, <strong>không qua nguồn không chính thức</strong>. Tên nhà phát hành chỉ định được ghi trong thông tin sự kiện/chặng diễn. Hạng ghi “Hết vé” chỉ nhận đăng ký danh sách chờ đợt mở bán bổ sung từ nhà phát hành chỉ định (ghi rõ sự kiện và hạng vé), chưa đảm bảo có vé.</p>
 </div>
 <div class="form-card">
 <form id="inquiry-form" novalidate>
@@ -4665,7 +4689,7 @@ Thử đổi từ khóa hoặc chọn lại danh mục khác nhé.
 <label id="ticket-types-label">Hạng vé của sự kiện</label>
 <p class="ticket-types-event" id="ticket-types-event"></p>
 <div class="ticket-types" id="ticket-types" role="group" aria-labelledby="ticket-types-label"></div>
-<p class="ticket-types-note">Chọn hạng vé bạn muốn đặt — giá là giá công khai của nhà phát hành chỉ định; Bùi Minh xác nhận còn vé và báo giá cuối trước khi bạn thanh toán.</p>
+<p class="ticket-types-note">Chọn hạng vé bạn muốn đặt rồi bấm “Thanh toán ngay” — giá là giá công khai của nhà phát hành chỉ định.</p>
 </div>
 <div class="field">
 <label for="cust-name">Họ tên của bạn</label>
@@ -4757,18 +4781,18 @@ Thông tin xuất hóa đơn (không bắt buộc)
 </form>
 <div class="preview">
 <h3>Nội dung yêu cầu của bạn</h3>
-<p class="hint">Tự động cập nhật theo thông tin bạn điền và gửi tới Bùi Minh Travel &amp; Event khi bạn xác nhận.</p>
+<p class="hint">Tự động cập nhật theo thông tin bạn điền và gửi tới Bùi Minh Travel &amp; Event khi bạn bấm “Thanh toán ngay”.</p>
 <pre id="preview-text"></pre>
 <a class="btn btn-gold" id="send-btn" href="mailto:tikket.evenst@hotmail.com">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-<span id="send-btn-label">Xem lại &amp; xác nhận thông tin</span>
+<span id="send-btn-label">Thanh toán ngay</span>
 </a>
 <button type="button" class="btn btn-ghost" id="copy-btn">
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
 Sao chép nội dung yêu cầu
 </button>
 <button type="button" class="btn btn-ghost" id="submit-request-btn">Lưu yêu cầu vào tài khoản</button>
-<p class="email-note" id="emailjs-note" role="status" aria-live="polite">Bấm <strong>“Xem lại &amp; xác nhận thông tin”</strong> để kiểm tra lại đặt chỗ. Chỉ sau khi bạn xác nhận, yêu cầu mới được gửi tới Bùi Minh Travel &amp; Event và trang chuyển sang bước thanh toán.</p>
+<p class="email-note" id="emailjs-note" role="status" aria-live="polite">Bấm <strong>“Thanh toán ngay”</strong> để gửi yêu cầu tới Bùi Minh Travel &amp; Event và chuyển thẳng sang thanh toán.</p>
 <a class="mailto-fallback" id="mailto-link" href="mailto:tikket.evenst@hotmail.com" hidden aria-label="Gửi dự phòng qua ứng dụng email tới hộp thư đặt vé tikket.evenst@hotmail.com">Gửi dự phòng qua ứng dụng email tới <strong>hộp thư đặt vé: tikket.evenst@hotmail.com</strong></a>
 </div>
 </div>
@@ -4785,47 +4809,15 @@ Sao chép nội dung yêu cầu
 </div>
 </section>
 <!-- Payment -->
-<section id="thanh-toan" aria-labelledby="payment-title">
+<section id="thanh-toan" aria-label="Thanh toán" hidden>
 <div class="wrap">
-<div class="sec-head">
-<h2 id="payment-title">Thanh toán <em>sau khi xác nhận đặt</em></h2>
-<p><strong>Chi tiết thanh toán chỉ hiển thị sau khi bạn xác nhận đặt vé/tour</strong> — bạn chỉ thanh toán khi đã nhận xác nhận, báo giá và mã đặt hàng.</p>
-</div>
-<div class="pay-locked" id="pay-locked">
-<p class="pay-locked-title">Chi tiết thanh toán sẽ hiện sau khi xác nhận đặt chỗ</p>
-<p>Thông tin chuyển tiền, mã QR, link thanh toán và hướng dẫn đặt cọc được mở ở bước thanh toán, kèm mã đặt hàng của bạn — tránh chuyển nhầm khi chưa có xác nhận.</p>
-<a class="btn btn-gold" href="#dat-ve">Đặt vé để xem thanh toán</a>
-</div>
 <div id="pay-details" hidden>
 <div class="pay-guidance" id="pay-guidance" hidden tabindex="-1" role="status" aria-live="polite">
-<p class="pay-guidance-step">Bước 3/3 · Thanh toán</p>
-<h3>Yêu cầu đã được ghi nhận — mời bạn thanh toán</h3>
+<h3>Mời bạn thanh toán</h3>
 <p>Mã đặt hàng của bạn: <span class="oc-code" id="pay-guidance-code">BM-00000000-0000</span></p>
 <p id="pay-guidance-amount"></p>
 <p>Nội dung chuyển khoản / chuyển MoMo: <code id="pay-guidance-content"></code> <button type="button" class="copy-num" id="pay-guidance-copy">Sao chép nội dung</button></p>
-<p class="pay-guidance-note">Quét mã QR <strong>MBV / TPBank / MoMo</strong> bên dưới hoặc tạo mã VietQR 5 phút. Chỉ thanh toán số tiền đã được xác nhận; chuyển xong gửi biên lai qua Zalo <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">0365 839 998</a>.</p>
-</div>
-<div class="steps four">
-<div class="step">
-<div class="step-num" aria-hidden="true">1</div>
-<h3>Đặt vé &amp; xác nhận thông tin</h3>
-<p>Điền form, kiểm tra và xác nhận thông tin; hoặc nhắn Zalo <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">0365 839 998</a> / WhatsApp <a href="https://wa.me/886937430793?text=Xin%20ch%C3%A0o%20B%C3%B9i%20Minh%20Travel%20%26%20Event%2C%20m%C3%ACnh%20mu%E1%BB%91n%20%C4%91%C6%B0%E1%BB%A3c%20t%C6%B0%20v%E1%BA%A5n%20v%C3%A9%20s%E1%BB%B1%20ki%E1%BB%87n%20%2F%20tour%20du%20l%E1%BB%8Bch%20%E1%BA%A1." target="_blank" rel="noopener">+886 937 430 793</a>.</p>
-</div>
-<div class="step">
-<div class="step-num" aria-hidden="true">2</div>
-<h3>Nhận xác nhận &amp; báo giá</h3>
-<p>Bùi Minh xác nhận tình trạng vé/tour và báo giá qua Hotline, Zalo, WhatsApp hoặc email.</p>
-</div>
-<div class="step">
-<div class="step-num" aria-hidden="true">3</div>
-<h3>Thanh toán / đặt cọc</h3>
-<p>Thanh toán theo hướng dẫn bên dưới, ghi đúng nội dung chuyển khoản kèm mã đặt hàng.</p>
-</div>
-<div class="step">
-<div class="step-num" aria-hidden="true">4</div>
-<h3>Gửi biên lai xác nhận</h3>
-<p>Gửi biên lai qua Zalo <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">0365 839 998</a> hoặc WhatsApp <a href="https://wa.me/886937430793?text=Xin%20ch%C3%A0o%20B%C3%B9i%20Minh%20Travel%20%26%20Event%2C%20m%C3%ACnh%20mu%E1%BB%91n%20%C4%91%C6%B0%E1%BB%A3c%20t%C6%B0%20v%E1%BA%A5n%20v%C3%A9%20s%E1%BB%B1%20ki%E1%BB%87n%20%2F%20tour%20du%20l%E1%BB%8Bch%20%E1%BA%A1." target="_blank" rel="noopener">+886 937 430 793</a> để Bùi Minh xác nhận thanh toán.</p>
-</div>
+<p class="pay-guidance-note">Quét mã QR <strong>MBV / TPBank / MoMo</strong> bên dưới hoặc tạo mã VietQR 5 phút. Thanh toán đúng số tiền của hạng vé đã chọn; chuyển xong gửi biên lai qua Zalo <a href="https://zalo.me/0365839998" target="_blank" rel="noopener">0365 839 998</a>.</p>
 </div>
 <div class="pay-summary" aria-label="Mã QR và số tài khoản thanh toán">
 <div class="pay-sum-card">
@@ -4967,57 +4959,19 @@ Ví dụ: <code>Nguyen Van A – 0900 000 000 – Tour Thái Lan Bangkok Pattaya
 <section id="kenh-chinh-hang" aria-labelledby="channels-title">
 <div class="wrap">
 <div class="sec-head">
-<h2 id="channels-title">Kênh phân phối <em>chính hãng</em></h2>
-<p>Các nền tảng bán vé chính thức mà ban tổ chức thường chỉ định cho những sự kiện trên website này, theo từng thị trường. Website này là nhà phân phối lại vé (ticket redistributor/distributor): khách đặt vé qua Bùi Minh Travel &amp; Event, vé do nhà phát hành chính thức được ban tổ chức chỉ định cho từng sự kiện/chặng diễn phát hành — không qua nguồn không chính thức. Hãy đối chiếu tên nhà phát hành trong thông báo chính thức của sự kiện trước khi mua.</p>
+<h2 id="channels-title">Thông tin <em>phân phối</em></h2>
 </div>
-<div class="pay-grid" style="margin-top:0">
-<div class="pay-card">
-<h3><span class="pay-badge">Việt Nam</span> Ticketbox</h3>
-<p>Kênh bán vé sự kiện, concert và festival tại Việt Nam (Golden Disc Awards Hà Nội, “Tháng Năm Rực Rỡ”, Những Thành Phố Mơ Màng…).</p>
-<div class="pay-actions"><a href="https://ticketbox.vn/" target="_blank" rel="noopener">ticketbox.vn ↗</a></div>
-</div>
-<div class="pay-card">
-<h3><span class="pay-badge">Quốc tế</span> Ticketmaster</h3>
-<p>Nền tảng bán vé concert quốc tế, gồm các trang theo thị trường như Ticketmaster Singapore, Thái Lan, Philippines và Úc cho các chặng tour trong khu vực.</p>
-<div class="pay-actions"><a href="https://www.ticketmaster.com/" target="_blank" rel="noopener">ticketmaster.com ↗</a></div>
-</div>
-<div class="pay-card">
-<h3><span class="pay-badge">Đài Loan</span> tixCraft &amp; KKTIX</h3>
-<p>Hai kênh bán vé concert lớn tại Đài Loan: tixCraft cho các show sân vận động/arena (IU, TXT, TAEYEON tại Đài Bắc – Cao Hùng…) và KKTIX cho concert, fan meeting quy mô vừa.</p>
-<div class="pay-actions">
-<a href="https://tixcraft.com/" target="_blank" rel="noopener">tixcraft.com ↗</a>
-<a href="https://kktix.com/" target="_blank" rel="noopener">kktix.com ↗</a>
-</div>
-</div>
-<div class="pay-card">
-<h3><span class="pay-badge">Hàn Quốc</span> NOL Ticket (Interpark) &amp; Melon Ticket</h3>
-<p>Kênh bán vé concert tại Hàn Quốc (Seoul, Goyang…); khách quốc tế thường mua qua trang toàn cầu NOL World / Melon Ticket Global theo hướng dẫn của ban tổ chức.</p>
-<div class="pay-actions">
-<a href="https://world.nol.com/en/ticket" target="_blank" rel="noopener">world.nol.com ↗</a>
-<a href="https://tkglobal.melon.com/" target="_blank" rel="noopener">tkglobal.melon.com ↗</a>
-</div>
-</div>
-<div class="pay-card">
-<h3><span class="pay-badge">Nhật Bản</span> Lawson Ticket &amp; eplus (e+)</h3>
-<p>Kênh bán vé concert tại Nhật Bản, chủ yếu theo hình thức bốc thăm (lottery) fan club rồi mở bán chung; eplus có trang quốc tế cho khách ngoài Nhật Bản.</p>
-<div class="pay-actions">
-<a href="https://l-tike.com/" target="_blank" rel="noopener">l-tike.com ↗</a>
-<a href="https://eplus.jp/" target="_blank" rel="noopener">eplus.jp ↗</a>
-</div>
-</div>
-<div class="pay-card">
-<h3><span class="pay-badge">Thái Lan · Singapore · Hong Kong</span> ThaiTicketMajor · SISTIC · Cityline</h3>
-<p>ThaiTicketMajor cho các show tại Bangkok, SISTIC cho Singapore và Cityline cho Hong Kong — tùy kênh ban tổ chức chỉ định cho từng chặng diễn.</p>
-<div class="pay-actions">
-<a href="https://www.thaiticketmajor.com/" target="_blank" rel="noopener">thaiticketmajor.com ↗</a>
-<a href="https://www.sistic.com.sg/" target="_blank" rel="noopener">sistic.com.sg ↗</a>
-<a href="https://www.cityline.com/" target="_blank" rel="noopener">cityline.com ↗</a>
-</div>
-</div>
-</div>
-<div class="transfer-note">
-<strong>Minh bạch kênh bán vé</strong>
-Bùi Minh Travel &amp; Event là nhà phân phối lại vé (ticket redistributor/distributor): khách đặt vé qua website này, vé do nhà phát hành chính thức được ban tổ chức chỉ định cho từng sự kiện/chặng diễn phát hành (các nền tảng trên khi được chỉ định, hoặc trang chính thức của ban tổ chức/nhà quảng bá). Bùi Minh không lấy vé từ nguồn không chính thức — kể cả khi nhà phát hành chỉ định đã hết vé; trường hợp đó chỉ nhận đăng ký danh sách chờ đợt mở bán bổ sung từ nhà phát hành chỉ định. Giá và hạng vé công khai trên website được đối chiếu theo công bố của từng kênh bán; khách nhận vé/xác nhận đặt chỗ theo quy định của kênh bán vé đó (vé điện tử, mã QR, nhận vé tại quầy…). Chính sách phân phối kết nối và được ủy quyền của Bùi Minh hướng tới bảo vệ khách hàng, ban tổ chức và hệ sinh thái du lịch — lễ hội âm nhạc bằng kênh chính thức, giá/hạng vé minh bạch, không dùng nguồn không chính thức và chỉ nhận danh sách chờ khi hạng vé đã hết. Phạm vi kết nối/ủy quyền được xác nhận theo từng sự kiện hoặc chương trình; tên các nền tảng được nêu để khách đối chiếu nguồn vé, không phải tuyên bố đối tác hay ủy quyền chung của các nền tảng này.
+<div class="dist-box">
+<p>Bùi Minh Travel &amp; Event là <strong>nhà phân phối lại vé</strong> (ticket redistributor/distributor): khách đặt vé qua website này, vé do <strong>nhà phát hành chính thức được ban tổ chức chỉ định</strong> cho từng sự kiện/chặng diễn phát hành — không qua nguồn không chính thức, kể cả khi hạng vé đã hết (khi đó chỉ nhận đăng ký danh sách chờ đợt mở bán bổ sung). Hãy đối chiếu tên nhà phát hành trong thông báo chính thức của sự kiện trước khi mua; giá và hạng vé trên website được đối chiếu theo công bố của kênh bán được chỉ định.</p>
+<ul class="dist-list">
+<li><span class="dist-market">Việt Nam</span><span><a href="https://ticketbox.vn/" target="_blank" rel="noopener">Ticketbox ↗</a></span></li>
+<li><span class="dist-market">Quốc tế</span><span><a href="https://www.ticketmaster.com/" target="_blank" rel="noopener">Ticketmaster ↗</a> (Singapore, Thái Lan, Philippines, Úc…)</span></li>
+<li><span class="dist-market">Đài Loan</span><span><a href="https://tixcraft.com/" target="_blank" rel="noopener">tixCraft ↗</a> · <a href="https://kktix.com/" target="_blank" rel="noopener">KKTIX ↗</a></span></li>
+<li><span class="dist-market">Hàn Quốc</span><span><a href="https://world.nol.com/en/ticket" target="_blank" rel="noopener">NOL Ticket (Interpark) ↗</a> · <a href="https://tkglobal.melon.com/" target="_blank" rel="noopener">Melon Ticket ↗</a></span></li>
+<li><span class="dist-market">Nhật Bản</span><span><a href="https://l-tike.com/" target="_blank" rel="noopener">Lawson Ticket ↗</a> · <a href="https://eplus.jp/" target="_blank" rel="noopener">eplus (e+) ↗</a></span></li>
+<li><span class="dist-market">Thái Lan · Singapore · Hong Kong</span><span><a href="https://www.thaiticketmajor.com/" target="_blank" rel="noopener">ThaiTicketMajor ↗</a> · <a href="https://www.sistic.com.sg/" target="_blank" rel="noopener">SISTIC ↗</a> · <a href="https://www.cityline.com/" target="_blank" rel="noopener">Cityline ↗</a></span></li>
+</ul>
+<p class="dist-note">Tên các nền tảng được nêu để khách đối chiếu nguồn vé theo từng thị trường, không phải tuyên bố đối tác hay ủy quyền chung của các nền tảng này; phạm vi kết nối/ủy quyền được xác nhận theo từng sự kiện hoặc chương trình.</p>
 </div>
 </div>
 </section>
@@ -5202,8 +5156,7 @@ Bùi Minh Travel &amp; Event là nhà phân phối lại vé (ticket redistribut
 <nav aria-label="Hỗ trợ và chính sách">
 <h4>Hỗ trợ &amp; chính sách</h4>
 <a href="#quy-trinh">Quy trình</a>
-<a href="#thanh-toan">Thanh toán</a>
-<a href="#kenh-chinh-hang">Kênh chính hãng</a>
+<a href="#kenh-chinh-hang">Thông tin phân phối</a>
 <a href="#chinh-sach">Chính sách bán hàng</a>
 <a href="#lien-he">Liên hệ</a>
 </nav>
@@ -5211,7 +5164,7 @@ Bùi Minh Travel &amp; Event là nhà phân phối lại vé (ticket redistribut
 <div class="wrap foot-bottom">
 <span>© Event &amp; Travel Ticket Booking System — Bùi Minh Aesthentic Co., Ltd · MST / Tax ID: 23810592</span>
 <nav aria-label="Liên kết chính thức cuối trang">
-<a href="#kenh-chinh-hang">Kênh chính hãng</a>
+<a href="#kenh-chinh-hang">Thông tin phân phối</a>
 <a href="#chinh-sach">Chính sách bán hàng</a>
 <a href="#lien-he">Liên hệ chính thức</a>
 <button class="view-toggle" id="view-toggle" type="button" aria-pressed="true" aria-label="Tắt bản máy tính thu nhỏ, về bản thường" title="Bản máy tính · Thu nhỏ"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg><span class="vt-label">Bản thường</span><span class="vt-sub">· Đang thu nhỏ</span></button>
@@ -5239,21 +5192,6 @@ Bùi Minh Travel &amp; Event là nhà phân phối lại vé (ticket redistribut
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
-<dialog class="review-dialog" id="booking-review" aria-labelledby="review-title">
-<div class="review-in">
-<div class="review-brand"><svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#et-logo"/></svg><span><strong>Event &amp; Travel</strong><small>Ticket Booking System</small></span></div>
-<p class="review-step">Bước 2/3 · Xác nhận thông tin</p>
-<h3 id="review-title">Kiểm tra lại thông tin đặt chỗ</h3>
-<p class="review-lead">Bạn rà soát giúp mình toàn bộ thông tin bên dưới. Yêu cầu <strong>chưa được gửi</strong> — chỉ khi bạn bấm xác nhận, yêu cầu mới được gửi đi và trang chuyển sang bước thanh toán.</p>
-<span class="oc-code" id="review-code">BM-00000000-0000</span>
-<dl id="review-rows"></dl>
-<p class="review-pay-note" id="review-pay-note"></p>
-<div class="review-actions">
-<button type="button" class="btn btn-ghost review-edit" id="review-edit-btn">Chỉnh sửa thông tin</button>
-<button type="button" class="btn btn-gold" id="review-confirm-btn">Xác nhận &amp; gửi yêu cầu</button>
-</div>
-</div>
-</dialog>
 <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-dialog-title">
 <img id="qr-dialog-img" src="data:image/jpeg;base64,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" alt="" width="488" height="488" loading="lazy" decoding="async">
 <p id="qr-dialog-title"></p>
@@ -5474,7 +5412,7 @@ note.value = "Đặt vé ngay: " + info.eventName +
 (info.leg ? " — " + info.leg : "") +
 " — hạng " + info.tier +
 (info.price ? " (giá công khai " + info.price + ")" : "") +
-". Đặt vé qua Bùi Minh Travel & Event (nhà phân phối lại vé), vé do nhà phát hành chính thức được chỉ định phát hành; nhờ xác nhận còn vé và báo giá cuối trước khi thanh toán.";
+". Đặt vé qua Bùi Minh Travel & Event (nhà phân phối lại vé), vé do nhà phát hành chính thức được chỉ định phát hành; thanh toán trực tiếp theo giá công khai của hạng vé đã chọn.";
 renderPreview();
 }
 function showTicketTypes(card, selectedRow){
@@ -5663,7 +5601,7 @@ mailtoLink.href = mailto;
 EmailJS send fails; keep its href fresh while it is shown. */
 mailtoLink.hidden = !sendFailed;
 if (!sendFailed && !sending){
-emailjsNote.textContent = "Bấm “Xem lại & xác nhận thông tin” để kiểm tra lại đặt chỗ. Chỉ sau khi bạn xác nhận, yêu cầu mới được gửi tới Bùi Minh Travel & Event và trang chuyển sang bước thanh toán.";
+emailjsNote.textContent = "Bấm “Thanh toán ngay” để gửi yêu cầu tới Bùi Minh Travel & Event và chuyển thẳng sang thanh toán.";
 }
 }
 
@@ -5950,11 +5888,11 @@ return n > 0 ? n : 0;
 function amountGuidance(){
 var amount = knownAmount();
 if (amount > 0){
-return "Số tiền thanh toán theo mã QR bạn đã nhập: " + amount.toLocaleString("vi-VN") +
-"₫. Nếu Bùi Minh báo giá khác, bạn thanh toán theo báo giá chính thức được xác nhận.";
+return "Số tiền thanh toán: " + amount.toLocaleString("vi-VN") +
+"₫ theo hạng vé bạn đã chọn.";
 }
-return "Tổng tiền / tiền cọc sẽ được Bùi Minh xác nhận kèm báo giá chính thức trước khi bạn thanh toán. " +
-"Riêng đặt trước giữ chỗ cho sự kiện chưa công bố giá: đặt cọc 50% (mức cọc cụ thể được xác nhận khi gửi yêu cầu).";
+return "Thanh toán theo giá hạng vé bạn đã chọn. " +
+"Riêng đặt trước giữ chỗ cho sự kiện chưa công bố giá: đặt cọc 50%.";
 }
 function reviewRows(data){
 var rows = [
@@ -6060,10 +5998,10 @@ window.BM_confirmBooking = openBookingReview;
 tiền/cọc, điền sẵn nội dung chuyển khoản và làm nổi bật các
 mã QR / số tài khoản MBV, TPBank, MoMo. */
 function revealPaymentDetails(){
+var paySection = document.getElementById("thanh-toan");
+if (paySection) paySection.hidden = false;
 var payDetails = document.getElementById("pay-details");
 if (payDetails) payDetails.hidden = false;
-var payLocked = document.getElementById("pay-locked");
-if (payLocked) payLocked.hidden = true;
 }
 window.BM_revealPaymentDetails = revealPaymentDetails;
 function goToPayment(code, data){
@@ -6194,7 +6132,7 @@ function finish(ok){
 sending = false;
 sendFailed = !ok;
 sendBtn.removeAttribute("aria-disabled");
-sendBtnLabel.textContent = "Xem lại & xác nhận thông tin";
+sendBtnLabel.textContent = "Thanh toán ngay";
 if (ok){
 emailjsNote.textContent = "Đã gửi yêu cầu thành công! Mã đặt hàng của bạn: " + orderCode + ". Bùi Minh sẽ liên hệ lại với bạn sớm nhất. Cần hỗ trợ: " + CONTACT_EMAIL + " · Hotline 0907 921 881.";
 mailtoLink.hidden = true;
@@ -6260,6 +6198,22 @@ interest.selectedIndex = i; break;
 }
 }
 renderPreview();
+if (payDirect && row && typeof window.BM_goToPayment === "function"){
+var amountEl = document.getElementById("qr-amount");
+if (amountEl && /₫|VND/i.test(priceText)){
+var amountNum = parseInt((priceText.match(/[0-9][0-9.]*/) || [""])[0].replace(/\./g, ""), 10);
+if (amountNum > 0){
+amountEl.value = amountNum.toLocaleString("vi-VN");
+amountEl.dispatchEvent(new Event("input", { bubbles: true }));
+}
+}
+var payData = (typeof window.BM_bookingData === "function") ? window.BM_bookingData() : {};
+if (!payData.name) payData.name = eventName + (tierText ? " - hạng " + tierText : "");
+var payCode = (typeof window.BM_makeOrderCode === "function") ? window.BM_makeOrderCode() : "";
+window.BM_goToPayment(payCode, payData);
+showToast("Đã chọn hạng " + tierText + " — mời bạn thanh toán ngay bên dưới.");
+return;
+}
 document.getElementById("dat-ve").scrollIntoView({ behavior: "smooth", block: "start" });
 showToast("Đã chọn: " + value);
 });
@@ -6412,7 +6366,7 @@ if (cta && cta.parentNode) cta.parentNode.insertBefore(box, cta);
    Nut chinh cuoi phan chi tiet + nut nho tren tung hang ve con
    ban: dien san form dat ve (su kien, chang, hang, gia cong
    khai) roi cuon toi muc Dat ve. */
-function bookNow(card, row){
+function bookNow(card, row, payDirect){
 var eventName = clean(card.getAttribute("data-name") ||
 (card.querySelector("h3") || {}).textContent);
 var cta = card.querySelector(".card-cta[data-ask]");
@@ -6455,7 +6409,7 @@ note.value = "Đặt vé ngay: " + eventName +
 (legText ? " — " + legText : "") +
 (tierText ? " — hạng " + tierText : "") +
 (priceText ? " (giá công khai " + priceText + ")" : "") +
-". Đặt vé qua Bùi Minh Travel & Event (nhà phân phối lại vé), vé do nhà phát hành chính thức được chỉ định phát hành; nhờ xác nhận còn vé và báo giá cuối trước khi thanh toán.";
+". Đặt vé qua Bùi Minh Travel & Event (nhà phân phối lại vé), vé do nhà phát hành chính thức được chỉ định phát hành; thanh toán trực tiếp theo giá công khai của hạng vé đã chọn.";
 }
 renderPreview();
 document.getElementById("dat-ve").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -6500,17 +6454,17 @@ details.querySelectorAll(".tier-rows li[data-status]"), function(row){
 if (row.getAttribute("data-status") === "out") return;
 var b = document.createElement("button");
 b.type = "button"; b.className = "tier-book-btn";
-b.textContent = "Đặt vé ngay";
-b.setAttribute("aria-label", "Đặt vé ngay " + eventName +
+b.textContent = "Thanh toán ngay";
+b.setAttribute("aria-label", "Thanh toán ngay " + eventName +
 " — hạng " + tierNameOf(row));
-b.addEventListener("click", function(){ bookNow(card, row); });
+b.addEventListener("click", function(){ bookNow(card, row, true); });
 row.appendChild(b);
 });
 /* Nut chinh cuoi phan chi tiet: mac dinh hang con ban dau tien */
 var rowBox = document.createElement("div");
 rowBox.className = "book-now-row";
 var hint = document.createElement("p");
-hint.textContent = "Đặt vé qua Bùi Minh Travel & Event — nhà phân phối lại vé, vé do nhà phát hành chính thức được chỉ định phát hành. Bấm Đặt vé ngay để điền sẵn sự kiện và hạng vé vào form.";
+hint.textContent = "Đặt vé qua Bùi Minh Travel & Event — nhà phân phối lại vé, vé do nhà phát hành chính thức được chỉ định phát hành. Chọn hạng vé rồi bấm Thanh toán ngay ở hạng đó để thanh toán trực tiếp.";
 var mainBtn = document.createElement("button");
 mainBtn.type = "button"; mainBtn.className = "book-now-btn";
 mainBtn.textContent = "Đặt vé ngay";
@@ -9247,7 +9201,7 @@ var submitBtn = document.getElementById("submit-request-btn");
 if (submitBtn){
 submitBtn.addEventListener("click", function(){
 if (!sb){
-showToast("Chưa kết nối được hệ thống tài khoản — bạn bấm “Xem lại & xác nhận thông tin” để gửi về Hotmail nhé.");
+showToast("Chưa kết nối được hệ thống tài khoản — bạn bấm “Thanh toán ngay” để gửi về Hotmail nhé.");
 return;
 }
 if (!state.user){
@@ -9314,7 +9268,7 @@ showToast(state.profile && state.profile.tier === "vip"
 } else if (result && result.duplicate){
 showToast("Yêu cầu này đã được lưu vào tài khoản rồi — mời bạn xem bước thanh toán bên dưới nhé.");
 } else {
-showToast("Chưa lưu được yêu cầu vào tài khoản — bạn bấm “Xem lại & xác nhận thông tin” để gửi về Hotmail nhé.");
+showToast("Chưa lưu được yêu cầu vào tài khoản — bạn bấm “Thanh toán ngay” để gửi về Hotmail nhé.");
 }
 });
 };
@@ -9626,118 +9580,217 @@ if (regenBtn) regenBtn.addEventListener("click", generate);
 <script>
 (function(){
 "use strict";
-/* Sơ đồ chỗ ngồi tham khảo cho từng sự kiện: vẽ sơ đồ khối (sân khấu,
-khu sàn, khán đài) tô màu theo hạng vé của chặng chính/nổi bật và
-chú thích giá công khai lấy trực tiếp từ bảng hạng vé trong thẻ. */
+/* Sơ đồ ghế chi tiết tham khảo cho từng sự kiện: mỗi chặng diễn có
+sơ đồ riêng (chọn chặng bằng nút phía trên), khu vực tô màu theo
+từng hạng vé, chú thích kèm quyền lợi, trạng thái, giá công khai
+và nút Thanh toán ngay lấy trực tiếp từ bảng hạng vé trong thẻ.
+Bố cục khối chỉ để tham khảo vị trí tương đối so với sân khấu. */
 var COLORS = ["#7b2d8b", "#d22630", "#e8a33d", "#00a651", "#026cdf",
-"#00b8a9", "#f26522", "#5b2ee5", "#8a94a6", "#b5651d"];
-function esc(s){
-return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+"#00b8a9", "#f26522", "#5b2ee5", "#c2185b", "#00838f", "#8a94a6", "#b5651d"];
+function esc(t){
+return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;")
 .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-function shortName(name){
+function clean(t){ return (t || "").replace(/\s+/g, " ").trim(); }
+function shortName(name, max){
 var n = name.replace(/\s*\(.*?\)\s*/g, " ").trim();
-return n.length > 16 ? n.slice(0, 15) + "…" : n;
+return n.length > max ? n.slice(0, max - 1) + "…" : n;
 }
-function zone(x, y, w, h, color, label){
-return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
-'" rx="9" fill="' + color + '" fill-opacity="0.88"/>' +
-'<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 4) +
-'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">' +
-esc(label) + '</text>';
+function seatDots(x, y, w, h){
+var out = [], cx, cy;
+for (cy = y + 9; cy < y + h - 4; cy += 11){
+for (cx = x + 9; cx < x + w - 4; cx += 11){
+out.push('<circle cx="' + cx + '" cy="' + cy + '" r="2.1" fill="#ffffff" fill-opacity="0.32"/>');
+}
+}
+return out.join("");
+}
+function zone(t, idx, x, y, w, h, vertical){
+var color = COLORS[idx % COLORS.length];
+var out = t.statusCode === "out";
+var label = shortName(t.name, vertical ? 13 : 24);
+var tx = x + w / 2, ty = y + h / 2;
+var g = '<g class="sm-zone' + (out ? " sm-out" : "") + '" data-i="' + idx +
+'" role="button" tabindex="0" aria-label="Khu ' + esc(t.name) +
+(t.price ? ", giá " + esc(t.price) : "") +
+(t.status ? ", " + esc(t.status) : "") + '">';
+g += '<rect class="zone-bg" x="' + x + '" y="' + y + '" width="' + w +
+'" height="' + h + '" rx="9" fill="' + color + '" fill-opacity="' +
+(out ? "0.38" : "0.9") + '"' +
+(t.statusCode === "low" ? ' stroke-dasharray="5 3"' : "") + '/>';
+g += seatDots(x, y, w, h);
+if (vertical){
+g += '<text x="' + tx + '" y="' + ty + '" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" transform="rotate(-90 ' + tx + ' ' + ty + ')">' + esc(label) + '</text>';
+} else {
+g += '<text x="' + tx + '" y="' + (ty - (t.price ? 3 : -4)) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">' + esc(label) + '</text>';
+if (t.price) g += '<text x="' + tx + '" y="' + (ty + 12) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff" fill-opacity="0.92">' + esc(t.price) + '</text>';
+}
+if (out){
+g += '<text x="' + tx + '" y="' + (y + 14) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">HẾT VÉ</text>';
+}
+return g + '</g>';
 }
 function buildSvg(tiers){
 var parts = [];
-parts.push('<rect x="105" y="12" width="150" height="34" rx="8" fill="#0a1f3d"/>' +
-'<text x="180" y="34" text-anchor="middle" font-size="13" font-weight="800" ' +
-'letter-spacing="2" fill="#f5c15c">SÂN KHẤU</text>');
+parts.push('<defs><pattern id="sm-hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="transparent"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/></pattern></defs>');
+parts.push('<rect x="100" y="10" width="160" height="36" rx="8" fill="#f5c15c"/>' +
+'<text x="180" y="33" text-anchor="middle" font-size="13.5" font-weight="800" letter-spacing="3" fill="#0a1f3d">SÂN KHẤU</text>');
 var floor = tiers.slice(0, 3), stands = tiers.slice(3);
-var fy = 60;
+var fy = 58;
 floor.forEach(function(t, i){
-var w = 190 - i * 14, h = i === 0 ? 52 : 42;
-parts.push(zone(180 - w / 2, fy, w, h, COLORS[i % COLORS.length], shortName(t.name)));
+var w = 196 - i * 16, h = i === 0 ? 56 : 46;
+parts.push(zone(t, i, 180 - w / 2, fy, w, h, false));
 fy += h + 8;
 });
 var floorBottom = fy - 8;
 stands.forEach(function(t, j){
-var color = COLORS[(j + 3) % COLORS.length];
+var idx = j + 3;
 if (j === 0){
-parts.push(zone(14, 60, 62, floorBottom - 60, color, shortName(t.name)));
+parts.push(zone(t, idx, 12, 58, 62, floorBottom - 58, true));
 } else if (j === 1){
-parts.push(zone(284, 60, 62, floorBottom - 60, color, shortName(t.name)));
+parts.push(zone(t, idx, 286, 58, 62, floorBottom - 58, true));
 } else if (j === 2){
-parts.push(zone(84, floorBottom + 10, 192, 36, color, shortName(t.name)));
+parts.push(zone(t, idx, 82, floorBottom + 10, 196, 42, false));
 } else {
-var y = floorBottom + 56 + (j - 3) * 44;
-parts.push(zone(40, y, 280, 36, color, shortName(t.name)));
+var y = floorBottom + 60 + (j - 3) * 48;
+parts.push(zone(t, idx, 36, y, 288, 40, false));
 }
 });
 var height = stands.length > 3
-? floorBottom + 56 + (stands.length - 3) * 44
-: (stands.length === 3 ? floorBottom + 56 : floorBottom + 14);
+? floorBottom + 60 + (stands.length - 3) * 48
+: (stands.length === 3 ? floorBottom + 62 : floorBottom + 16);
 return '<svg viewBox="0 0 360 ' + height + '" role="img" ' +
-'aria-label="Sơ đồ chỗ ngồi tham khảo: sân khấu phía trên, các khu vực tô màu theo hạng vé">' +
+'aria-label="Sơ đồ ghế tham khảo: sân khấu phía trên, các khu vực tô màu theo hạng vé, chạm vào khu để xem chi tiết hạng vé">' +
 parts.join("") + '</svg>';
+}
+function tiersOf(box){
+var tiers = [];
+if (!box) return tiers;
+box.querySelectorAll("li[data-status]").forEach(function(li){
+var nameEl = li.querySelector(".tier-name") || li.querySelector("span");
+if (!nameEl) return;
+var clone = nameEl.cloneNode(true);
+clone.querySelectorAll(".benefit-tag,.vip-badge,.tier-benefit").forEach(function(el){ el.remove(); });
+var benefitEl = li.querySelector(".tier-benefit");
+var priceEl = li.querySelector("strong");
+var stEl = li.querySelector(".tier-status");
+tiers.push({
+name: clean(clone.textContent),
+benefit: benefitEl ? clean(benefitEl.textContent) : "",
+price: priceEl ? clean(priceEl.textContent) : "",
+status: stEl ? clean(stEl.textContent) : "",
+statusCode: li.getAttribute("data-status") || "",
+row: li
+});
+});
+return tiers;
+}
+function legLabel(li){
+var d = li.querySelector(".stop-date");
+var pl = li.querySelector(".stop-place");
+var plText = "";
+if (pl){
+var c = pl.cloneNode(true);
+c.querySelectorAll(".hot-tag").forEach(function(el){ el.remove(); });
+plText = clean(c.textContent);
+}
+return {
+date: d ? clean(d.textContent) : "",
+place: plText,
+label: clean(((d ? clean(d.textContent) : "") + " · " + plText).replace(/^·\s*/, ""))
+};
 }
 document.querySelectorAll('.card[data-cat="event"]').forEach(function(card){
 var details = card.querySelector(".sched-details");
 if (!details || details.querySelector(".seatmap")) return;
-var stops = details.querySelectorAll(".sched > li");
-var mainStop = details.querySelector(".sched > li.hot") || stops[0];
-var venue = "";
-if (mainStop){
-var place = mainStop.querySelector(".stop-place");
-if (place){
-venue = place.textContent.replace(/Việt Nam\s*$/, "").trim();
-}
-}
-var tiers = [];
-var tierBox = mainStop ? mainStop.querySelector(".tier-rows") : null;
-if (!tierBox) tierBox = details.querySelector(".tier-rows");
-if (tierBox){
-tierBox.querySelectorAll("li").forEach(function(li){
-var name = li.querySelector("span"), price = li.querySelector("strong");
-if (name){
-var clone = name.cloneNode(true);
-clone.querySelectorAll(".benefit-tag,.vip-badge").forEach(function(t){ t.remove(); });
-var stEl = li.querySelector(".tier-status");
-tiers.push({
-name: clone.textContent.trim(),
-price: price ? price.textContent.trim() : "",
-status: stEl ? stEl.textContent.trim() : ""
-});
+var legs = [];
+details.querySelectorAll(".sched > li").forEach(function(li){
+var tiers = tiersOf(li.querySelector(".tier-rows"));
+if (tiers.length){
+var info = legLabel(li);
+legs.push({ label: info.label || "Chặng diễn", place: info.place,
+tiers: tiers, hot: li.classList.contains("hot") });
 }
 });
+if (!legs.length){
+var fallback = tiersOf(details.querySelector(".tier-rows"));
+if (fallback.length) legs.push({ label: "Chặng chính", place: "", tiers: fallback, hot: true });
 }
-var announced = tiers.length > 0;
+var announced = legs.length > 0;
 if (!announced){
-tiers = [
-{ name: "VIP / Khu trước", price: "Chưa công bố" },
-{ name: "CAT 1 / Khu giữa", price: "Chưa công bố" },
-{ name: "GA / Khu sau", price: "Chưa công bố" }
-];
+legs = [{ label: "Bố cục tham khảo", place: "", hot: true, tiers: [
+{ name: "VIP / Khu trước sân khấu", benefit: "", price: "Chưa công bố", status: "Đặt trước cọc 50%", statusCode: "soon", row: null },
+{ name: "CAT 1 / Khu giữa", benefit: "", price: "Chưa công bố", status: "Đặt trước cọc 50%", statusCode: "soon", row: null },
+{ name: "GA / Khu sau", benefit: "", price: "Chưa công bố", status: "Đặt trước cọc 50%", statusCode: "soon", row: null }
+] }];
 }
+var current = 0;
+legs.forEach(function(leg, idx){ if (leg.hot) current = idx; });
 var box = document.createElement("div");
 box.className = "seatmap";
-var legend = tiers.map(function(t, i){
-return '<li><span class="sm-dot" style="background:' +
-COLORS[i % COLORS.length] + '"></span><span>' + esc(t.name) +
-'</span>' + (t.status ? '<span class="sm-status">' + esc(t.status) + '</span>' : '') +
-'<strong>' + esc(t.price) + '</strong></li>';
+function render(){
+var leg = legs[current];
+var tabs = legs.length > 1 ? '<div class="sm-legs" role="group" aria-label="Chọn chặng diễn để xem sơ đồ ghế">' +
+legs.map(function(l, idx){
+return '<button type="button" class="sm-leg-btn" data-leg="' + idx +
+'" aria-pressed="' + (idx === current ? "true" : "false") + '">' + esc(l.label) + '</button>';
+}).join("") + '</div>' : "";
+var legend = leg.tiers.map(function(t, idx){
+var canPay = t.row && t.statusCode !== "out";
+return '<li data-i="' + idx + '"' + (t.statusCode === "out" ? ' class="sm-out"' : "") + '>' +
+'<span class="sm-dot" style="background:' + COLORS[idx % COLORS.length] + '"></span>' +
+'<span class="sm-main"><span class="sm-name">' + esc(t.name) + '</span>' +
+(t.benefit ? '<span class="sm-benefit">' + esc(t.benefit) + '</span>' : "") + '</span>' +
+'<span class="sm-side">' +
+(t.status ? '<span class="sm-status">' + esc(t.status) + '</span>' : "") +
+(t.price ? '<strong>' + esc(t.price) + '</strong>' : "") +
+(canPay ? '<button type="button" class="sm-pay-btn" data-pay="' + idx + '">Thanh toán ngay</button>' : "") +
+'</span></li>';
 }).join("");
 box.innerHTML =
-'<h4>Sơ đồ chỗ ngồi (tham khảo)</h4>' +
-(venue ? '<p class="sm-venue">Địa điểm chính: ' + esc(venue) + '</p>' : '') +
-buildSvg(tiers) +
+'<h4>Sơ đồ ghế &amp; hạng vé (tham khảo)</h4>' +
+(leg.place ? '<p class="sm-venue">' + esc(leg.label) + '</p>' : "") +
+tabs + buildSvg(leg.tiers) +
 '<ul class="sm-legend">' + legend + '</ul>' +
 '<p class="sm-note">' +
 (announced
-? 'Sơ đồ khối tham khảo theo hạng vé công khai của chặng chính — vị trí khu vực thực tế theo sơ đồ chính thức của ban tổ chức. '
-: 'Hạng vé chính thức chưa công bố; sơ đồ chỉ minh họa bố cục khu vực thường gặp và sẽ cập nhật khi ban tổ chức công bố. ') +
-(stops.length > 1
-? 'Các chặng khác trong tour có thể có sơ đồ khác nhau. '
-: '') +
+? 'Sơ đồ khối tham khảo vị trí tương đối của từng hạng vé so với sân khấu theo hạng vé công khai của chặng đã chọn — chạm vào khu vực hoặc hạng vé để làm nổi bật. Vị trí khu/hàng ghế thực tế theo sơ đồ chính thức của ban tổ chức. '
+: 'Hạng vé chính thức chưa công bố; sơ đồ chỉ minh họa bố cục khu vực thường gặp, đặt trước cọc 50% để giữ chỗ và sẽ cập nhật khi ban tổ chức công bố. ') +
 'Xem sơ đồ chi tiết và chọn ghế tại <a href="#kenh-chinh-hang">kênh bán vé chính hãng</a> của sự kiện.</p>';
+box.querySelectorAll(".sm-leg-btn").forEach(function(btn){
+btn.addEventListener("click", function(){
+current = parseInt(btn.getAttribute("data-leg"), 10) || 0;
+render();
+});
+});
+function highlight(idx){
+box.querySelectorAll(".sm-zone").forEach(function(z){
+z.classList.toggle("sm-active", z.getAttribute("data-i") === String(idx));
+});
+box.querySelectorAll(".sm-legend li").forEach(function(li){
+li.classList.toggle("sm-active", li.getAttribute("data-i") === String(idx));
+});
+}
+box.querySelectorAll(".sm-zone").forEach(function(z){
+var idx = z.getAttribute("data-i");
+z.addEventListener("click", function(){ highlight(idx); });
+z.addEventListener("keydown", function(ev){
+if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); highlight(idx); }
+});
+});
+box.querySelectorAll(".sm-legend li").forEach(function(li){
+li.addEventListener("click", function(){ highlight(li.getAttribute("data-i")); });
+});
+box.querySelectorAll(".sm-pay-btn").forEach(function(btn){
+btn.addEventListener("click", function(ev){
+ev.stopPropagation();
+var t = leg.tiers[parseInt(btn.getAttribute("data-pay"), 10)];
+var rowBtn = t && t.row ? t.row.querySelector(".tier-book-btn") : null;
+if (rowBtn) rowBtn.click();
+});
+});
+}
+render();
 var note = details.querySelector(".sched-note");
 if (note) details.insertBefore(box, note);
 else details.appendChild(box);
@@ -9806,7 +9859,7 @@ var I18N = {
 "Du lịch":"Travel","Việt Nam":"Vietnam","nước ngoài":"abroad",
 "Đơn vị lữ hành":"Tour operators","tham khảo":"to consider",
 "Voucher":"Vouchers","nghỉ dưỡng":"& resorts",
-"Hỏi thông tin":"Ask for details","Đặt vé ngay":"Book now","Lịch diễn, hạng vé & giá công khai":"Schedule, ticket tiers & public prices",
+"Hỏi thông tin":"Ask for details","Đặt vé ngay":"Book now","Thanh toán ngay":"Pay now","Chọn hạng vé":"Choose ticket tier","Mời bạn thanh toán":"Please proceed to payment","Lịch diễn, hạng vé & giá công khai":"Schedule, ticket tiers & public prices",
 "Lịch trình & giá tham khảo":"Itinerary & reference price",
 "Vé bao gồm":"Ticket includes","Quyền lợi":"Benefit","Hot":"HOT",
 "Vé sự kiện · Việt Nam":"Event tickets · Vietnam","Vé sự kiện":"Event tickets",
@@ -9829,7 +9882,7 @@ var I18N = {
 "Số tài khoản":"Account number","Chủ tài khoản":"Account holder","Chủ ví":"Wallet holder",
 "Số MoMo":"MoMo number","Nội dung":"Transfer note","Sao chép số":"Copy number","Sao chép mẫu":"Copy template",
 "Chạm vào mã để phóng to":"Tap code to enlarge",
-"Kênh phân phối":"Official ticketing","chính hãng":"channels",
+"Kênh phân phối":"Official ticketing","chính hãng":"channels","Thông tin":"Distribution","phân phối":"information",
 "Chính sách":"Sales","bán hàng":"policy",
 "Liên hệ":"Contact","Quy trình đơn giản":"Simple process",
 "Hotline: 0907 921 881":"Hotline: 0907 921 881",
@@ -10163,7 +10216,7 @@ b.addEventListener("click", function(){ applyRegion(b.getAttribute("data-region-
 <div class="cart-items" id="cart-items"></div>
 <div class="cart-foot">
 <p class="cart-total" id="cart-total"></p>
-<p class="cart-note">Giá cuối cùng, tình trạng vé/phòng/chỗ bay được Bùi Minh xác nhận trước khi thanh toán. Chi tiết thanh toán chỉ hiện sau khi bạn xác nhận đặt chỗ.</p>
+<p class="cart-note">Bấm thanh toán để chuyển thẳng sang bước thanh toán với mã QR và số tài khoản.</p>
 <button type="button" class="cart-checkout" id="cart-checkout">Đặt vé / Đặt chỗ từ giỏ hàng</button>
 </div>
 </aside>
@@ -10232,7 +10285,7 @@ var note=document.getElementById("note");
 if(note){var summary="Giỏ hàng: "+lines.join("; ")+".";if(note.value.indexOf("Giỏ hàng:")!==0)note.value=summary+(note.value?"\n"+note.value:"");else note.value=summary;note.dispatchEvent(new Event("input",{bubbles:true}));}
 close();
 var target=document.getElementById("dat-ve");if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
-showToast("Đã đưa giỏ hàng vào form đặt vé — kiểm tra thông tin và bấm xác nhận để sang bước thanh toán.");
+showToast("Đã đưa giỏ hàng vào form đặt vé — bấm Thanh toán ngay để sang bước thanh toán.");
 });
 render();
 })();
