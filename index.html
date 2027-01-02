@@ -14,9 +14,9 @@
 <meta property="og:site_name" content="Event &amp; Travel Ticket Booking System">
 <meta property="og:title" content="Event &amp; Travel Ticket Booking System — Vé sự kiện, tour du lịch &amp; voucher cao cấp">
 <meta property="og:description" content="Vé concert Quang Hùng MasterD, BTS, Taeyeon, BIGBANG, IU, Stray Kids, TXT, BABYMONSTER, KATSEYE, YOASOBI, ENHYPEN, AKMU với lịch diễn &amp; giá vé công khai, tour trong nước, châu Á, châu Âu kèm lịch trình &amp; giá tham khảo và voucher du lịch nghỉ dưỡng cao cấp.">
-<meta property="og:image" content="https://eventbookingvn.github.io/event-travel-ticket-booking/assets/logo.png">
+<meta property="og:image" content="https://eventbookingvn.github.io/event/assets/logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://eventbookingvn.github.io/event-travel-ticket-booking/assets/logo.png">
+<meta name="twitter:image" content="https://eventbookingvn.github.io/event/assets/logo.png">
 <meta name="twitter:title" content="Event &amp; Travel Ticket Booking System — Vé sự kiện, tour du lịch &amp; voucher cao cấp">
 <meta name="twitter:description" content="Vé concert kèm lịch diễn &amp; giá vé công khai, tour du lịch và voucher du lịch nghỉ dưỡng cao cấp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5898,14 +5898,16 @@ Thử đổi từ khóa hoặc chọn lại danh mục khác nhé.
 </div>
 
 <div class="session-bar" id="session-bar"></div>
+<div class="change-pw-panel" id="change-password-panel" hidden></div>
 
 <div class="account-grid" id="auth-grid">
 <div class="acc-card">
 <h3>Đăng nhập / Đăng ký</h3>
-<p class="acc-sub">Khách mới: hạng Thường, dùng ngay sau khi xác minh Gmail.</p>
-<div class="auth-tabs" role="tablist" aria-label="Chọn đăng nhập hoặc đăng ký">
+<p class="acc-sub">Khách mới: hạng Thường, dùng ngay sau khi xác minh Gmail. <strong>Admin:</strong> bấm tab <strong>Admin</strong> để đăng nhập bằng tài khoản và mật khẩu.</p>
+<div class="auth-tabs" role="tablist" aria-label="Chọn đăng nhập, đăng ký hoặc đăng nhập Admin">
 <button type="button" id="tab-login" role="tab" aria-selected="true">Đăng nhập</button>
 <button type="button" id="tab-register" role="tab" aria-selected="false">Đăng ký</button>
+<button type="button" id="tab-admin" role="tab" aria-selected="false">Admin</button>
 </div>
 <button type="button" class="google-btn" id="google-login-btn">
 <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9Z"/></svg>
@@ -5929,6 +5931,18 @@ Thử đổi từ khóa hoặc chọn lại danh mục khác nhé.
 </div>
 <button type="submit" class="btn btn-gold acc-submit">Đăng nhập</button>
 <button type="button" class="link-btn" id="show-forgot">Quên mật khẩu?</button>
+</form>
+<form id="admin-login-form" hidden>
+<p class="acc-sub"><strong>Đăng nhập Admin bằng tài khoản và mật khẩu</strong> — dành cho tài khoản đã được cấp quyền Admin (Giám sát Điều Hành). Không cần đăng nhập Google. Đăng nhập xong, bấm nút <strong>Đổi mật khẩu</strong> cạnh nút Đăng xuất để đổi mật khẩu Admin.</p>
+<div class="field">
+<label for="admin-email">Tài khoản Admin (email)</label>
+<input id="admin-email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="admin@example.com" required>
+</div>
+<div class="field">
+<label for="admin-password">Mật khẩu Admin</label>
+<input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Mật khẩu Admin của bạn" required>
+</div>
+<button type="submit" class="btn btn-gold acc-submit">Đăng nhập Admin</button>
 </form>
 <form id="register-form" hidden>
 <div class="avatar-wrap"><div class="avatar-img" id="reg-avatar-preview" aria-hidden="true">?</div><label class="avatar-cam" for="reg-avatar" aria-label="Chọn ảnh đại diện"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></label><input id="reg-avatar" type="file" accept="image/*" hidden></div>
@@ -8566,7 +8580,7 @@ if (data.invoiceText) messageLines.push(data.invoiceText);
 messageLines.push("Thời gian gửi: " + submittedAt);
 messageLines.push("--");
 messageLines.push("Event & Travel Ticket Booking System · Vận hành bởi Bùi Minh Travel & Event");
-messageLines.push("Logo: https://eventbookingvn.github.io/event-travel-ticket-booking/assets/logo.png");
+messageLines.push("Logo: https://eventbookingvn.github.io/event/assets/logo.png");
 var params = {
 to_email: BOOKING_EMAIL,
 name: data.name || "Khách hàng",
@@ -9477,10 +9491,10 @@ scheduleRefresh();
 
 /* Duong dan quay lai sau email xac minh / dat lai mat khau /
    Google: LUON gom thu muc trang tren GitHub Pages
-   (/event-travel-ticket-booking/), khong bao gio ve goc
+   (/event/), khong bao gio ve goc
    eventbookingvn.github.io (trang 404). */
 function authRedirectTo(){
-return "https://eventbookingvn.github.io/event-travel-ticket-booking/";
+return "https://eventbookingvn.github.io/event/";
 }
 var auth = {
 _redirectTo: authRedirectTo,
@@ -9806,6 +9820,10 @@ return "Hệ thống yêu cầu xác minh chống spam. Bạn tải lại trang 
 if (/failed to fetch|network|load failed|timed out/i.test(msg))
 return "Chưa kết nối được tới hệ thống tài khoản. Bạn kiểm tra mạng (thử tắt VPN/chặn quảng cáo, đổi Wi-Fi–4G), tải lại trang để lấy bản mới nhất rồi bấm thử lại nhé." +
 (msg ? " (Chi tiết: " + msg + ")" : "");
+if (/different from the old|same as the old|new password should be different/i.test(msg))
+return "Mật khẩu mới cần khác mật khẩu hiện tại — bạn đặt mật khẩu khác nhé.";
+if (/reauthentication|nonce/i.test(msg))
+return "Phiên đăng nhập đã lâu nên chưa đổi được mật khẩu. Bạn đăng xuất, đăng nhập lại rồi đổi mật khẩu nhé.";
 if (/auth session missing|jwt expired|invalid jwt|refresh token/i.test(msg))
 return "Phiên đăng nhập đã hết hạn. Bạn đăng nhập lại giúp mình nhé.";
 if (/schema cache|could not find the table|relation .* does not exist|row-level security/i.test(msg))
@@ -10092,6 +10110,8 @@ if (!state.user) renderPanel();
 var tabLogin = document.getElementById("tab-login");
 var tabRegister = document.getElementById("tab-register");
 var loginForm = document.getElementById("login-form");
+var adminLoginForm = document.getElementById("admin-login-form");
+var tabAdmin = document.getElementById("tab-admin");
 var registerForm = document.getElementById("register-form");
 var forgotForm = document.getElementById("forgot-form");
 var recoveryForm = document.getElementById("recovery-form");
@@ -10115,16 +10135,21 @@ authOk.classList.remove("show");
 }
 function showForm(which){
 loginForm.hidden = which !== "login";
+if (adminLoginForm) adminLoginForm.hidden = which !== "admin";
+var _g=document.getElementById("google-login-btn"); if(_g) _g.hidden = which === "admin";
+var _d=document.querySelector(".auth-divider"); if(_d) _d.hidden = which === "admin";
 registerForm.hidden = which !== "register";
 forgotForm.hidden = which !== "forgot";
 recoveryForm.hidden = which !== "recovery";
 if (otpForm) otpForm.hidden = which !== "otp";
 tabLogin.setAttribute("aria-selected", which === "login" ? "true" : "false");
 tabRegister.setAttribute("aria-selected", which === "register" ? "true" : "false");
+if (tabAdmin) tabAdmin.setAttribute("aria-selected", which === "admin" ? "true" : "false");
 clearMessages();
 }
 tabLogin.addEventListener("click", function(){ showForm("login"); });
 tabRegister.addEventListener("click", function(){ showForm("register"); });
+if (tabAdmin) tabAdmin.addEventListener("click", function(){ showForm("admin"); });
 /* Đăng nhập bằng Google qua Supabase Auth OAuth.
 Khi quay lại, access_token/refresh_token trong URL hash được
 sessionFromHash() nhận để lập phiên và tải hồ sơ như đăng nhập email. */
@@ -10144,7 +10169,7 @@ window.addEventListener("pageshow", resetGoogleBtn);
 googleBtn.addEventListener("click", function(){
 var redirectTo = (sb && sb.auth._redirectTo)
 ? sb.auth._redirectTo()
-: "https://eventbookingvn.github.io/event-travel-ticket-booking/";
+: "https://eventbookingvn.github.io/event/";
 var authorizeUrl = SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" +
 encodeURIComponent(redirectTo);
 googleBtn.disabled = true;
@@ -10258,6 +10283,24 @@ showToast("Đăng nhập thành công! Chào bạn đến với Event & Travel T
 }, function(err){
 setBusy(loginForm, false);
 showError(friendlyError(err, "Chưa đăng nhập được."));
+});
+});
+
+if (adminLoginForm) adminLoginForm.addEventListener("submit", function(ev){
+ev.preventDefault();
+if (!sb) return;
+var email = document.getElementById("admin-email").value.trim().toLowerCase();
+var password = document.getElementById("admin-password").value;
+setBusy(adminLoginForm, true, "Đang đăng nhập Admin…");
+sb.auth.signInWithPassword({ email: email, password: password }).then(function(res){
+setBusy(adminLoginForm, false);
+if (res.error){ showError(friendlyError(res.error, "Chưa đăng nhập Admin được — kiểm tra lại tài khoản và mật khẩu.")); return; }
+clearMessages();
+adminLoginForm.reset();
+showToast("Đăng nhập Admin thành công! Quyền Admin hiển thị theo hồ sơ tài khoản của bạn.");
+}, function(err){
+setBusy(adminLoginForm, false);
+showError(friendlyError(err, "Chưa đăng nhập Admin được — kiểm tra lại tài khoản và mật khẩu."));
 });
 });
 
@@ -10396,7 +10439,7 @@ var email = document.getElementById("forgot-email").value.trim().toLowerCase();
 setBusy(forgotForm, true, "Đang gửi email…");
 sb.auth.resetPasswordForEmail(email, {
 redirectTo: sb.auth._redirectTo ? sb.auth._redirectTo()
-: "https://eventbookingvn.github.io/event-travel-ticket-booking/"
+: "https://eventbookingvn.github.io/event/"
 }).then(function(res){
 setBusy(forgotForm, false);
 if (res.error){ showError(friendlyError(res.error, "Chưa gửi được email đặt lại mật khẩu.")); return; }
@@ -10534,6 +10577,180 @@ out.addEventListener("click", logout);
 navAccount.appendChild(out);
 }
 
+/* ---------- Đổi mật khẩu (khi đã đăng nhập) ---------- */
+var changePwPanel = document.getElementById("change-password-panel");
+var changePwOpenFor = null;
+function userHasPassword(){
+var u = state.user;
+if (!u) return true;
+var providers = (u.app_metadata && u.app_metadata.providers) || null;
+if (providers && providers.length) return providers.indexOf("email") !== -1;
+if (u.identities && u.identities.length)
+return u.identities.some(function(i){ return i.provider === "email"; });
+if (u.app_metadata && u.app_metadata.provider)
+return u.app_metadata.provider === "email";
+return true; /* không rõ nguồn đăng nhập: yêu cầu mật khẩu hiện tại cho chắc */
+}
+function renderChangePassword(target, prefix){
+var hasPw = userHasPassword();
+var box = el("div", "profile-form change-pw-wrap");
+var form = el("form", "change-pw-form");
+form.noValidate = true;
+form.appendChild(el("h3", null, hasPw ? "Đổi mật khẩu" : "Đặt mật khẩu"));
+form.appendChild(el("p", "profile-intro", hasPw
+? "Nhập mật khẩu hiện tại rồi đặt mật khẩu mới (tối thiểu 6 ký tự). Đổi xong bạn vẫn đăng nhập như cũ, lần đăng nhập sau dùng mật khẩu mới."
+: "Tài khoản đang đăng nhập bằng Google. Đặt mật khẩu (tối thiểu 6 ký tự) để đăng nhập thêm bằng email và mật khẩu, kể cả Admin."));
+var err = el("p", "form-error");
+err.setAttribute("role", "alert");
+var ok = el("p", "form-ok");
+ok.setAttribute("role", "status");
+form.appendChild(err);
+form.appendChild(ok);
+function showErr(m){
+ok.classList.remove("show");
+err.textContent = m;
+err.classList.add("show");
+}
+function showOkMsg(m){
+err.classList.remove("show");
+ok.textContent = m;
+ok.classList.add("show");
+}
+/* Email ẩn để trình quản lý mật khẩu lưu đúng tài khoản. */
+var userInput = document.createElement("input");
+userInput.type = "text";
+userInput.className = "cpw-username";
+userInput.autocomplete = "username";
+userInput.readOnly = true;
+userInput.tabIndex = -1;
+userInput.setAttribute("aria-hidden", "true");
+userInput.value = (state.user && state.user.email) || "";
+form.appendChild(userInput);
+function pwField(id, label, autocomplete, placeholder){
+var wrap = el("div", "field");
+var lab = el("label", null, label);
+lab.htmlFor = prefix + id;
+var input = document.createElement("input");
+input.id = prefix + id;
+input.type = "password";
+input.autocomplete = autocomplete;
+input.placeholder = placeholder;
+input.required = true;
+wrap.appendChild(lab);
+wrap.appendChild(input);
+form.appendChild(wrap);
+return input;
+}
+var currentInput = hasPw
+? pwField("cpw-current", "Mật khẩu hiện tại", "current-password", "Mật khẩu hiện tại của bạn")
+: null;
+var newInput = pwField("cpw-new", "Mật khẩu mới", "new-password", "Tối thiểu 6 ký tự");
+newInput.minLength = 6;
+var confirmInput = pwField("cpw-confirm", "Nhập lại mật khẩu mới", "new-password", "Nhập lại đúng mật khẩu mới ở trên");
+confirmInput.minLength = 6;
+var submitBtn = el("button", "btn-complete", hasPw ? "Đổi mật khẩu" : "Đặt mật khẩu");
+submitBtn.type = "submit";
+form.appendChild(submitBtn);
+form.addEventListener("submit", function(ev){
+ev.preventDefault();
+if (!sb || !state.user){
+showErr("Bạn đăng nhập lại rồi đổi mật khẩu nhé.");
+return;
+}
+var current = currentInput ? currentInput.value : "";
+var next = newInput.value;
+if (hasPw && !current){
+showErr("Bạn nhập mật khẩu hiện tại nhé.");
+currentInput.focus();
+return;
+}
+if (next.length < 6){
+showErr("Mật khẩu mới cần tối thiểu 6 ký tự.");
+newInput.focus();
+return;
+}
+if (next !== confirmInput.value){
+showErr("Mật khẩu mới nhập lại chưa khớp — bạn kiểm tra lại nhé.");
+confirmInput.focus();
+return;
+}
+if (hasPw && next === current){
+showErr("Mật khẩu mới đang trùng mật khẩu hiện tại — bạn đặt mật khẩu khác nhé.");
+newInput.focus();
+return;
+}
+var label = submitBtn.textContent;
+submitBtn.disabled = true;
+submitBtn.textContent = hasPw ? "Đang đổi mật khẩu…" : "Đang đặt mật khẩu…";
+function done(){
+submitBtn.disabled = false;
+submitBtn.textContent = label;
+}
+function applyChange(){
+sb.auth.updateUser({ password: next }).then(function(res){
+done();
+if (res.error){
+showErr(friendlyError(res.error, "Chưa đổi được mật khẩu."));
+return;
+}
+form.reset();
+userInput.value = (state.user && state.user.email) || "";
+showOkMsg(hasPw
+? "Đã đổi mật khẩu thành công! Lần đăng nhập sau bạn dùng mật khẩu mới nhé."
+: "Đã đặt mật khẩu thành công! Từ giờ bạn đăng nhập được bằng email và mật khẩu này.");
+showToast(hasPw ? "Đã đổi mật khẩu thành công!" : "Đã đặt mật khẩu thành công!");
+}, function(e){
+done();
+showErr(friendlyError(e, "Chưa đổi được mật khẩu."));
+});
+}
+if (!hasPw){ applyChange(); return; }
+/* Xác minh mật khẩu hiện tại trước khi đổi: đăng nhập lại bằng
+chính email + mật khẩu hiện tại; sai thì dừng, không đổi gì. */
+sb.auth.signInWithPassword({ email: state.user.email, password: current })
+.then(function(res){
+if (res.error){
+done();
+showErr(/invalid login credentials/i.test(res.error.message || "") ||
+res.error.code === "invalid_credentials"
+? "Mật khẩu hiện tại chưa đúng — bạn kiểm tra lại nhé."
+: friendlyError(res.error, "Chưa xác minh được mật khẩu hiện tại."));
+if (currentInput) currentInput.focus();
+return;
+}
+applyChange();
+}, function(e){
+done();
+showErr(friendlyError(e, "Chưa xác minh được mật khẩu hiện tại."));
+});
+});
+box.appendChild(form);
+target.appendChild(box);
+return currentInput || newInput;
+}
+function closeChangePwPanel(){
+changePwOpenFor = null;
+if (changePwPanel){
+changePwPanel.hidden = true;
+changePwPanel.textContent = "";
+}
+}
+function toggleChangePwPanel(btn){
+if (!changePwPanel || !state.user) return;
+if (changePwOpenFor === state.user.id && !changePwPanel.hidden){
+closeChangePwPanel();
+if (btn) btn.setAttribute("aria-expanded", "false");
+return;
+}
+changePwPanel.textContent = "";
+var first = renderChangePassword(changePwPanel, "");
+changePwPanel.hidden = false;
+changePwOpenFor = state.user.id;
+if (btn) btn.setAttribute("aria-expanded", "true");
+changePwPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+if (first) setTimeout(function(){ first.focus({ preventScroll: true }); }, 450);
+}
+
 var sessionBar = document.getElementById("session-bar");
 var authGrid = document.getElementById("auth-grid");
 function renderSession(){
@@ -10545,7 +10762,9 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-tier-card]"), func
 card.classList.toggle("current",
 !!p && card.getAttribute("data-tier-card") === tierLabelOf(p));
 });
-if (!p) return;
+if (!p){ closeChangePwPanel(); return; }
+if (changePwOpenFor && (!state.user || changePwOpenFor !== state.user.id))
+closeChangePwPanel();
 var who = el("div", "who");
 who.appendChild(el("strong", null, "Xin chào, " + (p.full_name || p.email)));
 who.appendChild(el("span", null, p.email + " · Vai trò: " + (ROLE_LABELS[p.role] || p.role) +
@@ -10556,6 +10775,14 @@ sessionBar.appendChild(el("span", "pending-tag",
 "Chờ duyệt hạng " + (TIER_LABELS[p.requested_tier] || p.requested_tier)));
 }
 sessionBar.appendChild(roleTag(p));
+var pwBtn = el("button", "btn btn-ghost", "Đổi mật khẩu");
+pwBtn.type = "button";
+pwBtn.setAttribute("aria-controls", "change-password-panel");
+pwBtn.setAttribute("aria-expanded",
+state.user && changePwOpenFor === state.user.id && changePwPanel && !changePwPanel.hidden
+? "true" : "false");
+pwBtn.addEventListener("click", function(){ toggleChangePwPanel(pwBtn); });
+sessionBar.appendChild(pwBtn);
 var out = el("button", "btn btn-ghost", "Đăng xuất");
 out.type = "button";
 out.addEventListener("click", logout);
@@ -12731,6 +12958,7 @@ chips.appendChild(el("span", "my-info-chip",
 "Vai trò: " + (ROLE_LABELS[p.role] || p.role)));
 myInfoBody.appendChild(chips);
 renderCompleteInfo(p, myInfoBody, closeMyInfo);
+renderChangePassword(myInfoBody, "mi-");
 }
 myInfoPage.hidden = false;
 document.body.style.overflow = "hidden";
@@ -13856,6 +14084,9 @@ var I18N = {
 "Liên hệ":"Contact","Quy trình đơn giản":"Simple process",
 "Hotline: 0907 921 881":"Hotline: 0907 921 881",
 "Quên mật khẩu?":"Forgot password?","Quay lại đăng nhập":"Back to log in",
+"Đổi mật khẩu":"Change password","Đặt mật khẩu":"Set password","Mật khẩu hiện tại":"Current password","Mật khẩu mới":"New password","Nhập lại mật khẩu mới":"Confirm new password",
+"Nhập mật khẩu hiện tại rồi đặt mật khẩu mới (tối thiểu 6 ký tự). Đổi xong bạn vẫn đăng nhập như cũ, lần đăng nhập sau dùng mật khẩu mới.":"Enter your current password, then set a new one (at least 6 characters). You stay signed in; use the new password next time you log in.",
+"Tài khoản đang đăng nhập bằng Google. Đặt mật khẩu (tối thiểu 6 ký tự) để đăng nhập thêm bằng email và mật khẩu, kể cả Admin.":"This account signs in with Google. Set a password (at least 6 characters) to also log in with email and password, including Admin.",
 "Mật khẩu":"Password","Họ tên":"Full name","Họ tên đầy đủ *":"Full name *","Năm sinh *":"Birth year *","Gmail *":"Gmail *","Số điện thoại":"Phone number",
 "Hạng khách hàng":"Customer tier","Thường":"Standard",
 "Bảng phân quyền theo vai trò":"Role permission matrix","Quyền":"Permission","Khách":"Customer",
@@ -13953,7 +14184,7 @@ var I18N_PH = {
 "Yêu cầu đặc biệt…":"Special requests…",
 "Lịch trình tour, điểm muốn đi hoặc yêu cầu đặc biệt…":"Tour itinerary, places to visit or special requests…",
 "Ví dụ: 5–7 triệu đồng/khách":"E.g. VND 5–7 million per guest",
-"Mật khẩu của bạn":"Your password","Tối thiểu 6 ký tự":"At least 6 characters",
+"Mật khẩu của bạn":"Your password","Tối thiểu 6 ký tự":"At least 6 characters","Mật khẩu hiện tại của bạn":"Your current password","Nhập lại đúng mật khẩu mới ở trên":"Re-enter the new password above",
 "Ví dụ: 1.500.000":"E.g. 1,500,000","Họ tên – Số điện thoại – Tên vé/tour":"Full name – Phone – Ticket/tour name"
 };
 var lang = "vi";
@@ -15817,6 +16048,17 @@ window.BM_addToCart(name,"Báo giá chính thức khi đặt",name+" (Thẻ thà
 .vault-paid-status{margin:12px 0 0;padding:11px 14px;border-radius:12px;background:rgba(30,125,50,.12);color:inherit;font-weight:700;font-size:14px}
 .stat strong{overflow-wrap:anywhere}
 @media (max-width:560px){.t-sum-item{flex-basis:100%}.my-info-top h2{font-size:16.5px}}
+.change-pw-panel{margin:0 0 22px}
+.change-pw-panel[hidden]{display:none!important}
+.change-pw-form{position:relative}
+.change-pw-wrap h3{margin:0 0 6px;text-align:center;font-size:20px;line-height:1.35}
+.change-pw-wrap .form-error,.change-pw-wrap .form-ok{text-align:center}
+.profile-form input.cpw-username{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
+@media (prefers-color-scheme: dark){.change-pw-wrap .form-error{color:#ffb4ab}.change-pw-wrap .form-ok{color:#8fe3a8}}
+.my-info-page .change-pw-wrap{border-top:1px solid rgba(245,193,92,.35);margin-top:20px;padding-top:24px}
+.my-info-page .change-pw-wrap h3{color:#fff}
+.my-info-page .change-pw-wrap .form-error{color:#ffb4ab}
+.my-info-page .change-pw-wrap .form-ok{color:#8fe3a8}
 </style>
 <style id="cart-top-account-bottom">
 .cart-btn-top{margin-left:auto;flex:0 0 auto;background:linear-gradient(145deg,var(--gold-2),var(--gold));color:var(--navy);border-color:transparent;font-weight:900;animation:cartBlink 1.15s ease-in-out infinite}
